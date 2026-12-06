@@ -1,0 +1,44 @@
+table IngestLog
+	lineageTag: dc113149-1cfb-5fdd-a695-fc75aef2d7e6
+
+	measure 'Files Ingested' = SUM ( IngestLog[Files] )
+		formatString: #,0
+		lineageTag: 667c4a33-c936-5eb7-a35e-2c850426ce0f
+
+	measure 'MB Ingested' = DIVIDE ( SUM ( IngestLog[Bytes] ), 1000000 )
+		formatString: #,0.0
+		lineageTag: a430f8b7-3104-5104-9591-1256ff8c376f
+
+	column Source
+		dataType: string
+		lineageTag: 597f1919-f08b-5c22-bcc3-7bd2eaae969e
+		summarizeBy: none
+		sourceColumn: Source
+
+	column Files
+		dataType: int64
+		lineageTag: 1077a852-aac4-5d2e-ba3a-47acf4c1f0e3
+		summarizeBy: none
+		sourceColumn: Files
+
+	column Bytes
+		dataType: int64
+		lineageTag: 5531695f-c3d3-50b9-a3b3-13d9ac7f53b4
+		summarizeBy: none
+		sourceColumn: Bytes
+
+	column Retrieved
+		dataType: string
+		lineageTag: e7d697b2-ddce-5f5a-ae2a-0aa43593948c
+		summarizeBy: none
+		sourceColumn: Retrieved
+
+	partition IngestLog = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\IngestLog.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"Source", type text}, {"Files", Int64.Type}, {"Bytes", Int64.Type}, {"Retrieved", type text}})
+				in
+				    Typed
+

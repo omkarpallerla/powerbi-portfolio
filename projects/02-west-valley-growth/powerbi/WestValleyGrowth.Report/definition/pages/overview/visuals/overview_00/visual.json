@@ -1,0 +1,49 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "overview_00",
+  "position": {
+    "x": 16,
+    "y": 4,
+    "z": 0,
+    "width": 1248,
+    "height": 76,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Goodyear Growth Overview",
+                    "textStyle": {
+                      "fontSize": "18pt",
+                      "color": "#14365C",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "How fast is the city growing and building?  |  Source: US Census Bureau (permits, population estimates)",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#52606D"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

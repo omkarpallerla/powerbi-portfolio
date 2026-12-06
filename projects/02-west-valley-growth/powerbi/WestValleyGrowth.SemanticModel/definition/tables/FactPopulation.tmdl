@@ -1,0 +1,40 @@
+table FactPopulation
+	lineageTag: c4d96679-6205-50df-b21b-231cae0c2ffa
+
+	measure Population = VAR p = MAX ( FactPopulation[Period] ) RETURN CALCULATE ( SUM ( FactPopulation[Estimate] ), FactPopulation[Period] = p )
+		formatString: #,0
+		lineageTag: 1e3b050e-0328-539e-aba7-1b77ab65550d
+
+	measure 'Population Growth %' = VAR a = MIN ( FactPopulation[Period] ) VAR first = CALCULATE ( SUM ( FactPopulation[Estimate] ), FactPopulation[Period] = a ) RETURN DIVIDE ( [Population] - first, first )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: e20c4010-474e-544d-af60-5e93c236a73d
+
+	column Period
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 40a82f7f-a472-5222-9868-1bc34d06557e
+		summarizeBy: none
+		sourceColumn: Period
+
+	column CityKey
+		dataType: int64
+		isHidden
+		lineageTag: b5f9aa8b-98ab-58c1-a766-24ce43e437ec
+		summarizeBy: none
+		sourceColumn: CityKey
+
+	column Estimate
+		dataType: int64
+		lineageTag: 2ca7e594-f579-56ee-8177-2ad1f56873d4
+		summarizeBy: none
+		sourceColumn: Estimate
+
+	partition FactPopulation = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\FactPopulation.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"Period", type date}, {"CityKey", Int64.Type}, {"Estimate", Int64.Type}})
+				in
+				    Typed
+

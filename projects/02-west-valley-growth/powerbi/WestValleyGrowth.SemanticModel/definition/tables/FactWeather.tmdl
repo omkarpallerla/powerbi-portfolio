@@ -1,0 +1,86 @@
+table FactWeather
+	lineageTag: 1e39b4d5-852b-5217-8844-217e15d9254e
+
+	measure 'Avg High F' = AVERAGE ( FactWeather[MaxF] )
+		formatString: #,0.0
+		lineageTag: 3a309118-673d-5323-97cc-f7bcd66b178b
+
+	measure 'Normal High F' = AVERAGE ( FactWeather[NormalMaxF] )
+		formatString: #,0.0
+		lineageTag: 46e3dc16-6ea0-53f7-9a17-681f5f9cab66
+
+	measure 'Avg Departure F' = AVERAGE ( FactWeather[DepartureF] )
+		formatString: +0.0;-0.0;0.0
+		lineageTag: 204e47fd-c71c-507e-aee4-5d51637ac3c7
+
+	measure 'Extreme Heat Days' = SUM ( FactWeather[IsExtremeHeat] ) + 0
+		formatString: #,0
+		lineageTag: bdcb1613-063e-5de5-bda9-6c45e37c7fc3
+
+	measure 'Unusually Hot Days' = CALCULATE ( COUNTROWS ( FactWeather ), FactWeather[DayType] = "Unusually hot" ) + 0
+		formatString: #,0
+		lineageTag: 41dc5af5-e926-59b3-87b1-a42e32053e43
+
+	measure 'Rain Inches' = SUM ( FactWeather[RainIn] )
+		formatString: #,0.00
+		lineageTag: c518b979-32cc-5826-8ba6-84802a3bc116
+
+	column Date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: a98bbbb0-ee00-5969-bada-497857649e9e
+		summarizeBy: none
+		sourceColumn: Date
+
+	column MaxF
+		dataType: double
+		lineageTag: 5cb5a6b3-67c2-5b67-b1e7-fb6173afb8e7
+		summarizeBy: none
+		sourceColumn: MaxF
+
+	column MinF
+		dataType: double
+		lineageTag: 858d3dea-bf56-5e5e-a6cc-2580a9fefb64
+		summarizeBy: none
+		sourceColumn: MinF
+
+	column RainIn
+		dataType: double
+		lineageTag: e1ef40d8-2df0-55c2-a649-c28126ffede9
+		summarizeBy: none
+		sourceColumn: RainIn
+
+	column NormalMaxF
+		dataType: double
+		lineageTag: f5b1ae7c-7397-5110-807b-92bf0a048825
+		summarizeBy: none
+		sourceColumn: NormalMaxF
+
+	column DepartureF
+		dataType: double
+		lineageTag: ca0bd43a-c599-5dc1-aec8-b7022fe630c0
+		summarizeBy: none
+		sourceColumn: DepartureF
+
+	column IsExtremeHeat
+		dataType: int64
+		isHidden
+		lineageTag: e7f3e64b-9c02-5372-a6e7-3f26449b0421
+		summarizeBy: none
+		sourceColumn: IsExtremeHeat
+
+	column DayType
+		dataType: string
+		lineageTag: 35fef080-a0be-5aa9-bf20-fabee38681e2
+		summarizeBy: none
+		sourceColumn: DayType
+
+	partition FactWeather = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\FactWeather.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"Date", type date}, {"MaxF", type number}, {"MinF", type number}, {"RainIn", type number}, {"NormalMaxF", type number}, {"DepartureF", type number}, {"IsExtremeHeat", Int64.Type}, {"DayType", type text}})
+				in
+				    Typed
+

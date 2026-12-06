@@ -1,0 +1,36 @@
+relationship 02f4810f-0b61-5e4c-bfab-cc11ffb604c6
+	fromColumn: FactPermitAnnual.Period
+	toColumn: DimDate.Date
+
+relationship 42d1dc03-60f0-5e50-9b90-6d32e3c8364b
+	fromColumn: FactPermitMonthly.Period
+	toColumn: DimDate.Date
+
+relationship 40a82f7f-a472-5222-9868-1bc34d06557e
+	fromColumn: FactPopulation.Period
+	toColumn: DimDate.Date
+
+relationship a98bbbb0-ee00-5969-bada-497857649e9e
+	fromColumn: FactWeather.Date
+	toColumn: DimDate.Date
+
+relationship 305bcd83-dcb8-515b-a733-d372cdd9fab1
+	fromColumn: FactPermitAnnual.CityKey
+	toColumn: DimCity.CityKey
+
+relationship 18100e1a-4aec-5e1b-a450-8807ca998781
+	fromColumn: FactPermitMonthly.CityKey
+	toColumn: DimCity.CityKey
+
+relationship b5f9aa8b-98ab-58c1-a766-24ce43e437ec
+	fromColumn: FactPopulation.CityKey
+	toColumn: DimCity.CityKey
+
+relationship 1de9013d-3dff-52a7-8d9b-18dfcbab34e9
+	fromColumn: FactPermitAnnual.TypeKey
+	toColumn: DimHousingType.TypeKey
+
+relationship bcd39441-5275-50e3-9d8e-e3e08fbe7c1d
+	fromColumn: FactPermitMonthly.TypeKey
+	toColumn: DimHousingType.TypeKey
+

@@ -1,0 +1,67 @@
+table FactPermitMonthly
+	lineageTag: 82775ce4-ea3e-5036-9b72-c60f4d8bc515
+
+	measure 'Monthly Units' = SUM ( FactPermitMonthly[Units] )
+		formatString: #,0
+		lineageTag: 619fed5e-c856-538d-8f2e-99d76404a0ec
+
+	measure 'YTD Units' = VAR lastM = CALCULATE ( MAX ( FactPermitMonthly[Period] ), REMOVEFILTERS ( DimDate ) ) VAR y = YEAR ( lastM ) - 0 RETURN CALCULATE ( [Monthly Units], REMOVEFILTERS ( DimDate ), DimDate[Date] >= DATE ( y, 1, 1 ), DimDate[Date] <= DATE ( y, MONTH ( lastM ), 1 ) )
+		formatString: #,0
+		lineageTag: 7a8ec1f5-8777-5992-b615-6142ec645c5d
+
+	measure 'Prior YTD Units' = VAR lastM = CALCULATE ( MAX ( FactPermitMonthly[Period] ), REMOVEFILTERS ( DimDate ) ) VAR y = YEAR ( lastM ) - 1 RETURN CALCULATE ( [Monthly Units], REMOVEFILTERS ( DimDate ), DimDate[Date] >= DATE ( y, 1, 1 ), DimDate[Date] <= DATE ( y, MONTH ( lastM ), 1 ) )
+		formatString: #,0
+		lineageTag: 36b0eed7-41ed-5fbe-9d4b-055ba1887717
+
+	measure 'YTD Change %' = DIVIDE ( [YTD Units] - [Prior YTD Units], [Prior YTD Units] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: f1046b3f-0e18-5b3a-b302-a59feb7f9114
+
+	column Period
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 42d1dc03-60f0-5e50-9b90-6d32e3c8364b
+		summarizeBy: none
+		sourceColumn: Period
+
+	column CityKey
+		dataType: int64
+		isHidden
+		lineageTag: 18100e1a-4aec-5e1b-a450-8807ca998781
+		summarizeBy: none
+		sourceColumn: CityKey
+
+	column TypeKey
+		dataType: int64
+		isHidden
+		lineageTag: bcd39441-5275-50e3-9d8e-e3e08fbe7c1d
+		summarizeBy: none
+		sourceColumn: TypeKey
+
+	column Buildings
+		dataType: int64
+		lineageTag: b97c9138-b260-5341-a3d4-4faae2be52e9
+		summarizeBy: none
+		sourceColumn: Buildings
+
+	column Units
+		dataType: int64
+		lineageTag: f4cc2bb1-4035-5e3c-a13f-930d640035f8
+		summarizeBy: none
+		sourceColumn: Units
+
+	column Value
+		dataType: int64
+		lineageTag: 78155e5b-c5c9-5ff7-a9d1-fef3fa274ebd
+		summarizeBy: none
+		sourceColumn: Value
+
+	partition FactPermitMonthly = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\FactPermitMonthly.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"Period", type date}, {"CityKey", Int64.Type}, {"TypeKey", Int64.Type}, {"Buildings", Int64.Type}, {"Units", Int64.Type}, {"Value", Int64.Type}})
+				in
+				    Typed
+

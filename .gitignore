@@ -1,0 +1,6 @@
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+.venv/
+__pycache__/
+*.duckdb
+lake/bronze/

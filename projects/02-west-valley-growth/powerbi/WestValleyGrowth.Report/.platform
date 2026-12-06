@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "WestValleyGrowth"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "5b89c489-9531-472a-a7b1-448f11bfc6dc"
+  }
+}

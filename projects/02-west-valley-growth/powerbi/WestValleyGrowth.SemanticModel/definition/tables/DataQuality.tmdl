@@ -1,0 +1,52 @@
+table DataQuality
+	lineageTag: fb9afea8-91b9-55ce-a28b-808349303856
+
+	measure 'Checks Run' = COUNTROWS ( DataQuality )
+		formatString: #,0
+		lineageTag: 5aae8b0d-0ab9-5be2-b446-592d0fda14ef
+
+	measure 'Checks Passed' = CALCULATE ( COUNTROWS ( DataQuality ), DataQuality[Status] = "Pass" ) + 0
+		formatString: #,0
+		lineageTag: b4ad669d-6c8c-568f-a18f-18d20c7f7b77
+
+	measure 'Checks to Review' = CALCULATE ( COUNTROWS ( DataQuality ), DataQuality[Status] = "Review" ) + 0
+		formatString: #,0
+		lineageTag: b3682e12-52d5-5569-b5bb-43ce487748d5
+
+	measure 'Checks Failed' = CALCULATE ( COUNTROWS ( DataQuality ), DataQuality[Status] = "Fail" ) + 0
+		formatString: #,0
+		lineageTag: baf2ae15-ac87-55ae-9fe9-a0f435168b31
+
+	column Layer
+		dataType: string
+		lineageTag: b98118bd-e3f9-5bfd-8f92-615680c8dc81
+		summarizeBy: none
+		sourceColumn: Layer
+
+	column Check
+		dataType: string
+		lineageTag: 3e8fa6cc-9f23-57b1-9053-0b5f77ca249f
+		summarizeBy: none
+		sourceColumn: Check
+
+	column Result
+		dataType: string
+		lineageTag: 885e6f67-8c63-58bd-a820-16d981b472e2
+		summarizeBy: none
+		sourceColumn: Result
+
+	column Status
+		dataType: string
+		lineageTag: 0b4261aa-5a8d-58c1-9139-fbfcc549be9b
+		summarizeBy: none
+		sourceColumn: Status
+
+	partition DataQuality = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\DataQuality.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"Layer", type text}, {"Check", type text}, {"Result", type text}, {"Status", type text}})
+				in
+				    Typed
+

@@ -1,0 +1,83 @@
+table FactPermitAnnual
+	lineageTag: 79c7b2a0-3f49-5d08-8f75-3e61f41aa60d
+
+	measure 'Annual Units' = SUM ( FactPermitAnnual[Units] )
+		formatString: #,0
+		lineageTag: bdd27873-808b-5823-b987-f9b8e8024e03
+
+	measure 'Annual Units YoY %' = VAR prev = CALCULATE ( [Annual Units], DATEADD ( DimDate[Date], -1, YEAR ) ) RETURN IF ( HASONEVALUE ( DimDate[Year] ) && NOT ISBLANK ( [Annual Units] ), DIVIDE ( [Annual Units] - prev, prev ) )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: b1d4d891-72dc-5199-a926-aa602002183d
+
+	measure 'Permit Value' = SUM ( FactPermitAnnual[Value] )
+		formatString: \$#,0
+		lineageTag: abdeba39-3024-51eb-9942-1493f617e23f
+
+	measure 'Value per Unit' = DIVIDE ( [Permit Value], [Annual Units] )
+		formatString: \$#,0
+		lineageTag: 6acab9c3-5061-5113-9a0a-5c6888059a61
+
+	measure 'Multifamily Share %' = DIVIDE ( CALCULATE ( [Annual Units], DimHousingType[HousingGroup] = "Multifamily" ) + 0, [Annual Units] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 790e19b9-2de2-547e-a8b7-e6fefccaf11b
+
+	measure 'Units per 1,000 Residents' = VAR yrs = FILTER ( VALUES ( DimDate[Year] ), NOT ISBLANK ( CALCULATE ( SUM ( FactPopulation[Estimate] ) ) ) && NOT ISBLANK ( [Annual Units] ) ) RETURN DIVIDE ( SUMX ( yrs, [Annual Units] ), SUMX ( yrs, CALCULATE ( SUM ( FactPopulation[Estimate] ) ) ) ) * 1000
+		formatString: #,0.0
+		lineageTag: 13904845-e164-5283-a51f-2b01275615b9
+
+	measure 'Latest Year Units' = VAR p = CALCULATE ( MAX ( FactPermitAnnual[Period] ), REMOVEFILTERS ( DimDate ) ) RETURN CALCULATE ( [Annual Units], REMOVEFILTERS ( DimDate ), DimDate[Date] = p )
+		formatString: #,0
+		lineageTag: 228fc7c9-802f-5d98-8324-590ad08b9e19
+
+	measure 'Latest Units per 1,000' = VAR p = CALCULATE ( MAX ( FactPermitAnnual[Period] ), REMOVEFILTERS ( DimDate ) ) RETURN CALCULATE ( [Units per 1,000 Residents], REMOVEFILTERS ( DimDate ), DimDate[Date] = p )
+		formatString: #,0.0
+		lineageTag: 2e0a0176-afe1-5711-a084-e83b9e817f6b
+
+	column Period
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 02f4810f-0b61-5e4c-bfab-cc11ffb604c6
+		summarizeBy: none
+		sourceColumn: Period
+
+	column CityKey
+		dataType: int64
+		isHidden
+		lineageTag: 305bcd83-dcb8-515b-a733-d372cdd9fab1
+		summarizeBy: none
+		sourceColumn: CityKey
+
+	column TypeKey
+		dataType: int64
+		isHidden
+		lineageTag: 1de9013d-3dff-52a7-8d9b-18dfcbab34e9
+		summarizeBy: none
+		sourceColumn: TypeKey
+
+	column Buildings
+		dataType: int64
+		lineageTag: 5504a730-1382-5698-89f0-5a53459277d6
+		summarizeBy: none
+		sourceColumn: Buildings
+
+	column Units
+		dataType: int64
+		lineageTag: 7179f276-f10a-5b2b-a920-ddeb9a59bdb8
+		summarizeBy: none
+		sourceColumn: Units
+
+	column Value
+		dataType: int64
+		lineageTag: 0fbb8cef-7e42-551c-b717-3e76fb1e1629
+		summarizeBy: none
+		sourceColumn: Value
+
+	partition FactPermitAnnual = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\FactPermitAnnual.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"Period", type date}, {"CityKey", Int64.Type}, {"TypeKey", Int64.Type}, {"Buildings", Int64.Type}, {"Units", Int64.Type}, {"Value", Int64.Type}})
+				in
+				    Typed
+

@@ -1,0 +1,32 @@
+table DimCity
+	lineageTag: 7fd32f23-e728-5398-a1af-9cc0717d136f
+
+	column CityKey
+		dataType: int64
+		isHidden
+		lineageTag: 4acdbd58-02c0-529e-83ce-c7de50a51515
+		summarizeBy: none
+		sourceColumn: CityKey
+
+	column City
+		dataType: string
+		lineageTag: e0f7f490-54cb-5b97-b343-04e135417fcf
+		summarizeBy: none
+		sourceColumn: City
+
+	column FIPS
+		dataType: string
+		isHidden
+		lineageTag: 1f023b34-32a2-5f08-a729-9df29db5f052
+		summarizeBy: none
+		sourceColumn: FIPS
+
+	partition DimCity = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\DimCity.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"CityKey", Int64.Type}, {"City", type text}, {"FIPS", type text}})
+				in
+				    Typed
+

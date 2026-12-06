@@ -1,0 +1,49 @@
+table DimDate
+	lineageTag: 515d77e1-d6f1-5651-9381-41dc5150be74
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: e4cf9062-0868-5dff-9a55-7370cc130938
+		summarizeBy: none
+		sourceColumn: Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 5a6cd316-f09e-5b55-8c23-8c08c3de1481
+		summarizeBy: none
+		sourceColumn: Year
+
+	column MonthStart
+		dataType: dateTime
+		formatString: mmm yy
+		lineageTag: c9e109ae-4469-5123-b452-a8f1dacc0a31
+		summarizeBy: none
+		sourceColumn: MonthStart
+
+	column MonthNo
+		dataType: int64
+		isHidden
+		lineageTag: 7be2369f-950d-5f39-8809-92ea5c58e01c
+		summarizeBy: none
+		sourceColumn: MonthNo
+
+	column Month
+		dataType: string
+		lineageTag: d3521e34-78ef-57d8-8ac1-1bf41607b711
+		summarizeBy: none
+		sourceColumn: Month
+		sortByColumn: MonthNo
+
+	partition DimDate = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\DimDate.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"Date", type date}, {"Year", Int64.Type}, {"MonthStart", type date}, {"MonthNo", Int64.Type}, {"Month", type text}})
+				in
+				    Typed
+

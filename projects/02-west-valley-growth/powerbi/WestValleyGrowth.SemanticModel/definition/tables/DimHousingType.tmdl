@@ -1,0 +1,31 @@
+table DimHousingType
+	lineageTag: 55c9b997-e0bf-597d-a420-e12651815ef5
+
+	column TypeKey
+		dataType: int64
+		isHidden
+		lineageTag: d222c3f7-5760-50ac-8f1c-0c55b90e2754
+		summarizeBy: none
+		sourceColumn: TypeKey
+
+	column HousingType
+		dataType: string
+		lineageTag: 6807b4a4-b435-5a6d-8586-ac3b06538f12
+		summarizeBy: none
+		sourceColumn: HousingType
+
+	column HousingGroup
+		dataType: string
+		lineageTag: 3a53c4f8-11c8-5d5e-8af4-6dc315ed58c2
+		summarizeBy: none
+		sourceColumn: HousingGroup
+
+	partition DimHousingType = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\DimHousingType.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"TypeKey", Int64.Type}, {"HousingType", type text}, {"HousingGroup", type text}})
+				in
+				    Typed
+

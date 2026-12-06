@@ -1,0 +1,82 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "health_08",
+  "position": {
+    "x": 592,
+    "y": 486,
+    "z": 800,
+    "width": 672,
+    "height": 220,
+    "tabOrder": 800
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "How the data flows",
+                    "textStyle": {
+                      "fontSize": "13pt",
+                      "color": "#14365C",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Bronze: public files saved exactly as published, with size, hash and time.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#323F4B"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Silver: parsed and typed Parquet; Arizona West Valley cities only.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#323F4B"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Gold: star schema Parquet built with DuckDB SQL, read by Power BI.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#323F4B"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Local lakehouse on one laptop; the same layers map to Microsoft Fabric.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#323F4B"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

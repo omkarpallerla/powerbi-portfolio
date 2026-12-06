@@ -1,0 +1,7 @@
+role 'Goodyear Viewer'
+	modelPermission: read
+
+	tablePermission DimCity = [City] = "Goodyear"
+
+	annotation PBI_Id = e3b43d5a266f4c16996b04e2e344836a
+
