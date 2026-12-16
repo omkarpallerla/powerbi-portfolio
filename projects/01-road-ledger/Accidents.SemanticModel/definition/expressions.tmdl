@@ -1,0 +1,36 @@
+expression archive =
+		let
+		    Source = File.Contents("C:\powerbi-portfolio\projects\01-road-ledger\data\archive.zip")
+		in
+		    Source
+	lineageTag: af8b973d-2a40-4c22-9f28-88e7402ccfc5
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Binary
+
+expression 'Errors in accident_data' =
+		let
+		Source = accident_data,
+		  #"Detected Type Mismatches" = let
+		    tableWithOnlyPrimitiveTypes = Table.SelectColumns(Source, Table.ColumnsOfType(Source, {type nullable number, type nullable text, type nullable logical, type nullable date, type nullable datetime, type nullable datetimezone, type nullable time, type nullable duration})),
+		    recordTypeFields = Type.RecordFields(Type.TableRow(Value.Type(tableWithOnlyPrimitiveTypes))),
+		    fieldNames = Record.FieldNames(recordTypeFields),
+		    fieldTypes = List.Transform(Record.ToList(recordTypeFields), each [Type]),
+		    pairs = List.Transform(List.Positions(fieldNames), (i) => {fieldNames{i}, (v) => if v = null or Value.Is(v, fieldTypes{i}) then v else error [Message = "The type of the value does not match the type of the column.", Detail = v], fieldTypes{i}})
+		in
+		    Table.TransformColumns(Source, pairs),
+		  #"Added Index" = Table.AddIndexColumn(#"Detected Type Mismatches", "Row Number" ,1),
+		  #"Kept Errors" = Table.SelectRowsWithErrors(#"Added Index", {"Index", "Accident_Severity", "Accident Date", "Latitude", "Light_Conditions", "District Area", "Longitude", "Number_of_Casualties", "Number_of_Vehicles", "Road_Surface_Conditions", "Road_Type", "Urban_or_Rural_Area", "Weather_Conditions", "Vehicle_Type"}),
+		  #"Reordered Columns" = Table.ReorderColumns(#"Kept Errors", {"Row Number", "Index", "Accident_Severity", "Accident Date", "Latitude", "Light_Conditions", "District Area", "Longitude", "Number_of_Casualties", "Number_of_Vehicles", "Road_Surface_Conditions", "Road_Type", "Urban_or_Rural_Area", "Weather_Conditions", "Vehicle_Type"}),
+		    #"Removed Columns" = Table.RemoveColumns(#"Reordered Columns",{"Row Number"}),
+		    #"Removed Errors" = Table.RemoveRowsWithErrors(#"Removed Columns", {"Latitude"})
+		in
+		    #"Removed Errors"
+	lineageTag: b5808081-9929-46ac-8a0d-a704590a98c3
+	queryGroup: 'Query Errors - 10/19/2026 1:41:08 PM'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

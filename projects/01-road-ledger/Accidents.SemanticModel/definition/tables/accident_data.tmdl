@@ -1,0 +1,143 @@
+table accident_data
+	lineageTag: e87dccf5-9c85-4cad-a836-a7ddf9d0b8a5
+
+	column Index
+		dataType: string
+		lineageTag: 5575047d-9d0d-49ec-92f5-a9590ae260af
+		summarizeBy: none
+		sourceColumn: Index
+
+		annotation SummarizationSetBy = Automatic
+
+	column Accident_Severity
+		dataType: string
+		lineageTag: 3a918dba-cd2b-43e5-8f9e-e09a714894fa
+		summarizeBy: none
+		sourceColumn: Accident_Severity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Accident Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 82391d45-4a28-471e-8cb0-e6358b7a52a7
+		summarizeBy: none
+		sourceColumn: Accident Date
+
+		variation Variation
+			isDefault
+			relationship: 385a6ee6-ba1a-4c3b-a481-ef3d32eebe3f
+			defaultHierarchy: LocalDateTable_a6d334a3-45f5-4348-a9fe-91780c240121.'Date Hierarchy'
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Latitude
+		dataType: double
+		lineageTag: 79a1f4b0-5fbe-4e7a-8ede-1164d8f3b6db
+		summarizeBy: sum
+		sourceColumn: Latitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Light_Conditions
+		dataType: string
+		lineageTag: 5bb7e54e-8002-4d3d-9da1-e86c16c6fb07
+		summarizeBy: none
+		sourceColumn: Light_Conditions
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'District Area'
+		dataType: string
+		lineageTag: 8e14ff56-82a0-4d39-91ad-564fc8165585
+		summarizeBy: none
+		sourceColumn: District Area
+
+		annotation SummarizationSetBy = Automatic
+
+	column Longitude
+		dataType: double
+		lineageTag: 4571a3cf-1976-4dac-b5e1-e0637bf708f8
+		summarizeBy: sum
+		sourceColumn: Longitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Number_of_Casualties
+		dataType: int64
+		formatString: 0
+		lineageTag: 4869930c-a744-4d1a-bf84-88ce822864a3
+		summarizeBy: sum
+		sourceColumn: Number_of_Casualties
+
+		annotation SummarizationSetBy = Automatic
+
+	column Number_of_Vehicles
+		dataType: int64
+		formatString: 0
+		lineageTag: 3b877b00-ff6f-4dea-810c-ca3b0f17b435
+		summarizeBy: sum
+		sourceColumn: Number_of_Vehicles
+
+		annotation SummarizationSetBy = Automatic
+
+	column Road_Surface_Conditions
+		dataType: string
+		lineageTag: e1274848-c93f-4582-a7b2-8ada8204d24f
+		summarizeBy: none
+		sourceColumn: Road_Surface_Conditions
+
+		annotation SummarizationSetBy = Automatic
+
+	column Road_Type
+		dataType: string
+		lineageTag: eb9bd3b7-87ca-4917-9a33-bbd35694cbd1
+		summarizeBy: none
+		sourceColumn: Road_Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Urban_or_Rural_Area
+		dataType: string
+		lineageTag: 9651b47f-af8e-4360-b69f-17aed8a6d750
+		summarizeBy: none
+		sourceColumn: Urban_or_Rural_Area
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weather_Conditions
+		dataType: string
+		lineageTag: 847f85ae-ec7c-435f-a801-60ae5d505f90
+		summarizeBy: none
+		sourceColumn: Weather_Conditions
+
+		annotation SummarizationSetBy = Automatic
+
+	column Vehicle_Type
+		dataType: string
+		lineageTag: bf835936-35bb-4271-89fb-bd4f1db53b87
+		summarizeBy: none
+		sourceColumn: Vehicle_Type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition accident_data = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\powerbi-portfolio\projects\01-road-ledger\data\accident_data.csv"),[Delimiter=",", Columns=14, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Index", type text}, {"Accident_Severity", type text}, {"Accident Date", type text}, {"Latitude", type number}, {"Light_Conditions", type text}, {"District Area", type text}, {"Longitude", type number}, {"Number_of_Casualties", Int64.Type}, {"Number_of_Vehicles", Int64.Type}, {"Road_Surface_Conditions", type text}, {"Road_Type", type text}, {"Urban_or_Rural_Area", type text}, {"Weather_Conditions", type text}, {"Vehicle_Type", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

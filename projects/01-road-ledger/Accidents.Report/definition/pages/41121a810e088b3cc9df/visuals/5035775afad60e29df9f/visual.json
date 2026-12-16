@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "5035775afad60e29df9f",
+  "position": {
+    "x": 658,
+    "y": 170,
+    "z": 5,
+    "height": 150,
+    "width": 285,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Risk x Motorcycle"
+                }
+              },
+              "queryRef": "_Measures.Risk x Motorcycle",
+              "nativeQueryRef": "Risk x Motorcycle"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

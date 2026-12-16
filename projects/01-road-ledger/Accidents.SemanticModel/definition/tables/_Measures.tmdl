@@ -1,0 +1,747 @@
+/// Home table for all report measures, organized in display folders.
+table _Measures
+	lineageTag: 76c9f6ea-2076-4faa-98cc-8bacad5467bb
+
+	/// Number of accident records.
+	measure 'Total Accidents' = COUNTROWS ( accident_data )
+		formatString: #,0
+		displayFolder: 01 Core KPIs
+		lineageTag: 2e16f1f7-b7b1-4c57-a80a-25ddfc3347e6
+
+	measure 'Total Casualties' = SUM ( accident_data[Number_of_Casualties] )
+		formatString: #,0
+		displayFolder: 01 Core KPIs
+		lineageTag: 38dabc1c-85e2-4d4f-8e3b-93022cfefe39
+
+	measure 'Total Vehicles' = SUM ( accident_data[Number_of_Vehicles] )
+		formatString: #,0
+		displayFolder: 01 Core KPIs
+		lineageTag: 99feeedd-53ec-446f-b668-32f454f28a9e
+
+	measure 'Avg Casualties per Accident' = DIVIDE ( [Total Casualties], [Total Accidents] )
+		formatString: #,0.00
+		displayFolder: 01 Core KPIs
+		lineageTag: f6b04218-7118-4d28-97e1-4bba58ec0f23
+
+	measure 'Avg Vehicles per Accident' = DIVIDE ( [Total Vehicles], [Total Accidents] )
+		formatString: #,0.00
+		displayFolder: 01 Core KPIs
+		lineageTag: ff1ce414-68d1-4fd6-9dd0-ca79d2103bce
+
+	measure 'Casualties per Vehicle' = DIVIDE ( [Total Casualties], [Total Vehicles] )
+		formatString: #,0.00
+		displayFolder: 01 Core KPIs
+		lineageTag: 9e59872f-3391-4a3f-acd7-f1a5c8008d80
+
+	measure 'Max Casualties in One Accident' = MAX ( accident_data[Number_of_Casualties] )
+		formatString: #,0
+		displayFolder: 01 Core KPIs
+		lineageTag: db6629b2-3b07-40ee-ba48-fb0687178020
+
+	measure 'Districts with Accidents' = DISTINCTCOUNT ( accident_data[District Area] )
+		formatString: #,0
+		displayFolder: 01 Core KPIs
+		lineageTag: dc64b0a3-584b-418e-b04d-c643562dda49
+
+	/// Accidents divided by calendar days in the current filter context.
+	measure 'Avg Accidents per Day' = DIVIDE ( [Total Accidents], COUNTROWS ( 'Calendar' ) )
+		formatString: #,0.0
+		displayFolder: 01 Core KPIs
+		lineageTag: 2ef84990-8f94-4c13-aeca-4b1be2298561
+
+	measure 'Avg Casualties per Day' = DIVIDE ( [Total Casualties], COUNTROWS ( 'Calendar' ) )
+		formatString: #,0.0
+		displayFolder: 01 Core KPIs
+		lineageTag: d556f474-ad6c-4a97-b6d1-c6a291dc11d7
+
+	measure 'Fatal Accidents' = CALCULATE ( [Total Accidents], KEEPFILTERS ( accident_data[Accident_Severity] = "Fatal" ) )
+		formatString: #,0
+		displayFolder: 02 Severity
+		lineageTag: 6ff6cab2-1e16-4d39-9cb7-dc58814b39da
+
+	measure 'Serious Accidents' = CALCULATE ( [Total Accidents], KEEPFILTERS ( accident_data[Accident_Severity] = "Serious" ) )
+		formatString: #,0
+		displayFolder: 02 Severity
+		lineageTag: 9db69bd1-08a0-4115-8998-dfe956c30fe8
+
+	measure 'Slight Accidents' = CALCULATE ( [Total Accidents], KEEPFILTERS ( accident_data[Accident_Severity] = "Slight" ) )
+		formatString: #,0
+		displayFolder: 02 Severity
+		lineageTag: 45c9294e-cb94-4491-a405-cfb90c133450
+
+	/// Killed or Seriously Injured: fatal plus serious accidents.
+	measure 'KSI Accidents' = [Fatal Accidents] + [Serious Accidents]
+		formatString: #,0
+		displayFolder: 02 Severity
+		lineageTag: 8b058073-b642-40ea-bfc8-12055299f8e5
+
+	/// Casualties in accidents classified as fatal.
+	measure 'Fatal Casualties' = CALCULATE ( [Total Casualties], KEEPFILTERS ( accident_data[Accident_Severity] = "Fatal" ) )
+		formatString: #,0
+		displayFolder: 02 Severity
+		lineageTag: 5eb290fa-95ac-474c-b1bf-b5b38fa48f80
+
+	measure 'Serious Casualties' = CALCULATE ( [Total Casualties], KEEPFILTERS ( accident_data[Accident_Severity] = "Serious" ) )
+		formatString: #,0
+		displayFolder: 02 Severity
+		lineageTag: 5d6c9a98-2e8c-4cfa-ae22-72a49a046538
+
+	measure 'Slight Casualties' = CALCULATE ( [Total Casualties], KEEPFILTERS ( accident_data[Accident_Severity] = "Slight" ) )
+		formatString: #,0
+		displayFolder: 02 Severity
+		lineageTag: 636646c4-87ba-4b16-a170-b490d57bef28
+
+	measure 'KSI Casualties' = [Fatal Casualties] + [Serious Casualties]
+		formatString: #,0
+		displayFolder: 02 Severity
+		lineageTag: ffac203d-9422-4b64-9738-24fa31439176
+
+	measure 'Fatal Accident %' = DIVIDE ( [Fatal Accidents], [Total Accidents] )
+		formatString: 0.00%
+		displayFolder: 02 Severity
+		lineageTag: 7c145657-88ed-412e-9eef-01db16b0da19
+
+	measure 'Serious Accident %' = DIVIDE ( [Serious Accidents], [Total Accidents] )
+		formatString: 0.00%
+		displayFolder: 02 Severity
+		lineageTag: 808c511f-1d92-4857-83f2-70a0d3347988
+
+	measure 'Slight Accident %' = DIVIDE ( [Slight Accidents], [Total Accidents] )
+		formatString: 0.00%
+		displayFolder: 02 Severity
+		lineageTag: ebb1d48d-5be5-41e5-82d8-1eaf16d278af
+
+	measure 'KSI %' = DIVIDE ( [KSI Accidents], [Total Accidents] )
+		formatString: 0.00%
+		displayFolder: 02 Severity
+		lineageTag: c9001b6e-0f8f-4125-9a99-2f20d6dcef4e
+
+	measure 'Fatal Accidents per 1,000' = DIVIDE ( [Fatal Accidents], [Total Accidents] ) * 1000
+		formatString: #,0.0
+		displayFolder: 02 Severity
+		lineageTag: bd7824fb-3a39-477f-b423-746579698d4f
+
+	measure 'Casualties per Fatal Accident' = DIVIDE ( [Fatal Casualties], [Fatal Accidents] )
+		formatString: #,0.00
+		displayFolder: 02 Severity
+		lineageTag: 8cdde527-1c4f-4ce4-aec9-2bc0fdeaf6f3
+
+	measure 'Accidents PY' = CALCULATE ( [Total Accidents], SAMEPERIODLASTYEAR ( 'Calendar'[Date] ) )
+		formatString: #,0
+		displayFolder: 03 Time Intelligence\Accidents
+		lineageTag: ee180d15-9c18-4b92-9583-8e4befb4caa2
+
+	measure 'Accidents YoY Change' =
+			VAR Cur = [Total Accidents]
+			VAR Prev = [Accidents PY]
+			RETURN IF ( NOT ISBLANK ( Cur ) && NOT ISBLANK ( Prev ), Cur - Prev )
+		formatString: +#,0;-#,0;0
+		displayFolder: 03 Time Intelligence\Accidents
+		lineageTag: d5834681-9d42-4693-b20b-966eaa5d8a32
+
+	measure 'Accidents YoY %' = DIVIDE ( [Accidents YoY Change], [Accidents PY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 03 Time Intelligence\Accidents
+		lineageTag: 0b14c7f9-c758-4817-a540-0a274ba66ba5
+
+	measure 'Accidents YTD' = TOTALYTD ( [Total Accidents], 'Calendar'[Date] )
+		formatString: #,0
+		displayFolder: 03 Time Intelligence\Accidents
+		lineageTag: f4c2405a-070c-467f-9be6-315dce888dd2
+
+	measure 'Accidents PYTD' = CALCULATE ( [Accidents YTD], SAMEPERIODLASTYEAR ( 'Calendar'[Date] ) )
+		formatString: #,0
+		displayFolder: 03 Time Intelligence\Accidents
+		lineageTag: f0006f0b-2408-4aee-8794-ee5e869428aa
+
+	measure 'Accidents YTD vs PYTD %' = DIVIDE ( [Accidents YTD] - [Accidents PYTD], [Accidents PYTD] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 03 Time Intelligence\Accidents
+		lineageTag: 9848bca8-a7ae-431c-85af-fcac7b3a6a24
+
+	measure 'Accidents QTD' = TOTALQTD ( [Total Accidents], 'Calendar'[Date] )
+		formatString: #,0
+		displayFolder: 03 Time Intelligence\Accidents
+		lineageTag: 145c27a2-526b-47cd-9b8c-4f18d1718685
+
+	measure 'Accidents MTD' = TOTALMTD ( [Total Accidents], 'Calendar'[Date] )
+		formatString: #,0
+		displayFolder: 03 Time Intelligence\Accidents
+		lineageTag: 956a9d33-49b3-499d-a80e-348074cf8533
+
+	measure 'Accidents PM' = CALCULATE ( [Total Accidents], DATEADD ( 'Calendar'[Date], -1, MONTH ) )
+		formatString: #,0
+		displayFolder: 03 Time Intelligence\Accidents
+		lineageTag: 6f2b3459-ff15-41a7-b8a3-891acbd7a657
+
+	measure 'Accidents MoM %' =
+			VAR Cur = [Total Accidents]
+			VAR Prev = [Accidents PM]
+			RETURN IF ( NOT ISBLANK ( Cur ) && NOT ISBLANK ( Prev ), DIVIDE ( Cur - Prev, Prev ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 03 Time Intelligence\Accidents
+		lineageTag: 183dddc6-0f5b-4f6d-9e50-a0f32c923242
+
+	measure 'Accidents Rolling 12M' = CALCULATE ( [Total Accidents], DATESINPERIOD ( 'Calendar'[Date], MAX ( 'Calendar'[Date] ), -12, MONTH ) )
+		formatString: #,0
+		displayFolder: 03 Time Intelligence\Accidents
+		lineageTag: c7f9941c-60b8-4a23-980c-38b678d4ebda
+
+	measure 'Accidents 30D Moving Avg' = DIVIDE ( CALCULATE ( [Total Accidents], DATESINPERIOD ( 'Calendar'[Date], MAX ( 'Calendar'[Date] ), -30, DAY ) ), 30 )
+		formatString: #,0.0
+		displayFolder: 03 Time Intelligence\Accidents
+		lineageTag: 4915b641-1980-4808-8dee-f471760f93a3
+
+	measure 'Casualties PY' = CALCULATE ( [Total Casualties], SAMEPERIODLASTYEAR ( 'Calendar'[Date] ) )
+		formatString: #,0
+		displayFolder: 03 Time Intelligence\Casualties
+		lineageTag: 9ed40483-f85c-49e5-8a1e-c32cf57b5267
+
+	measure 'Casualties YoY Change' =
+			VAR Cur = [Total Casualties]
+			VAR Prev = [Casualties PY]
+			RETURN IF ( NOT ISBLANK ( Cur ) && NOT ISBLANK ( Prev ), Cur - Prev )
+		formatString: +#,0;-#,0;0
+		displayFolder: 03 Time Intelligence\Casualties
+		lineageTag: c7f18c7b-9a79-4424-a2e9-0efbf45a0f78
+
+	measure 'Casualties YoY %' = DIVIDE ( [Casualties YoY Change], [Casualties PY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 03 Time Intelligence\Casualties
+		lineageTag: 7efab5ea-c1d3-46c4-8e5b-b3f911b08168
+
+	measure 'Casualties YTD' = TOTALYTD ( [Total Casualties], 'Calendar'[Date] )
+		formatString: #,0
+		displayFolder: 03 Time Intelligence\Casualties
+		lineageTag: a230a4d6-81ff-4627-8c2e-aa0a71753096
+
+	measure 'Casualties PYTD' = CALCULATE ( [Casualties YTD], SAMEPERIODLASTYEAR ( 'Calendar'[Date] ) )
+		formatString: #,0
+		displayFolder: 03 Time Intelligence\Casualties
+		lineageTag: b7c15de8-77fa-4802-b00c-d84fbfbe919f
+
+	measure 'Casualties MTD' = TOTALMTD ( [Total Casualties], 'Calendar'[Date] )
+		formatString: #,0
+		displayFolder: 03 Time Intelligence\Casualties
+		lineageTag: d789fb43-49c3-4f22-84e8-23c251d1513b
+
+	measure 'Casualties PM' = CALCULATE ( [Total Casualties], DATEADD ( 'Calendar'[Date], -1, MONTH ) )
+		formatString: #,0
+		displayFolder: 03 Time Intelligence\Casualties
+		lineageTag: 0ebb2302-294c-410d-b51d-c3a330ad74e2
+
+	measure 'Casualties MoM %' =
+			VAR Cur = [Total Casualties]
+			VAR Prev = [Casualties PM]
+			RETURN IF ( NOT ISBLANK ( Cur ) && NOT ISBLANK ( Prev ), DIVIDE ( Cur - Prev, Prev ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 03 Time Intelligence\Casualties
+		lineageTag: 04db9445-45fd-408c-b566-1f9e5a596827
+
+	measure 'Casualties Rolling 12M' = CALCULATE ( [Total Casualties], DATESINPERIOD ( 'Calendar'[Date], MAX ( 'Calendar'[Date] ), -12, MONTH ) )
+		formatString: #,0
+		displayFolder: 03 Time Intelligence\Casualties
+		lineageTag: c95e8b33-75ac-4f88-9442-5537938c3ad2
+
+	measure 'Fatal Accidents PY' = CALCULATE ( [Fatal Accidents], SAMEPERIODLASTYEAR ( 'Calendar'[Date] ) )
+		formatString: #,0
+		displayFolder: 03 Time Intelligence\Severity
+		lineageTag: 98e1a72e-9a09-4dd9-9931-bc13e2bb29a5
+
+	measure 'Fatal Accidents YoY %' =
+			VAR Cur = [Fatal Accidents]
+			VAR Prev = [Fatal Accidents PY]
+			RETURN IF ( NOT ISBLANK ( Cur ) && NOT ISBLANK ( Prev ), DIVIDE ( Cur - Prev, Prev ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 03 Time Intelligence\Severity
+		lineageTag: 203d72d2-daef-44b5-8b1e-2b463cb3deb0
+
+	measure 'Fatal Casualties PY' = CALCULATE ( [Fatal Casualties], SAMEPERIODLASTYEAR ( 'Calendar'[Date] ) )
+		formatString: #,0
+		displayFolder: 03 Time Intelligence\Severity
+		lineageTag: 85caf7cd-6390-4b7e-8875-4f80a8887794
+
+	measure 'Fatal Casualties YoY %' =
+			VAR Cur = [Fatal Casualties]
+			VAR Prev = [Fatal Casualties PY]
+			RETURN IF ( NOT ISBLANK ( Cur ) && NOT ISBLANK ( Prev ), DIVIDE ( Cur - Prev, Prev ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 03 Time Intelligence\Severity
+		lineageTag: c3305c9c-d411-455c-bf5c-5632d00e6edd
+
+	measure 'KSI Accidents PY' = CALCULATE ( [KSI Accidents], SAMEPERIODLASTYEAR ( 'Calendar'[Date] ) )
+		formatString: #,0
+		displayFolder: 03 Time Intelligence\Severity
+		lineageTag: ec089c74-5d9c-4585-90d9-38e2846b2d7f
+
+	measure 'KSI Accidents YoY %' =
+			VAR Cur = [KSI Accidents]
+			VAR Prev = [KSI Accidents PY]
+			RETURN IF ( NOT ISBLANK ( Cur ) && NOT ISBLANK ( Prev ), DIVIDE ( Cur - Prev, Prev ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 03 Time Intelligence\Severity
+		lineageTag: df7d3acb-ce09-4e49-b19f-74d6f7b33040
+
+	measure 'Daylight Accidents' = CALCULATE ( [Total Accidents], KEEPFILTERS ( accident_data[Light_Conditions] = "Daylight" ) )
+		formatString: #,0
+		displayFolder: 04 Conditions\Light
+		lineageTag: 2922ca7b-124d-466a-a3f8-a53f2f954070
+
+	/// All four Darkness light-condition categories.
+	measure 'Darkness Accidents' = CALCULATE ( [Total Accidents], KEEPFILTERS ( LEFT ( accident_data[Light_Conditions], 8 ) = "Darkness" ) )
+		formatString: #,0
+		displayFolder: 04 Conditions\Light
+		lineageTag: 692a79ac-3c9f-4c5d-9a62-a71b16b6a034
+
+	measure 'Unlit Darkness Accidents' = CALCULATE ( [Total Accidents], KEEPFILTERS ( accident_data[Light_Conditions] IN { "Darkness - no lighting", "Darkness - lights unlit" } ) )
+		formatString: #,0
+		displayFolder: 04 Conditions\Light
+		lineageTag: 277cecf9-040b-4ef5-bc35-ee5ccafb835c
+
+	measure 'Darkness %' = DIVIDE ( [Darkness Accidents], [Total Accidents] )
+		formatString: 0.0%
+		displayFolder: 04 Conditions\Light
+		lineageTag: ede1065d-1c58-490e-a91a-d02a99b18044
+
+	measure 'Fatal % in Darkness' = DIVIDE ( CALCULATE ( [Fatal Accidents], KEEPFILTERS ( LEFT ( accident_data[Light_Conditions], 8 ) = "Darkness" ) ), [Darkness Accidents] )
+		formatString: 0.00%
+		displayFolder: 04 Conditions\Light
+		lineageTag: dd24eb41-ae1c-4003-95e9-652a8a847c50
+
+	measure 'Fatal % in Daylight' = DIVIDE ( CALCULATE ( [Fatal Accidents], KEEPFILTERS ( accident_data[Light_Conditions] = "Daylight" ) ), [Daylight Accidents] )
+		formatString: 0.00%
+		displayFolder: 04 Conditions\Light
+		lineageTag: 40d1f21f-b697-44ce-a423-9205760da040
+
+	measure 'Fine Weather Accidents' = CALCULATE ( [Total Accidents], KEEPFILTERS ( accident_data[Weather_Conditions] = "Fine no high winds" ) )
+		formatString: #,0
+		displayFolder: 04 Conditions\Weather
+		lineageTag: 5b8e9a82-d694-4a8d-9cf9-7cbaedcca47b
+
+	/// Rain, snow, fog or high winds. Excludes Other and blank.
+	measure 'Adverse Weather Accidents' = CALCULATE ( [Total Accidents], KEEPFILTERS ( accident_data[Weather_Conditions] IN { "Raining no high winds", "Raining + high winds", "Snowing no high winds", "Snowing + high winds", "Fog or mist", "Fine + high winds" } ) )
+		formatString: #,0
+		displayFolder: 04 Conditions\Weather
+		lineageTag: 3e6195b1-ba86-4536-b6e9-7d0b7ebb5f44
+
+	measure 'Adverse Weather %' = DIVIDE ( [Adverse Weather Accidents], [Total Accidents] )
+		formatString: 0.0%
+		displayFolder: 04 Conditions\Weather
+		lineageTag: 43268651-ae01-4744-b68c-91ed8c9affd3
+
+	measure 'Rain Accidents' = CALCULATE ( [Total Accidents], KEEPFILTERS ( LEFT ( accident_data[Weather_Conditions], 7 ) = "Raining" ) )
+		formatString: #,0
+		displayFolder: 04 Conditions\Weather
+		lineageTag: 10d5c21e-45c5-4d4d-86d6-b5b79fcb5db9
+
+	measure 'Snow Accidents' = CALCULATE ( [Total Accidents], KEEPFILTERS ( LEFT ( accident_data[Weather_Conditions], 7 ) = "Snowing" ) )
+		formatString: #,0
+		displayFolder: 04 Conditions\Weather
+		lineageTag: b71b723d-33bf-402e-a16b-bb13b997cfa2
+
+	measure 'Fog Accidents' = CALCULATE ( [Total Accidents], KEEPFILTERS ( accident_data[Weather_Conditions] = "Fog or mist" ) )
+		formatString: #,0
+		displayFolder: 04 Conditions\Weather
+		lineageTag: a8c245a2-6ad0-4ac1-8fb7-58aa808db792
+
+	measure 'High Wind Accidents' = CALCULATE ( [Total Accidents], KEEPFILTERS ( CONTAINSSTRING ( accident_data[Weather_Conditions], "+ high winds" ) ) )
+		formatString: #,0
+		displayFolder: 04 Conditions\Weather
+		lineageTag: 4edc56cd-cd8b-41dd-9b35-f3281a9edb84
+
+	measure 'Dry Surface Accidents' = CALCULATE ( [Total Accidents], KEEPFILTERS ( accident_data[Road_Surface_Conditions] = "Dry" ) )
+		formatString: #,0
+		displayFolder: 04 Conditions\Road Surface
+		lineageTag: d6cce907-e325-47b0-8eb4-edea1ae95229
+
+	measure 'Wet Surface Accidents' = CALCULATE ( [Total Accidents], KEEPFILTERS ( accident_data[Road_Surface_Conditions] = "Wet or damp" ) )
+		formatString: #,0
+		displayFolder: 04 Conditions\Road Surface
+		lineageTag: 9e175523-094b-4773-91ee-89eda5b49450
+
+	measure 'Snow or Ice Surface Accidents' = CALCULATE ( [Total Accidents], KEEPFILTERS ( accident_data[Road_Surface_Conditions] IN { "Snow", "Frost or ice" } ) )
+		formatString: #,0
+		displayFolder: 04 Conditions\Road Surface
+		lineageTag: 6b7a3f45-6612-4499-a8c6-27982ce88f92
+
+	/// Wet, snow, ice or flooded surfaces.
+	measure 'Hazardous Surface Accidents' = CALCULATE ( [Total Accidents], KEEPFILTERS ( accident_data[Road_Surface_Conditions] IN { "Wet or damp", "Snow", "Frost or ice", "Flood over 3cm. deep" } ) )
+		formatString: #,0
+		displayFolder: 04 Conditions\Road Surface
+		lineageTag: eb3a896b-c958-401e-8e7a-631129241bbb
+
+	measure 'Hazardous Surface %' = DIVIDE ( [Hazardous Surface Accidents], [Total Accidents] )
+		formatString: 0.0%
+		displayFolder: 04 Conditions\Road Surface
+		lineageTag: fcf55123-e8f1-4746-8a5b-2fad7c26c4a0
+
+	/// Accidents with darkness, adverse weather or a hazardous surface (any of the three).
+	measure 'Adverse Condition Accidents' =
+			COUNTROWS (
+			    FILTER (
+			        accident_data,
+			        LEFT ( accident_data[Light_Conditions], 8 ) = "Darkness"
+			            || accident_data[Weather_Conditions] IN { "Raining no high winds", "Raining + high winds", "Snowing no high winds", "Snowing + high winds", "Fog or mist", "Fine + high winds" }
+			            || accident_data[Road_Surface_Conditions] IN { "Wet or damp", "Snow", "Frost or ice", "Flood over 3cm. deep" }
+			    )
+			)
+		formatString: #,0
+		displayFolder: 04 Conditions\Combined
+		lineageTag: 7c3f9a46-b69c-4a5f-be2e-0710ebac2d45
+
+	measure 'Adverse Condition %' = DIVIDE ( [Adverse Condition Accidents], [Total Accidents] )
+		formatString: 0.0%
+		displayFolder: 04 Conditions\Combined
+		lineageTag: db3955c7-3dab-4cab-a887-e2998f78804b
+
+	measure 'Urban Accidents' = CALCULATE ( [Total Accidents], KEEPFILTERS ( accident_data[Urban_or_Rural_Area] = "Urban" ) )
+		formatString: #,0
+		displayFolder: 05 Location
+		lineageTag: 315ff301-261a-49a0-81e7-f22bdc38b82f
+
+	measure 'Rural Accidents' = CALCULATE ( [Total Accidents], KEEPFILTERS ( accident_data[Urban_or_Rural_Area] = "Rural" ) )
+		formatString: #,0
+		displayFolder: 05 Location
+		lineageTag: b8cc2992-cf36-4317-8415-843aa90c386f
+
+	measure 'Urban %' = DIVIDE ( [Urban Accidents], [Total Accidents] )
+		formatString: 0.0%
+		displayFolder: 05 Location
+		lineageTag: 78b7c5e7-1568-449e-944d-8b066a2645af
+
+	measure 'Rural %' = DIVIDE ( [Rural Accidents], [Total Accidents] )
+		formatString: 0.0%
+		displayFolder: 05 Location
+		lineageTag: 741ac5c6-bb82-46aa-a52e-99d9f8e94e67
+
+	measure 'Fatal % Urban' = DIVIDE ( CALCULATE ( [Fatal Accidents], KEEPFILTERS ( accident_data[Urban_or_Rural_Area] = "Urban" ) ), [Urban Accidents] )
+		formatString: 0.00%
+		displayFolder: 05 Location
+		lineageTag: 6b63b227-257b-49a9-aff5-c369ad7c89ee
+
+	measure 'Fatal % Rural' = DIVIDE ( CALCULATE ( [Fatal Accidents], KEEPFILTERS ( accident_data[Urban_or_Rural_Area] = "Rural" ) ), [Rural Accidents] )
+		formatString: 0.00%
+		displayFolder: 05 Location
+		lineageTag: 1cc68d09-b4c6-43ed-ab7d-dfbf65a0742a
+
+	measure 'Avg Accidents per District' = DIVIDE ( [Total Accidents], [Districts with Accidents] )
+		formatString: #,0.0
+		displayFolder: 05 Location
+		lineageTag: ad914395-6ba1-463c-aa57-ff72d62314ff
+
+	/// District with the most accidents in the current context.
+	measure 'Top District' = CONCATENATEX ( TOPN ( 1, VALUES ( accident_data[District Area] ), [Total Accidents], DESC ), accident_data[District Area], ", " )
+		displayFolder: 05 Location
+		lineageTag: 2fddfb0e-2fd6-4c24-8df7-6024f6b8a89c
+
+	measure 'Top District Accidents' = MAXX ( VALUES ( accident_data[District Area] ), [Total Accidents] )
+		formatString: #,0
+		displayFolder: 05 Location
+		lineageTag: bcffc0f2-59f0-4d83-94a5-4103b08e209e
+
+	measure 'Single Carriageway Accidents' = CALCULATE ( [Total Accidents], KEEPFILTERS ( accident_data[Road_Type] = "Single carriageway" ) )
+		formatString: #,0
+		displayFolder: 05 Location\Road Type
+		lineageTag: 6d241f52-e477-468a-a3fc-dac1c0ff2dfc
+
+	measure 'Dual Carriageway Accidents' = CALCULATE ( [Total Accidents], KEEPFILTERS ( accident_data[Road_Type] = "Dual carriageway" ) )
+		formatString: #,0
+		displayFolder: 05 Location\Road Type
+		lineageTag: 9c052ad1-b130-4209-868e-805aeda96fbb
+
+	measure 'Roundabout Accidents' = CALCULATE ( [Total Accidents], KEEPFILTERS ( accident_data[Road_Type] = "Roundabout" ) )
+		formatString: #,0
+		displayFolder: 05 Location\Road Type
+		lineageTag: e68cfa4c-08e1-4842-8967-d23893ce4d7d
+
+	measure 'One Way Street Accidents' = CALCULATE ( [Total Accidents], KEEPFILTERS ( accident_data[Road_Type] = "One way street" ) )
+		formatString: #,0
+		displayFolder: 05 Location\Road Type
+		lineageTag: 2d50a226-7341-4f53-aec0-86e614842018
+
+	measure 'Slip Road Accidents' = CALCULATE ( [Total Accidents], KEEPFILTERS ( accident_data[Road_Type] = "Slip road" ) )
+		formatString: #,0
+		displayFolder: 05 Location\Road Type
+		lineageTag: 20a1e42d-2282-4828-b2f8-07845c2a47bc
+
+	measure 'Top Road Type' = CONCATENATEX ( TOPN ( 1, VALUES ( accident_data[Road_Type] ), [Total Accidents], DESC ), accident_data[Road_Type], ", " )
+		displayFolder: 05 Location\Road Type
+		lineageTag: a7fb0cca-cfc2-418c-9fe0-4ad6e41ea5ed
+
+	measure 'Car Accidents' = CALCULATE ( [Total Accidents], KEEPFILTERS ( accident_data[Vehicle_Type] = "Car" ) )
+		formatString: #,0
+		displayFolder: 06 Vehicle
+		lineageTag: 757e202a-d3ec-49df-9cac-47c049217114
+
+	measure 'Taxi Accidents' = CALCULATE ( [Total Accidents], KEEPFILTERS ( accident_data[Vehicle_Type] = "Taxi/Private hire car" ) )
+		formatString: #,0
+		displayFolder: 06 Vehicle
+		lineageTag: 05128353-de52-4386-b6e5-d366fbe54198
+
+	/// All four motorcycle engine-size categories.
+	measure 'Motorcycle Accidents' = CALCULATE ( [Total Accidents], KEEPFILTERS ( LEFT ( accident_data[Vehicle_Type], 10 ) = "Motorcycle" ) )
+		formatString: #,0
+		displayFolder: 06 Vehicle
+		lineageTag: 8be12bf2-51bf-4966-a00e-54ac73ab9eed
+
+	/// Vans and all goods vehicle weight classes.
+	measure 'Goods Vehicle Accidents' = CALCULATE ( [Total Accidents], KEEPFILTERS ( CONTAINSSTRING ( accident_data[Vehicle_Type], "Goods" ) ) )
+		formatString: #,0
+		displayFolder: 06 Vehicle
+		lineageTag: fbc753dc-d5d1-4830-8412-d0ac2f737bff
+
+	measure 'Bus and Coach Accidents' = CALCULATE ( [Total Accidents], KEEPFILTERS ( accident_data[Vehicle_Type] IN { "Bus or coach (17 or more pass seats)", "Minibus (8 - 16 passenger seats)" } ) )
+		formatString: #,0
+		displayFolder: 06 Vehicle
+		lineageTag: 1abb2c54-dc5c-4f5d-b6f3-b27d95829692
+
+	measure 'Agricultural Vehicle Accidents' = CALCULATE ( [Total Accidents], KEEPFILTERS ( accident_data[Vehicle_Type] = "Agricultural vehicle" ) )
+		formatString: #,0
+		displayFolder: 06 Vehicle
+		lineageTag: efc85c76-7466-48e4-9f50-ce96f8e1a24c
+
+	/// Pedal cycles, ridden horses, other vehicle and missing values.
+	measure 'Other Vehicle Accidents' = [Total Accidents] - [Car Accidents] - [Taxi Accidents] - [Motorcycle Accidents] - [Goods Vehicle Accidents] - [Bus and Coach Accidents] - [Agricultural Vehicle Accidents]
+		formatString: #,0
+		displayFolder: 06 Vehicle
+		lineageTag: 752c5293-aef5-4c3b-bf88-43681657d359
+
+	measure 'Car %' = DIVIDE ( [Car Accidents], [Total Accidents] )
+		formatString: 0.0%
+		displayFolder: 06 Vehicle
+		lineageTag: ea51d5ac-7d9a-4ca1-94f6-7dcd7150094a
+
+	measure 'Motorcycle %' = DIVIDE ( [Motorcycle Accidents], [Total Accidents] )
+		formatString: 0.0%
+		displayFolder: 06 Vehicle
+		lineageTag: 1c254970-3624-4926-b820-db0c1a305e66
+
+	measure 'Goods Vehicle %' = DIVIDE ( [Goods Vehicle Accidents], [Total Accidents] )
+		formatString: 0.0%
+		displayFolder: 06 Vehicle
+		lineageTag: 8b076ee2-6a5c-409c-b2e8-a45c4afd86d6
+
+	measure 'Fatal % Motorcycle' = DIVIDE ( CALCULATE ( [Fatal Accidents], KEEPFILTERS ( LEFT ( accident_data[Vehicle_Type], 10 ) = "Motorcycle" ) ), [Motorcycle Accidents] )
+		formatString: 0.00%
+		displayFolder: 06 Vehicle
+		lineageTag: 47714652-0b72-4490-b1b5-c5fa0726aa8a
+
+	measure 'Fatal % Car' = DIVIDE ( CALCULATE ( [Fatal Accidents], KEEPFILTERS ( accident_data[Vehicle_Type] = "Car" ) ), [Car Accidents] )
+		formatString: 0.00%
+		displayFolder: 06 Vehicle
+		lineageTag: c276885b-f6d4-4b7b-aff0-8a135cea195d
+
+	measure 'Top Vehicle Type' = CONCATENATEX ( TOPN ( 1, VALUES ( accident_data[Vehicle_Type] ), [Total Accidents], DESC ), accident_data[Vehicle_Type], ", " )
+		displayFolder: 06 Vehicle
+		lineageTag: ba857025-630b-4108-b5ea-d976ad73d140
+
+	/// Share of accidents within the visible total of the visual.
+	measure '% of Total Accidents' = DIVIDE ( [Total Accidents], CALCULATE ( [Total Accidents], ALLSELECTED () ) )
+		formatString: 0.0%
+		displayFolder: 07 Share and Ranking
+		lineageTag: 6fbff459-4155-45f9-a0b8-afd59b3eb376
+
+	measure '% of Total Casualties' = DIVIDE ( [Total Casualties], CALCULATE ( [Total Casualties], ALLSELECTED () ) )
+		formatString: 0.0%
+		displayFolder: 07 Share and Ranking
+		lineageTag: 6a0bf46b-a46b-4372-a963-61c20294928a
+
+	measure 'District Rank' = IF ( ISINSCOPE ( accident_data[District Area] ), RANKX ( ALLSELECTED ( accident_data[District Area] ), [Total Accidents],, DESC, DENSE ) )
+		formatString: 0
+		displayFolder: 07 Share and Ranking
+		lineageTag: 24f43216-8428-4397-95c4-f1bc378b0892
+
+	measure 'Vehicle Type Rank' = IF ( ISINSCOPE ( accident_data[Vehicle_Type] ), RANKX ( ALLSELECTED ( accident_data[Vehicle_Type] ), [Total Accidents],, DESC, DENSE ) )
+		formatString: 0
+		displayFolder: 07 Share and Ranking
+		lineageTag: 685923c7-f1f7-4041-a2e1-86d13d99e5a0
+
+	measure 'Road Type Rank' = IF ( ISINSCOPE ( accident_data[Road_Type] ), RANKX ( ALLSELECTED ( accident_data[Road_Type] ), [Total Accidents],, DESC, DENSE ) )
+		formatString: 0
+		displayFolder: 07 Share and Ranking
+		lineageTag: dab77006-43cc-413b-9cd8-4b81e6a87351
+
+	measure 'First Data Date' = MIN ( accident_data[Accident Date] )
+		formatString: yyyy-mm-dd
+		displayFolder: 08 Labels
+		lineageTag: e6326402-5ef7-4149-a9c0-de2d395cbb1b
+
+	measure 'Last Data Date' = MAX ( accident_data[Accident Date] )
+		formatString: yyyy-mm-dd
+		displayFolder: 08 Labels
+		lineageTag: 401e8b39-60c9-4707-9424-f34ac21166d7
+
+	measure 'Selected Period Label' = FORMAT ( MIN ( 'Calendar'[Date] ), "mmm yyyy" ) & " - " & FORMAT ( MAX ( 'Calendar'[Date] ), "mmm yyyy" )
+		displayFolder: 08 Labels
+		lineageTag: b798ffe0-197c-401f-8a7d-09af33b97a53
+
+	measure 'Accidents YoY Label' =
+			VAR p = [Accidents YoY %]
+			RETURN IF ( ISBLANK ( p ), "No prior year", FORMAT ( p, "▲ 0.0%;▼ 0.0%;0.0%" ) & " vs PY" )
+		displayFolder: 08 Labels
+		lineageTag: 644c588d-5242-44ab-b438-8559630cc0af
+
+	measure 'Casualties YoY Label' =
+			VAR p = [Casualties YoY %]
+			RETURN IF ( ISBLANK ( p ), "No prior year", FORMAT ( p, "▲ 0.0%;▼ 0.0%;0.0%" ) & " vs PY" )
+		displayFolder: 08 Labels
+		lineageTag: 9878efad-d93b-461e-8a77-b75fba99473e
+
+	/// Use for conditional formatting: red when accidents rise, green when they fall.
+	measure 'YoY Color' =
+			VAR p = [Accidents YoY %]
+			RETURN SWITCH ( TRUE (), ISBLANK ( p ), "#808080", p > 0, "#D64550", "#2E8B57" )
+		displayFolder: 08 Labels
+		lineageTag: 8d434885-7d5e-4a35-afcc-a6816ef33946
+
+	/// Styled KPI card (HTML + inline SVG sparkline). Green when the change vs prior year is favourable, red when unfavourable, grey when flat. Use in the HTML Content visual. Set _LowerIsBetter and _Title at the top to reuse for other metrics.
+	measure 'KPI Card HTML' =
+			VAR _Title = "Total Accidents"
+			VAR _LowerIsBetter = TRUE ()   -- TRUE: a drop is good (green). FALSE: a rise is good.
+			VAR _Cur = [Total Accidents]
+			VAR _Prev = [Accidents PY]
+			VAR _Var = _Cur - _Prev
+			VAR _Pct = DIVIDE ( _Var, _Prev )
+			VAR _Flat = ISBLANK ( _Pct ) || _Var = 0
+			VAR _Up = _Var > 0
+			VAR _Good = IF ( _LowerIsBetter, NOT _Up, _Up )
+			VAR _Accent = IF ( _Flat, "#7A8499", IF ( _Good, "#12A150", "#E5384B" ) )
+			VAR _Tint = IF ( _Flat, "#F3F5F9", IF ( _Good, "#E8F8EF", "#FDEBEE" ) )
+			VAR _Arrow = IF ( _Flat, UNICHAR ( 9654 ), IF ( _Up, UNICHAR ( 9650 ), UNICHAR ( 9660 ) ) )
+			VAR _Sign = IF ( _Flat, "", IF ( _Up, "+", "-" ) )
+			VAR _Verdict = IF ( ISBLANK ( _Prev ), "No prior period", IF ( _Flat, "No change", IF ( _Good, "Improving", "Worsening" ) ) )
+			VAR _ValTxt = FORMAT ( _Cur, "#,0" )
+			VAR _PrevTxt = IF ( ISBLANK ( _Prev ), "n/a", FORMAT ( _Prev, "#,0" ) )
+			VAR _PctTxt = IF ( ISBLANK ( _Pct ), "n/a", _Sign & FORMAT ( ABS ( _Pct ), "0.0%" ) )
+			VAR _VarTxt = IF ( ISBLANK ( _Pct ), "", _Sign & FORMAT ( ABS ( _Var ), "#,0" ) )
+			-- sparkline: last 12 months ending at the latest month in context
+			VAR _W = 240
+			VAR _H = 48
+			VAR _Pad = 4
+			VAR _EndKey = MAX ( 'Calendar'[Year Month Sort] )
+			VAR _Base =
+			    TOPN (
+			        12,
+			        FILTER ( ALL ( 'Calendar'[Year Month Sort] ), 'Calendar'[Year Month Sort] <= _EndKey ),
+			        'Calendar'[Year Month Sort], DESC
+			    )
+			VAR _Series =
+			    ADDCOLUMNS (
+			        _Base,
+			        "@v",
+			            VAR k = 'Calendar'[Year Month Sort]
+			            RETURN CALCULATE ( [Total Accidents], REMOVEFILTERS ( 'Calendar' ), 'Calendar'[Year Month Sort] = k )
+			    )
+			VAR _N = COUNTROWS ( _Series )
+			VAR _Min = MINX ( _Series, [@v] )
+			VAR _Max = MAXX ( _Series, [@v] )
+			VAR _Rng = IF ( _Max = _Min, 1, _Max - _Min )
+			VAR _Pts =
+			    ADDCOLUMNS (
+			        _Series,
+			        "@x", _Pad + DIVIDE ( RANKX ( _Series, 'Calendar'[Year Month Sort], , ASC ) - 1, _N - 1, 0 ) * ( _W - 2 * _Pad ),
+			        "@y", _H - _Pad - DIVIDE ( [@v] - _Min, _Rng ) * ( _H - 2 * _Pad )
+			    )
+			VAR _Line =
+			    CONCATENATEX (
+			        _Pts,
+			        FORMAT ( [@x], "0.0", "en-US" ) & "," & FORMAT ( [@y], "0.0", "en-US" ),
+			        " ", 'Calendar'[Year Month Sort], ASC
+			    )
+			VAR _Area = _Line & " " & FORMAT ( _W - _Pad, "0.0", "en-US" ) & "," & _H & " " & _Pad & "," & _H
+			VAR _LastY = MAXX ( FILTER ( _Pts, 'Calendar'[Year Month Sort] = _EndKey ), [@y] )
+			VAR _GradId = "kg" & SUBSTITUTE ( _Accent, "#", "" )
+			VAR _Spark =
+			    IF (
+			        _N >= 2,
+			        "<div style='margin-top:12px'>"
+			            & "<svg width='100%' viewBox='0 0 " & _W & " " & _H & "' style='display:block;overflow:visible'>"
+			            & "<defs><linearGradient id='" & _GradId & "' x1='0' y1='0' x2='0' y2='1'>"
+			            & "<stop offset='0' stop-color='" & _Accent & "' stop-opacity='.35'/>"
+			            & "<stop offset='1' stop-color='" & _Accent & "' stop-opacity='0'/></linearGradient></defs>"
+			            & "<polygon points='" & _Area & "' fill='url(#" & _GradId & ")'/>"
+			            & "<polyline points='" & _Line & "' fill='none' stroke='" & _Accent & "' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/>"
+			            & "<circle cx='" & FORMAT ( _W - _Pad, "0.0", "en-US" ) & "' cy='" & FORMAT ( _LastY, "0.0", "en-US" ) & "' r='3.5' fill='" & _Accent & "' stroke='#FFFFFF' stroke-width='1.5'/>"
+			            & "</svg></div>"
+			            & "<div style='font-size:10px;color:#8A93A6;margin-top:2px'>Last 12 months</div>",
+			        ""
+			    )
+			RETURN
+			    IF (
+			        ISBLANK ( _Cur ),
+			        BLANK (),
+			        "<div style='box-sizing:border-box;width:100%;max-width:320px;padding:18px 20px 14px 22px;border-radius:16px;font-family:Segoe UI,Helvetica,Arial,sans-serif;"
+			            & "background:linear-gradient(135deg,#FFFFFF 0%," & _Tint & " 100%);border:1px solid " & _Accent & "40;box-shadow:0 4px 14px rgba(20,30,50,.08);position:relative;overflow:hidden'>"
+			            & "<div style='position:absolute;left:0;top:0;bottom:0;width:6px;background:" & _Accent & "'></div>"
+			            & "<div style='display:flex;justify-content:space-between;align-items:center'>"
+			            & "<span style='font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#5B6578'>" & _Title & "</span>"
+			            & "<span style='font-size:11px;font-weight:600;color:" & _Accent & ";background:" & _Accent & "1F;padding:2px 9px;border-radius:999px'>" & _Verdict & "</span></div>"
+			            & "<div style='font-size:38px;font-weight:700;line-height:1.1;color:#16202F;margin:8px 0 6px'>" & _ValTxt & "</div>"
+			            & "<div style='display:flex;align-items:center;gap:8px;font-size:14px;flex-wrap:wrap'>"
+			            & "<span style='display:inline-flex;align-items:center;gap:5px;font-weight:700;color:#FFFFFF;background:" & _Accent & ";padding:3px 10px;border-radius:8px'>" & _Arrow & " " & _PctTxt & "</span>"
+			            & "<span style='color:" & _Accent & ";font-weight:600'>" & _VarTxt & "</span>"
+			            & "<span style='color:#7A8499;font-size:12px'>vs prior year (" & _PrevTxt & ")</span></div>"
+			            & _Spark
+			            & "</div>"
+			    )
+		displayFolder: 09 Visuals
+		lineageTag: 5c9692d9-9ffc-408f-8e26-0b1d239051a4
+
+	measure 'Busiest Day' = MAXX ( TOPN ( 1, ADDCOLUMNS ( VALUES ( 'Calendar'[Day Name] ), "@a", [Total Accidents] ), [@a], DESC ), 'Calendar'[Day Name] )
+		displayFolder: 10 Story
+		lineageTag: 6ea97ece-a0e0-5af7-9a40-729ba94d9209
+
+	measure 'Peak Month' = MAXX ( TOPN ( 1, ADDCOLUMNS ( VALUES ( 'Calendar'[Month Name] ), "@a", [Total Accidents] ), [@a], DESC ), 'Calendar'[Month Name] )
+		displayFolder: 10 Story
+		lineageTag: 0b3babd1-05a9-553b-be5e-12db03c95986
+
+	measure 'Weekend Share' = DIVIDE ( CALCULATE ( [Total Accidents], 'Calendar'[Is Weekend] = "Weekend" ), [Total Accidents] )
+		formatString: 0.0%
+		displayFolder: 10 Story
+		lineageTag: d339c81a-208b-5ef7-9941-545398246893
+
+	measure 'Top 10 District Accidents' = IF ( [District Rank] <= 10, [Total Accidents] )
+		formatString: #,0
+		displayFolder: 10 Story
+		lineageTag: 07d16c50-321e-5a29-a662-c856f39f1f00
+
+	measure 'Risk x Darkness' = DIVIDE ( [Fatal % in Darkness], [Fatal Accident %] )
+		formatString: 0.0\x
+		displayFolder: 10 Story
+		lineageTag: 2fd9dde5-2ccd-5aa9-92be-823584dbf111
+
+	measure 'Risk x Rural' = DIVIDE ( [Fatal % Rural], [Fatal Accident %] )
+		formatString: 0.0\x
+		displayFolder: 10 Story
+		lineageTag: eb2c5451-0caf-5c5c-8770-c2993116d0a8
+
+	measure 'Risk x Motorcycle' = DIVIDE ( [Fatal % Motorcycle], [Fatal Accident %] )
+		formatString: 0.0\x
+		displayFolder: 10 Story
+		lineageTag: 9ef9f5b5-57c0-54ec-bd0c-91c7bf1d9c5a
+
+	measure 'Risk x Wet Surface' = DIVIDE ( CALCULATE ( [Fatal Accident %], KEEPFILTERS ( accident_data[Road_Surface_Conditions] = "Wet or damp" ) ), [Fatal Accident %] )
+		formatString: 0.0\x
+		displayFolder: 10 Story
+		lineageTag: 6677ca7f-eb4a-5bf2-838b-c5b8267a1c25
+
+	measure 'Risk x Frost or Ice' = DIVIDE ( CALCULATE ( [Fatal Accident %], KEEPFILTERS ( accident_data[Road_Surface_Conditions] = "Frost or ice" ) ), [Fatal Accident %] )
+		formatString: 0.0\x
+		displayFolder: 10 Story
+		lineageTag: 1c11341a-af26-5ab7-b687-01f79144f50c
+
+	measure 'Risk x Fog' = DIVIDE ( CALCULATE ( [Fatal Accident %], KEEPFILTERS ( accident_data[Weather_Conditions] = "Fog or mist" ) ), [Fatal Accident %] )
+		formatString: 0.0\x
+		displayFolder: 10 Story
+		lineageTag: 7884bd71-403c-552c-bee2-1cb19dd7c6c7
+
+	column Placeholder
+		isHidden
+		lineageTag: 53267c5a-4afd-44f4-a235-89c3d4d96ade
+		isNameInferred
+		sourceColumn: [Placeholder]
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW ( "Placeholder", BLANK () )
+

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "6c2a272c98509aac5e6f",
+  "position": {
+    "x": 1320,
+    "y": 790,
+    "z": 19,
+    "height": 190,
+    "width": 540,
+    "tabOrder": 19
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Fatal Accidents per 1,000"
+                }
+              },
+              "queryRef": "_Measures.Fatal Accidents per 1,000",
+              "nativeQueryRef": "Fatal Accidents per 1,000"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

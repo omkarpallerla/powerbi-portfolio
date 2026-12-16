@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "0de795af4c66eedec541",
+  "position": {
+    "x": 60,
+    "y": 170,
+    "z": 1,
+    "height": 150,
+    "width": 285,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Risk x Darkness"
+                }
+              },
+              "queryRef": "_Measures.Risk x Darkness",
+              "nativeQueryRef": "Risk x Darkness"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

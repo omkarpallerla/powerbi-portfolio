@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "6a7598d3b63ab2263f1f",
+  "position": {
+    "x": 957,
+    "y": 170,
+    "z": 7,
+    "height": 150,
+    "width": 285,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Risk x Wet Surface"
+                }
+              },
+              "queryRef": "_Measures.Risk x Wet Surface",
+              "nativeQueryRef": "Risk x Wet Surface"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

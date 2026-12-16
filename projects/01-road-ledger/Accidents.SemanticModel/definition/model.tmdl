@@ -1,0 +1,28 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+/// Errors in queries that were loaded on 10/19/2026 1:41:08 PM.
+queryGroup 'Query Errors - 10/19/2026 1:41:08 PM'
+
+	annotation PBI_QueryGroupOrder = 0
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["archive","accident_data","Errors in accident_data"]
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+ref table accident_data
+ref table DateTableTemplate_d8afd20b-7924-427d-9c20-9b8b53ae6035
+ref table LocalDateTable_a6d334a3-45f5-4348-a9fe-91780c240121
+ref table Calendar
+ref table _Measures
+
+ref cultureInfo en-US
+

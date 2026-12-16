@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "70595772e7c6bb6a58e6",
+  "position": {
+    "x": 1516,
+    "y": 690,
+    "z": 20,
+    "height": 170,
+    "width": 340,
+    "tabOrder": 20
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Districts with Accidents"
+                }
+              },
+              "queryRef": "_Measures.Districts with Accidents",
+              "nativeQueryRef": "Districts with Accidents"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
