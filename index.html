@@ -37,9 +37,12 @@ nav a{color:var(--mute);text-decoration:none;font-weight:500}nav a:hover{color:v
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:34px 0 22px}
 .tools input{flex:1 1 220px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 18px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:18px;padding-bottom:60px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;text-align:left;padding:0;border-radius:12px;min-height:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;color:var(--ink)}
+.card:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.thumb{aspect-ratio:1164/656;background:#fff;overflow:hidden;flex:none}
 .card:hover{border-color:var(--teal);transform:translateY(-2px)}
-.card img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;display:block;background:#fff}
+.thumb img{width:100%;height:100%;object-fit:contain;display:block}
+.card{text-decoration:none}
 .card .body{padding:16px 18px 18px;display:grid;gap:8px}
 .card .kind{color:var(--teal);font-size:14px;font-weight:700}
 .card h3{font-size:21px;margin:0}
@@ -264,15 +267,15 @@ function drawGrid() {
   const list = P.filter(p => (topic === "All" || p.topics.includes(topic)) &&
     (!q || [p.title, p.kind, p.blurb, p.tags.join(" "), p.facts.map(f => f[1]).join(" ")].join(" ").toLowerCase().includes(q)));
   $("grid").innerHTML = list.length ? list.map(p => `
-    <button type="button" class="card" data-id="${p.id}">
-      <img src="${img(p.pages[0][0])}" alt="" loading="lazy" width="1164" height="656">
+    <a class="card" href="#${p.id}">
+      <div class="thumb"><img src="${img(p.pages[0][0])}" alt="" loading="lazy" width="1164" height="656"></div>
       <div class="body">
         <div class="kind">${esc(p.kind)}</div>
         <h3>${esc(p.title)}${p.mine ? '<span class="mine">Own project</span>' : ""}</h3>
         <p>${esc(p.blurb)}</p>
         <div class="meta">${p.meta.map(([n, l]) => `<span><b>${esc(n)}</b> ${esc(l)}</span>`).join("")}</div>
       </div>
-    </button>`).join("") : '<p class="empty">Nothing matches that search.</p>';
+    </a>`).join("") : '<p class="empty">Nothing matches that search.</p>';
 }
 
 function drawDetail(p) {
@@ -323,7 +326,6 @@ function show() {
 $("chips").onclick = e => { const b = e.target.closest("button"); if (!b) return; topic = b.dataset.t;
   document.querySelectorAll("#chips button").forEach(x => x.setAttribute("aria-pressed", x === b)); drawGrid(); };
 $("q").addEventListener("input", drawGrid);
-$("grid").onclick = e => { const c = e.target.closest(".card"); if (c) { location.hash = c.dataset.id; } };
 addEventListener("hashchange", show);
 drawGrid(); show();
 }
