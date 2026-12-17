@@ -102,7 +102,6 @@ tbody tr{cursor:pointer}tbody tr:hover{background:#f6f9fe}tbody tr.on{background
 .card h3{font-size:19px}.card p{color:var(--mute);font-size:14.5px;margin:0}
 .angle{font-size:13.5px;background:var(--bg);border-radius:8px;padding:8px 10px;color:var(--ink)}
 .meta{display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px;color:var(--mute)}.meta b{color:var(--ink)}
-.mine{font-size:12px;font-weight:600;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:0 8px;margin-left:8px;vertical-align:3px}
 /* detail */
 #detail{display:none;background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 #detail.on{display:block}
@@ -266,7 +265,7 @@ VAR PM = CALCULATE ( [On-Time %], DATEADD ( dates[Date], -1, MONTH ) )
 RETURN IF ( NOT ISBLANK ( PM ), ( [On-Time %] - PM ) * 100 )`,
   folder:"projects/06-airline-operations", src:[["BTS On-Time Performance data","https://www.transtats.bts.gov/Fields.asp?gnoyr_VQ=FGJ"]]},
 
- {id:"west-valley", mine:true, title:"West Valley Growth Lakehouse", kind:"Data engineering + Power BI",
+ {id:"west-valley", title:"West Valley Growth Lakehouse", kind:"Data engineering + Power BI",
   blurb:"How fast Goodyear, Arizona is growing next to its neighbours, built on a small bronze-silver-gold data lake from Census and NOAA files.",
   angle:"The pipeline side: raw files to tested tables with a load log. It's the part that keeps an ops dashboard trustworthy.",
   meta:[["31","source files"],["26","DAX measures"],["6","pages"]],
@@ -290,7 +289,7 @@ YTD Change % =
 DIVIDE ( [YTD Units] - [Prior YTD Units], [Prior YTD Units] )`,
   folder:"projects/02-west-valley-growth", src:[["Census Building Permits Survey","https://www.census.gov/construction/bps/"],["NOAA daily weather (GHCN)","https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily"]]},
 
- {id:"road-ledger", mine:true, title:"The Road Ledger", kind:"Incident analysis",
+ {id:"road-ledger", title:"The Road Ledger", kind:"Incident analysis",
   blurb:"Seven years of UK road accidents told as a five-chapter story: when, where and why crashes happen, and what makes one fatal.",
   angle:"Same shape as an incident or safety dashboard: volume, severity rate, when and where it happens, then an action list.",
   meta:[["661K","accidents"],["121","DAX measures"],["5","pages"]],
@@ -396,7 +395,7 @@ $("grid").innerHTML = P.map(p => `
     <div class="thumb"><img src="${img(p.pages[0][0])}" alt="" loading="lazy" width="1164" height="656"></div>
     <div class="body">
       <div class="kind">${esc(p.kind)}</div>
-      <h3>${esc(p.title)}${p.mine ? '<span class="mine">Built before this portfolio</span>' : ""}</h3>
+      <h3>${esc(p.title)}</h3>
       <p>${esc(p.blurb)}</p>
       <div class="angle"><b>For operations:</b> ${esc(p.angle)}</div>
       <div class="meta">${p.meta.map(([n, l]) => `<span><b>${esc(n)}</b> ${esc(l)}</span>`).join("")}</div>
