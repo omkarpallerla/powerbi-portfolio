@@ -137,7 +137,7 @@ footer .cta{margin-top:16px}
 
 <header class="hero"><div class="wrap">
   <div class="eyebrow">Power BI developer · BI and analytics</div>
-  <h1>Power BI reports that help operations teams make the call</h1>
+  <h1>Power BI reports people can make decisions from</h1>
   <p class="lead">I've worked in BI and analytics for over four years. Below is a dashboard you can click right now, built on 1.8 million real US flights, then five more Power BI reports with their files on GitHub. Every one runs on public data, so you can check the numbers yourself.</p>
   <div class="cta">
     <a class="btn primary" href="#live">Try the live dashboard</a>
@@ -237,7 +237,7 @@ const REPO = "https://github.com/omkarpallerla/powerbi-portfolio";
 const P = [
  {id:"airline-ops", title:"Airline Operations Performance", kind:"Operations",
   blurb:"1.8 million US domestic flights from July to September 2026: on-time rate, cancellations, what causes delays, and which airports pull the network down.",
-  angle:"A daily ops view: service level against target, a breakdown of root causes, and a scorecard for each site.",
+  angle:"Service level against target, a breakdown of root causes, and a scorecard for each site.",
   meta:[["1.81M","flights"],["26","DAX measures"],["2","pages"]],
   intro:"I built this the way an operations control team would want it. The top row answers \"are we on time today, and compared with what?\". The charts below answer \"why not?\". Compare any airline or airport against the whole network with the slicers. The live version at the top of this page is the same report rebuilt for the web.",
   pages:[["ops_1","Operations overview: KPIs, daily trend with 7-day average, airlines, departure hour, delay causes"],["ops_2","Delay drivers: airport scorecard, weekday pattern, cancellations by reason"]],
@@ -267,7 +267,7 @@ RETURN IF ( NOT ISBLANK ( PM ), ( [On-Time %] - PM ) * 100 )`,
 
  {id:"west-valley", title:"West Valley Growth Lakehouse", kind:"Data engineering + Power BI",
   blurb:"How fast Goodyear, Arizona is growing next to its neighbours, built on a small bronze-silver-gold data lake from Census and NOAA files.",
-  angle:"The pipeline side: raw files to tested tables with a load log. It's the part that keeps an ops dashboard trustworthy.",
+  angle:"A tested pipeline from raw files to a star schema, with a load log and quality checks behind the report.",
   meta:[["31","source files"],["26","DAX measures"],["6","pages"]],
   intro:"This started as a question about one city and turned into a data engineering project. Python downloads 31 public files exactly as published and logs a hash for each one. DuckDB SQL turns them into typed Parquet and then a star schema, and quality checks run before Power BI reads anything. It's an independent analysis, not a City of Goodyear product.",
   pages:[["wv_1_overview","Goodyear overview: population, permits, units per 1,000 residents"],["wv_2_compare","West Valley comparison: growth relative to city size"],["wv_3_housing","Housing mix and construction value per unit"],["wv_4_pace","2026 pace: this year against last year, through October"],["wv_5_heat","Heat watch: days that broke from the 1991-2020 normal"],["wv_6_health","Data lake health: ingest log and quality checks"]],
@@ -291,7 +291,7 @@ DIVIDE ( [YTD Units] - [Prior YTD Units], [Prior YTD Units] )`,
 
  {id:"road-ledger", title:"The Road Ledger", kind:"Incident analysis",
   blurb:"Seven years of UK road accidents told as a five-chapter story: when, where and why crashes happen, and what makes one fatal.",
-  angle:"Same shape as an incident or safety dashboard: volume, severity rate, when and where it happens, then an action list.",
+  angle:"Volume, severity rate, when and where it happens, then a page of recommended actions.",
   meta:[["661K","accidents"],["121","DAX measures"],["5","pages"]],
   intro:"I wanted this one to read like a short book, not a wall of charts. The cover sets up the numbers, three chapters answer when, where and why, and the last page lists what I'd actually do about it. Every chart responds to the slicers on its page, and the chapter tabs work like a table of contents.",
   pages:[["acc_1_cover","Cover: headline numbers and the monthly trend"],["acc_2_when","When: day of week, month, and a weekday-by-month heat grid"],["acc_3_where","Where: top districts, road types, urban vs rural"],["acc_4_why","Why: light, weather and road surface against fatality rate"],["acc_5_takeaways","Takeaways: five findings, each with a suggested action"]],
@@ -320,7 +320,7 @@ CONCATENATEX (
 
  {id:"retail", title:"Retail Sales Performance", kind:"Sales and demand",
   blurb:"Two years of real invoices from a UK online gift shop: where the revenue comes from, how seasonal it is, and how loyal customers are.",
-  angle:"Demand seasonality and order volume, the inputs to staffing and inventory planning.",
+  angle:"Seasonality, repeat customers, and growth comparisons that stay honest when a year is incomplete.",
   meta:[["1.02M","transactions"],["17","DAX measures"],["2","pages"]],
   intro:"The shop sells mostly to wholesalers, so the numbers swing hard with the gift season. I built a star schema around the invoice lines and spent most of the DAX effort on comparisons that stay honest when the prior period is incomplete.",
   pages:[["retail1","Executive overview: KPIs, monthly trend vs prior year, countries, products"]],
@@ -342,7 +342,7 @@ RETURN
 
  {id:"hospitals", title:"US Hospital Quality Scorecard", kind:"Site benchmarking",
   blurb:"Every Medicare-certified hospital in the US, compared by star rating, state, type and ownership, with a lookup for single facilities.",
-  angle:"Benchmarking sites against a network average, the same pattern as comparing plants, stores or warehouses.",
+  angle:"Each site benchmarked against the national average, with a lookup for any single facility.",
   meta:[["5,435","hospitals"],["10","DAX measures"],["1","page"]],
   intro:"Written with a payer or health-system analyst in mind: someone who needs the national picture first and then wants to look up one hospital. About 40% of hospitals have no overall rating, so I count them but keep them out of the averages.",
   pages:[["hosp","Quality scorecard: rating mix, ownership, states, hospital lookup"]],
@@ -363,7 +363,7 @@ DIVIDE (
 
  {id:"co2", title:"Global CO2 Emissions", kind:"ESG reporting",
   blurb:"Fossil and industry CO2 for 223 countries since 1990: who emits most, who has cut, and which fuels are behind it.",
-  angle:"Long-run trend and mix reporting, the shape of an ESG or energy-use dashboard.",
+  angle:"Long-run trends, the mix by source, and each country's share of the total.",
   meta:[["223","countries"],["12","DAX measures"],["1","page"]],
   intro:"The interesting part of this one was making 'latest year' work properly. The measures follow whatever year is in the filter context, so the same visuals work for any period, and per-capita numbers are recalculated from totals instead of averaging country ratios.",
   pages:[["co2","Emissions overview: fuel mix trend, largest emitters, country comparison"]],
@@ -397,7 +397,7 @@ $("grid").innerHTML = P.map(p => `
       <div class="kind">${esc(p.kind)}</div>
       <h3>${esc(p.title)}</h3>
       <p>${esc(p.blurb)}</p>
-      <div class="angle"><b>For operations:</b> ${esc(p.angle)}</div>
+      <div class="angle"><b>What it shows:</b> ${esc(p.angle)}</div>
       <div class="meta">${p.meta.map(([n, l]) => `<span><b>${esc(n)}</b> ${esc(l)}</span>`).join("")}</div>
     </div>
   </a>`).join("");
