@@ -127,6 +127,19 @@ button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(-
 .code header button{background:#1c2742;color:#e6ebf5;border-color:#2c3a5c;min-height:34px}
 .code pre{margin:0;padding:14px;overflow-x:auto;font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;color:#d6deef}
 .links{display:flex;gap:10px;flex-wrap:wrap}
+.topic h3{margin:30px 0 10px;font-size:19px}.topic p{color:var(--mute);max-width:78ch}
+.topic .code{margin:6px 0 14px;max-width:860px}
+.topic .tbl{max-height:none;max-width:860px;margin-bottom:8px}
+table.plain th,table.plain td{text-align:left;white-space:normal;cursor:default}table.plain tbody tr{cursor:default}table.plain tbody tr:hover{background:none}
+table.plain thead th{padding:8px 10px;font-weight:600}table.plain td:nth-child(2){font-variant-numeric:tabular-nums}
+.folders{display:grid;gap:8px;max-width:860px}.folders div{background:var(--bg);border-radius:8px;padding:10px 14px}.folders b{display:block;font-size:14px}.folders span{color:var(--mute);font-size:14px}
+.star{width:100%;max-width:620px;height:auto;display:block;margin:4px 0 8px}
+.star path{fill:none;stroke:#9fb3cf;stroke-width:1.5}.legend-note{font-size:13px!important}.star .key{font-size:11px;fill:var(--mute)}
+.star .dim rect{fill:var(--surface);stroke:#b7c4d6}.star .fact rect{fill:var(--accent-2);stroke:var(--accent)}
+.star .t1{font-size:13px;font-weight:700;fill:var(--ink)}.star .t2{font-size:10.5px;fill:var(--mute)}
+.steps,.ticks{max-width:78ch;padding-left:22px;color:var(--ink)}.steps li,.ticks li{margin-bottom:8px}.ticks li::marker{color:var(--accent)}
+.shot{margin:18px 0 10px;max-width:900px}.shot img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;display:block}.shot figcaption{font-size:13.5px;color:var(--mute);margin-top:6px}
+.topic .links{margin-top:26px}
 footer{padding:48px 0 64px;background:var(--surface);border-top:1px solid var(--line)}
 footer .cta{margin-top:16px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -203,12 +216,12 @@ footer .cta{margin-top:16px}
   <div class="eyebrow">Behind the reports</div>
   <h2>How I built them</h2>
   <div class="checks">
-    <div class="check"><h3>KPIs defined once, in DAX</h3><p>On-time rate, cancellation rate and delay minutes are written as measures, so every visual uses the same definition. There are more than 200 measures across the six reports.</p><a href="#airline-ops">See the operations measures</a></div>
-    <div class="check"><h3>Benchmarks and time comparisons</h3><p>Site vs network average, month over month, rolling 7 days, prior year. Mostly REMOVEFILTERS, DATEADD and DATESINPERIOD, checked against slicer changes.</p><a href="#hospitals">Benchmarking example</a></div>
-    <div class="check"><h3>Star schemas</h3><p>Fact tables surrounded by dimensions like date, airline, airport, product and customer. Every model has a marked date table, and I avoid two-way filters.</p><a href="#retail">Retail model</a></div>
-    <div class="check"><h3>Data prep</h3><p>When a file is too big or messy for Power Query (1.8 million flights, a million invoice lines), I clean it in Python or SQL first. In the West Valley project the raw files are kept and each load is logged and checked.</p><a href="#west-valley">Pipeline project</a></div>
-    <div class="check"><h3>Report design</h3><p>Slicers sit in the same spot on every page, and chart titles say what the chart shows. If the data has a gap, I note it on the page.</p><a href="#road-ledger">Data story example</a></div>
-    <div class="check"><h3>Version control</h3><p>The reports are saved as Power BI Projects (PBIP). The model and visuals are plain text, so you can read the DAX on GitHub.</p><a href="https://github.com/omkarpallerla/powerbi-portfolio">Browse the repo</a></div>
+    <div class="check"><h3>KPIs defined once, in DAX</h3><p>On-time rate, cancellation rate and delay minutes are written as measures, so every visual uses the same definition. There are more than 200 measures across the six reports.</p><a href="#how-measures">How the measures are set up</a></div>
+    <div class="check"><h3>Benchmarks and time comparisons</h3><p>Site vs network average, month over month, rolling 7 days, prior year. Mostly REMOVEFILTERS, DATEADD and DATESINPERIOD, checked against slicer changes.</p><a href="#how-benchmarks">The comparison patterns</a></div>
+    <div class="check"><h3>Star schemas</h3><p>Fact tables surrounded by dimensions like date, airline, airport, product and customer. Models with dates get a marked date table, and none of them uses a two-way filter.</p><a href="#how-models">See the models</a></div>
+    <div class="check"><h3>Data prep</h3><p>When a file is too big or messy for Power Query (1.8 million flights, a million invoice lines), I clean it in Python or SQL first. In the West Valley project the raw files are kept and each load is logged and checked.</p><a href="#how-prep">The cleaning steps</a></div>
+    <div class="check"><h3>Report design</h3><p>Slicers sit in the same spot on every page, and chart titles say what the chart shows. If the data has a gap, I note it on the page.</p><a href="#how-design">Design choices</a></div>
+    <div class="check"><h3>Version control</h3><p>The reports are saved as Power BI Projects (PBIP). The model and visuals are plain text, so you can read the DAX on GitHub.</p><a href="#how-git">How the files are stored</a></div>
   </div>
 </div></section>
 
@@ -231,6 +244,7 @@ footer .cta{margin-top:16px}
   </div>
 </div></footer>
 
+<script src="topics.js"></script>
 <script>
 {
 const REPO = "https://github.com/omkarpallerla/powerbi-portfolio";
@@ -436,9 +450,24 @@ function drawDetail(p) {
   $("back").onclick = () => { history.pushState("", "", location.pathname); show(); $("work").scrollIntoView(); };
   $("copy").onclick = async () => { try { await navigator.clipboard.writeText(p.dax); $("copy").textContent = "Copied"; } catch { $("copy").textContent = "Select the text to copy"; } setTimeout(() => $("copy").textContent = "Copy", 1800); };
 }
+function drawTopic(t) {
+  $("dbody").innerHTML = `
+    <button type="button" id="back">&larr; Back</button>
+    <div class="topic">
+      <div class="kind" style="margin-top:22px">${esc(t.kind)}</div>
+      <h2>${esc(t.title)}</h2>
+      <p class="intro">${esc(t.intro)}</p>
+      ${typeof t.body === "function" ? t.body() : t.body}
+    </div>`;
+  $("detail").classList.add("on");
+  $("back").onclick = () => { history.pushState("", "", location.pathname); show(); $("skills").scrollIntoView(); };
+}
 function show() {
   const p = P.find(x => "#" + x.id === location.hash);
-  if (p) { drawDetail(p); $("detail").scrollIntoView({block: "start"}); } else $("detail").classList.remove("on");
+  const t = (window.TOPICS || []).find(x => "#" + x.id === location.hash);
+  if (p) { drawDetail(p); $("detail").scrollIntoView({block: "start"}); }
+  else if (t) { drawTopic(t); $("detail").scrollIntoView({block: "start"}); }
+  else $("detail").classList.remove("on");
 }
 addEventListener("hashchange", show);
 show();
