@@ -138,7 +138,7 @@ footer .cta{margin-top:16px}
 <header class="hero"><div class="wrap">
   <div class="eyebrow">Power BI developer · BI and analytics</div>
   <h1>My Power BI work</h1>
-  <p class="lead">I've worked in BI and analytics for over four years. Below is a dashboard you can click right now, built on 1.8 million real US flights, then five more Power BI reports with their files on GitHub. All of them use public data.</p>
+  <p class="lead">I've worked in BI and analytics for over four years. The first dashboard below works right in the browser and runs on 1.8 million US flights. Under it are five more Power BI reports, with the files on GitHub. All of them use public data.</p>
   <div class="cta">
     <a class="btn primary" href="#live">Try the live dashboard</a>
     <a class="btn" href="https://github.com/omkarpallerla/powerbi-portfolio">Power BI files on GitHub</a>
@@ -152,7 +152,7 @@ footer .cta{margin-top:16px}
     <div>
       <div class="eyebrow">Live demo · operations</div>
       <h2>Airline on-time performance, July to September 2026</h2>
-      <p>Pick a month, airline or airport, click an airline bar, or click an airport row and every number updates. It's a web rebuild of my Power BI report, so it works without a Power BI login. The data and the measure logic are the same, and screenshots of the real report are in the Airline Operations project below.</p>
+      <p>Use the dropdowns, or click an airline bar or an airport row, to filter the page. This is a web copy of my Power BI report so you don't need a Power BI login. It uses the same data and the same calculations. Screenshots of the actual report are in the Airline Operations project further down.</p>
     </div>
     <span class="pill">Real data · US DOT</span>
   </div>
@@ -180,7 +180,7 @@ footer .cta{margin-top:16px}
         </div>
         <div class="panel">
           <h3>On-time rate by scheduled departure hour</h3>
-          <div class="sub">Delays pile up as the day goes on. Late aircraft carry the morning's problems into the evening.</div>
+          <div class="sub">Later flights are late more often, because delays from earlier flights carry over.</div>
           <div id="c-hour"></div>
         </div>
         <div class="panel">
@@ -203,27 +203,27 @@ footer .cta{margin-top:16px}
   <div class="eyebrow">Behind the reports</div>
   <h2>How I built them</h2>
   <div class="checks">
-    <div class="check"><h3>KPIs defined once, in DAX</h3><p>On-time rate, cancellation rate and delay minutes are explicit measures, so every visual gets the same definition. I don't rely on implicit sums. The six reports have more than 200 measures between them.</p><a href="#airline-ops">See the operations measures</a></div>
-    <div class="check"><h3>Benchmarks and time comparisons</h3><p>Each site against the network average, month over month, rolling 7 days and prior year. REMOVEFILTERS, DATEADD and DATESINPERIOD, written so they stay correct when the user slices.</p><a href="#hospitals">Benchmarking example</a></div>
-    <div class="check"><h3>Star schemas</h3><p>Fact tables with date, airline, airport, product or customer dimensions. A marked date table and one-to-many relationships, with no bidirectional filters unless they're needed.</p><a href="#retail">Retail model</a></div>
-    <div class="check"><h3>Data prep</h3><p>Python and SQL for files too big or messy for Power Query: 1.8 million flights, a million invoice lines. Raw files kept, every load logged, and quality checks run before the report reads anything.</p><a href="#west-valley">Pipeline project</a></div>
-    <div class="check"><h3>Report design</h3><p>Slicers kept in one place, titles that say what the chart shows, and a takeaways page that turns charts into actions. Limits in the data are called out on the page rather than hidden.</p><a href="#road-ledger">Data story example</a></div>
-    <div class="check"><h3>Version control</h3><p>Every report is saved as a Power BI Project (PBIP), so the model and visuals are text files in Git. You can read the DAX and table definitions straight on GitHub.</p><a href="https://github.com/omkarpallerla/powerbi-portfolio">Browse the repo</a></div>
+    <div class="check"><h3>KPIs defined once, in DAX</h3><p>On-time rate, cancellation rate and delay minutes are written as measures, so every visual uses the same definition. There are more than 200 measures across the six reports.</p><a href="#airline-ops">See the operations measures</a></div>
+    <div class="check"><h3>Benchmarks and time comparisons</h3><p>Site vs network average, month over month, rolling 7 days, prior year. Mostly REMOVEFILTERS, DATEADD and DATESINPERIOD, checked against slicer changes.</p><a href="#hospitals">Benchmarking example</a></div>
+    <div class="check"><h3>Star schemas</h3><p>Fact tables surrounded by dimensions like date, airline, airport, product and customer. Every model has a marked date table, and I avoid two-way filters.</p><a href="#retail">Retail model</a></div>
+    <div class="check"><h3>Data prep</h3><p>When a file is too big or messy for Power Query (1.8 million flights, a million invoice lines), I clean it in Python or SQL first. In the West Valley project the raw files are kept and each load is logged and checked.</p><a href="#west-valley">Pipeline project</a></div>
+    <div class="check"><h3>Report design</h3><p>Slicers sit in the same spot on every page, and chart titles say what the chart shows. If the data has a gap, I note it on the page.</p><a href="#road-ledger">Data story example</a></div>
+    <div class="check"><h3>Version control</h3><p>The reports are saved as Power BI Projects (PBIP). The model and visuals are plain text, so you can read the DAX on GitHub.</p><a href="https://github.com/omkarpallerla/powerbi-portfolio">Browse the repo</a></div>
   </div>
 </div></section>
 
 <section id="work"><div class="wrap">
   <div class="eyebrow">Power BI reports</div>
   <h2>Six reports, each with the .pbip files and data</h2>
-  <p class="lead" style="margin-top:10px">Open one to page through the actual report, read what I found, and see the DAX behind it.</p>
+  <p class="lead" style="margin-top:10px">Open one to see the report pages and some of the DAX.</p>
   <div class="grid" id="grid"></div>
 </div></section>
 
 <section id="detail" aria-live="polite"><div class="wrap" id="dbody"></div></section>
 
 <footer id="contact"><div class="wrap">
-  <h2>Let's talk</h2>
-  <p class="lead" style="margin-top:10px">If one of these is close to what your team needs, I'm happy to walk through how it's built, or rebuild it on your kind of data.</p>
+  <h2>Contact</h2>
+  <p class="lead" style="margin-top:10px">Happy to walk through any of these. LinkedIn is the quickest way to reach me.</p>
   <div class="cta">
     <a class="btn primary" href="https://www.linkedin.com/in/omkar-pallerla">Message me on LinkedIn</a>
     <a class="btn" href="https://github.com/omkarpallerla">GitHub</a>
@@ -236,15 +236,15 @@ footer .cta{margin-top:16px}
 const REPO = "https://github.com/omkarpallerla/powerbi-portfolio";
 const P = [
  {id:"airline-ops", title:"Airline Operations Performance", kind:"Operations",
-  blurb:"1.8 million US domestic flights from July to September 2026: on-time rate, cancellations, what causes delays, and which airports pull the network down.",
-  angle:"Service level against target, a breakdown of root causes, and a scorecard for each site.",
+  blurb:"On-time performance for 1.8 million US domestic flights, July to September 2026. Covers cancellations, delay causes and airport rankings.",
+  angle:"KPIs compared with the network average, plus an airport scorecard.",
   meta:[["1.81M","flights"],["26","DAX measures"],["2","pages"]],
-  intro:"I built this the way an operations control team would want it. The top row answers \"are we on time today, and compared with what?\". The charts below answer \"why not?\". Compare any airline or airport against the whole network with the slicers. The live version at the top of this page is the same report rebuilt for the web.",
+  intro:"The top row shows the headline numbers and how the current selection compares with the whole network. The charts under it break down where delays come from. The live version at the top of this page is the same report, rebuilt for the web.",
   pages:[["ops_1","Operations overview: KPIs, daily trend with 7-day average, airlines, departure hour, delay causes"],["ops_2","Delay drivers: airport scorecard, weekday pattern, cancellations by reason"]],
   finds:[["41%","of delay minutes came from late inbound aircraft, more than the airlines' own problems (30%). Weather caused only 6%."],["91% → 60%","Flights leaving before 6am arrived on time 91% of the time. By 7pm it was 60%, as delays carried through the day."],["80% vs 66%","on-time rate, Envoy against JetBlue. Salt Lake City was the best big airport (80%) and San Francisco the worst (67%)."]],
   facts:[["Data","US DOT Bureau of Transportation Statistics, Reporting Carrier On-Time Performance. Every domestic flight by the 12 reporting airlines from July to September 2026: 1,810,625 flights from 355 airports."],
          ["Model","A flight fact table with Date, Airline and Airport dimensions. 26 measures in display folders: volume, reliability, disruption, delay and delay causes. On-time rate leaves out cancelled and diverted flights, the way DOT counts it."],
-         ["What I'd tell an ops lead","Protect the first departures of the day and the turn times. Most lost minutes come from aircraft arriving late, so a 15-minute slip at 8am is still on the board at 7pm."]],
+         ["Recommendation","Keep the first departures of the day and the turnarounds on time. Most delay comes from aircraft arriving late, so a delay at 8am can still be there at 7pm."]],
   tags:["Operations KPIs","Benchmark vs network","Rolling 7-day","Month over month","Root-cause breakdown","Python prep (1.8M rows)"],
   dax:`On-Time % =
 DIVIDE ( [On-Time Flights], [Completed Flights] )
@@ -266,15 +266,15 @@ RETURN IF ( NOT ISBLANK ( PM ), ( [On-Time %] - PM ) * 100 )`,
   folder:"projects/06-airline-operations", src:[["BTS On-Time Performance data","https://www.transtats.bts.gov/Fields.asp?gnoyr_VQ=FGJ"]]},
 
  {id:"west-valley", title:"West Valley Growth Lakehouse", kind:"Data engineering + Power BI",
-  blurb:"How fast Goodyear, Arizona is growing next to its neighbours, built on a small bronze-silver-gold data lake from Census and NOAA files.",
-  angle:"A tested pipeline from raw files to a star schema, with a load log and quality checks behind the report.",
+  blurb:"Growth in Goodyear, Arizona compared with nearby cities. The data comes from Census and NOAA files that I load into a small data lake.",
+  angle:"Includes the Python and SQL pipeline that feeds the report.",
   meta:[["31","source files"],["26","DAX measures"],["6","pages"]],
-  intro:"This started as a question about one city and turned into a data engineering project. Python downloads 31 public files exactly as published and logs a hash for each one. DuckDB SQL turns them into typed Parquet and then a star schema, and quality checks run before Power BI reads anything. It's an independent analysis, not a City of Goodyear product.",
+  intro:"This started as a question about one city and grew into a data engineering project. Python downloads 31 public files exactly as published and logs a hash for each one. DuckDB SQL turns them into typed Parquet and then a star schema, and quality checks run before Power BI reads anything. It's an independent analysis, not a City of Goodyear product.",
   pages:[["wv_1_overview","Goodyear overview: population, permits, units per 1,000 residents"],["wv_2_compare","West Valley comparison: growth relative to city size"],["wv_3_housing","Housing mix and construction value per unit"],["wv_4_pace","2026 pace: this year against last year, through October"],["wv_5_heat","Heat watch: days that broke from the 1991-2020 normal"],["wv_6_health","Data lake health: ingest log and quality checks"]],
-  finds:[["+28%","Goodyear's population, about 97,800 in 2020 to 125,400 in 2025. Only Buckeye grew faster."],["17.6","housing units permitted per 1,000 residents in 2025, second to Surprise (19.1). Phoenix was 6.2."],["415","more units in the 2025 monthly Census files than in the annual file, all in Buckeye and Phoenix. I show the gap rather than hide it."]],
+  finds:[["+28%","Goodyear's population, about 97,800 in 2020 to 125,400 in 2025. Only Buckeye grew faster."],["17.6","housing units permitted per 1,000 residents in 2025, second to Surprise (19.1). Phoenix was 6.2."],["415","more units in the 2025 monthly Census files than in the annual file, all in Buckeye and Phoenix. The report shows both figures."]],
   facts:[["Data","US Census Bureau Building Permits Survey (annual and monthly place files), Census population estimates, and NOAA daily weather for Phoenix Sky Harbor, the nearest long-record station."],
          ["Pipeline","Bronze keeps raw files plus a size and hash log. Silver is parsed, typed Parquet for West Valley cities. Gold is a star schema: date, city and housing type dimensions with four fact tables."],
-         ["Honest limits","It's a local lakehouse on one laptop, not a cloud platform. The same layers would map to Microsoft Fabric lakehouse files and tables."]],
+         ["Limits","It runs on one laptop, not a cloud platform. The same layers would map to Microsoft Fabric lakehouse files and tables."]],
   tags:["Python","DuckDB SQL","Parquet","Star schema","Data quality checks","Data lake health page"],
   dax:`Units per 1,000 Residents =
 VAR yrs =
@@ -290,15 +290,15 @@ DIVIDE ( [YTD Units] - [Prior YTD Units], [Prior YTD Units] )`,
   folder:"projects/02-west-valley-growth", src:[["Census Building Permits Survey","https://www.census.gov/construction/bps/"],["NOAA daily weather (GHCN)","https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily"]]},
 
  {id:"road-ledger", title:"The Road Ledger", kind:"Incident analysis",
-  blurb:"Seven years of UK road accidents told as a five-chapter story: when, where and why crashes happen, and what makes one fatal.",
-  angle:"Volume, severity rate, when and where it happens, then a page of recommended actions.",
+  blurb:"Seven years of UK road accidents, laid out in five chapters. It looks at when, where and why crashes happen, and which ones turn fatal.",
+  angle:"Ends with a page of recommended actions.",
   meta:[["661K","accidents"],["121","DAX measures"],["5","pages"]],
-  intro:"I wanted this one to read like a short book, not a wall of charts. The cover sets up the numbers, three chapters answer when, where and why, and the last page lists what I'd actually do about it. Every chart responds to the slicers on its page, and the chapter tabs work like a table of contents.",
+  intro:"I set this one up like a short book. The cover has the headline numbers, the next three pages cover when, where and why, and the last page lists what I'd do about it. The page tabs at the top work as a table of contents.",
   pages:[["acc_1_cover","Cover: headline numbers and the monthly trend"],["acc_2_when","When: day of week, month, and a weekday-by-month heat grid"],["acc_3_where","Where: top districts, road types, urban vs rural"],["acc_4_why","Why: light, weather and road surface against fatality rate"],["acc_5_takeaways","Takeaways: five findings, each with a suggested action"]],
   finds:[["1.8x","A rural crash is 1.8 times as likely to be fatal as an urban one, even though Birmingham tops the district table."],["1.6x","After dark, an accident is 1.6 times as likely to be fatal as the overall average."],["74%","of accidents happen on single carriageways. Saturday is the busiest day and November the worst month."]],
   facts:[["Data","670,678 accident records from a public UK road accident dataset (Kaggle download), one row per accident with severity, date, location, light, weather, surface and vehicle type."],
          ["Model","One accident table, a dedicated Calendar table and a separate measures table holding all 121 measures, grouped by theme: severity, time intelligence, conditions, urban vs rural."],
-         ["Something I'd flag","Records drop off sharply after 2022. I call that out on the takeaways page rather than letting the trend line suggest roads suddenly got safer."]],
+         ["Caveat","Records drop sharply after 2022. The takeaways page notes this, so the falling trend line isn't read as roads getting safer."]],
   tags:["Data storytelling","Custom theme","Time intelligence (YTD, PYTD, MoM, rolling 12M)","Severity rates","TOPN"],
   dax:`Fatal % Rural =
 DIVIDE (
@@ -319,10 +319,10 @@ CONCATENATEX (
   folder:"projects/01-road-ledger", src:[]},
 
  {id:"retail", title:"Retail Sales Performance", kind:"Sales and demand",
-  blurb:"Two years of real invoices from a UK online gift shop: where the revenue comes from, how seasonal it is, and how loyal customers are.",
-  angle:"Seasonality, repeat customers, and growth comparisons that handle incomplete years.",
+  blurb:"Two years of invoices from a UK online gift shop. Shows where revenue comes from, how seasonal it is, and how often customers come back.",
+  angle:"Growth comparisons that handle incomplete years.",
   meta:[["1.02M","transactions"],["17","DAX measures"],["2","pages"]],
-  intro:"The shop sells mostly to wholesalers, so the numbers swing hard with the gift season. I built a star schema around the invoice lines and spent most of the DAX effort on comparisons that stay honest when the prior period is incomplete.",
+  intro:"The shop sells mostly to wholesalers, so sales jump every gift season. Most of the DAX work went into comparisons that still make sense when the earlier period is incomplete.",
   pages:[["retail1","Executive overview: KPIs, monthly trend vs prior year, countries, products"]],
   finds:[["44.5%","of 2010 revenue came in September to December. November was the top month in both years."],["+4.5%","growth over the last 12 months against the 12 before. A plain year-over-year number said +93%, which was wrong."],["72.4%","of registered customers ordered more than once. Ireland, the Netherlands and Germany are the biggest markets after the UK."]],
   facts:[["Data","Online Retail II from the UCI Machine Learning Repository: every invoice line from December 2009 to December 2011. 1,021,254 rows after cleaning, 43 countries, 4,724 products."],
@@ -341,10 +341,10 @@ RETURN
   folder:"projects/03-retail-sales", src:[["UCI Online Retail II","https://archive.ics.uci.edu/dataset/502/online+retail+ii"]]},
 
  {id:"hospitals", title:"US Hospital Quality Scorecard", kind:"Site benchmarking",
-  blurb:"Every Medicare-certified hospital in the US, compared by star rating, state, type and ownership, with a lookup for single facilities.",
-  angle:"Each site benchmarked against the national average, with a lookup for any single facility.",
+  blurb:"Every Medicare-certified hospital in the US, compared by star rating, state, type and ownership.",
+  angle:"Look up any hospital and see how far it is from the national average.",
   meta:[["5,435","hospitals"],["10","DAX measures"],["1","page"]],
-  intro:"Written with a payer or health-system analyst in mind: someone who needs the national picture first and then wants to look up one hospital. About 40% of hospitals have no overall rating, so I count them but keep them out of the averages.",
+  intro:"I built it for someone at an insurer or health system who wants the national picture first and then a single hospital. About 40% of hospitals have no overall rating, so I count them but keep them out of the averages.",
   pages:[["hosp","Quality scorecard: rating mix, ownership, states, hospital lookup"]],
   finds:[["3.32 vs 2.79","average star rating, non-profit against for-profit hospitals. Government hospitals average 2.92."],["4.24 vs 2.33","Utah has the highest-rated hospitals and Mississippi the lowest, among states with at least 20 rated."],["48.6%","of hospitals that report readmission measures are worse than the national rate on at least one."]],
   facts:[["Data","CMS Provider Data Catalog, Hospital General Information, current release. 5,435 hospitals, 3,166 with an overall star rating."],
@@ -362,12 +362,12 @@ DIVIDE (
   folder:"projects/04-hospital-quality", src:[["CMS Hospital General Information","https://data.cms.gov/provider-data/dataset/xubh-q36u"]]},
 
  {id:"co2", title:"Global CO2 Emissions", kind:"ESG reporting",
-  blurb:"Fossil and industry CO2 for 223 countries since 1990: who emits most, who has cut, and which fuels are behind it.",
-  angle:"Long-run trends, the mix by source, and each country's share of the total.",
+  blurb:"CO2 from fossil fuels and industry for 223 countries since 1990, with a split by coal, oil and gas.",
+  angle:"Measures that work for whichever year you pick.",
   meta:[["223","countries"],["12","DAX measures"],["1","page"]],
-  intro:"The interesting part of this one was making 'latest year' work properly. The measures follow whatever year is in the filter context, so the same visuals work for any period, and per-capita numbers are recalculated from totals instead of averaging country ratios.",
+  intro:"The tricky part was getting \"latest year\" right. The measures use whatever year is selected, so the visuals work for any period. Per-capita figures are worked out from totals rather than by averaging each country's ratio.",
   pages:[["co2","Emissions overview: fuel mix trend, largest emitters, country comparison"]],
-  finds:[["x5","China's emissions since 1990, from 2,488 to 12,417 Mt. It's now about a third of the world total."],["-47%","UK emissions since 1990. Germany is down 46%, and the US is roughly flat at -2%."],["41.6%","of CO2 still comes from coal, and the coal line is still going up."]],
+  finds:[["x5","China's emissions since 1990, from 2,488 to 12,417 Mt. It's now about a third of the world total."],["-47%","UK emissions since 1990. Germany is down 46%, and the US is roughly flat at -2%."],["41.6%","of CO2 still comes from coal, and coal emissions are still rising."]],
   facts:[["Data","Our World in Data CO2 dataset, which is built on Global Carbon Project figures. I kept countries only, dropping regions and income groups so nothing gets counted twice. The latest year is preliminary."],
          ["Report","Country slicer, coal, oil and gas trend lines, a ranked emitters chart, and a comparison table with change since 1990, tonnes per person and share of the global total."]],
   tags:["TOPN","Dynamic latest year","Ratio of sums","Share of total"],
