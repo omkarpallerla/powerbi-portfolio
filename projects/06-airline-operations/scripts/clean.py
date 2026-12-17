@@ -59,7 +59,7 @@ with open(os.path.join(out, "ops_web.json"), "w") as f:
 
 tot = len(df); comp = df.Completed.sum()
 ins = dict(flights=int(tot), ontime=round(df.OnTime.sum() / comp * 100, 1), canc=round(df.Cancelled.mean() * 100, 2),
-           avg_delay=round(df.loc[df.ArrDelay > 0, "ArrDelay"].mean(), 1),
+           avg_delay=round(df.loc[(df.ArrDel15 == 1) & (df.Completed == 1), "ArrDelay"].mean(), 1),
            cause_share={c: round(df[c].sum() / df[cause].sum().sum() * 100, 1) for c in cause},
            by_airline=(df[df.Completed == 1].groupby("Airline").OnTime.mean() * 100).round(1).sort_values().to_dict(),
            by_hour=(df[df.Completed == 1].groupby("Hour").OnTime.mean() * 100).round(1).to_dict(),

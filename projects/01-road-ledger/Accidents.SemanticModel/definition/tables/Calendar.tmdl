@@ -103,7 +103,7 @@ table Calendar
 		mode: import
 		source =
 				ADDCOLUMNS (
-				    CALENDAR ( DATE ( 2019, 1, 1 ), DATE ( 2025, 12, 31 ) ),
+				    CALENDAR ( DATE ( 2019, 1, 1 ), DATE ( 2022, 12, 31 ) ),
 				    "Year", YEAR ( [Date] ),
 				    "Quarter", "Q" & QUARTER ( [Date] ),
 				    "Quarter Number", QUARTER ( [Date] ),

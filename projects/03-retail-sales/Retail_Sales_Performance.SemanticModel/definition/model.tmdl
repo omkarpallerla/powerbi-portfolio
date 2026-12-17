@@ -8,3 +8,5 @@ ref table retail_sales
 ref table retail_products
 ref table retail_customers
 ref table retail_dates
+
+annotation __PBI_TimeIntelligenceEnabled = 0

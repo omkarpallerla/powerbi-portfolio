@@ -8,3 +8,5 @@ ref table flights
 ref table airlines
 ref table airports
 ref table dates
+
+annotation __PBI_TimeIntelligenceEnabled = 0

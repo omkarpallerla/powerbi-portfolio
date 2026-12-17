@@ -22,13 +22,13 @@ return [
  intro: "Every number on a page comes from a named measure, not from dragging a column into a visual and letting Power BI sum it. Then the on-time rate on a card, in a chart and in the airport table is one calculation, and changing the definition means changing it in one place.",
  body: `
   <h3>Measures per report</h3>
-  <div class="tbl"><table class="plain"><thead><tr><th scope="col">Report</th><th scope="col">Measures</th><th scope="col">How they're organised</th></tr></thead><tbody>
-    <tr><th scope="row">The Road Ledger</th><td>121</td><td>Separate measures table, grouped by severity, time intelligence, conditions, urban vs rural</td></tr>
-    <tr><th scope="row">West Valley Growth</th><td>26</td><td>Per-capita, year-to-date and housing-mix measures</td></tr>
-    <tr><th scope="row">Airline Operations</th><td>26</td><td>Five display folders, listed below</td></tr>
-    <tr><th scope="row">Retail Sales</th><td>17</td><td>Revenue, volume, customers, time intelligence</td></tr>
-    <tr><th scope="row">Global CO2</th><td>12</td><td>Latest-year, per-capita and fuel-mix measures</td></tr>
-    <tr><th scope="row">Hospital Quality</th><td>10</td><td>Ratings, shares and benchmark measures</td></tr>
+  <div class="tbl"><table class="plain"><thead><tr><th scope="col">Report</th><th scope="col">Written</th><th scope="col">Used in visuals</th><th scope="col">How they're organised</th></tr></thead><tbody>
+    <tr><th scope="row">The Road Ledger</th><td>121</td><td>28</td><td>Separate measures table, grouped by severity, time intelligence, conditions, urban vs rural</td></tr>
+    <tr><th scope="row">West Valley Growth</th><td>26</td><td>25</td><td>Per-capita, year-to-date and housing-mix measures</td></tr>
+    <tr><th scope="row">Airline Operations</th><td>26</td><td>22</td><td>Five display folders, listed below</td></tr>
+    <tr><th scope="row">Retail Sales</th><td>17</td><td>15</td><td>Revenue, volume, customers, time intelligence</td></tr>
+    <tr><th scope="row">Global CO2</th><td>12</td><td>11</td><td>Latest-year, per-capita and fuel-mix measures</td></tr>
+    <tr><th scope="row">Hospital Quality</th><td>10</td><td>8</td><td>Ratings, shares and benchmark measures</td></tr>
   </tbody></table></div>
   <h3>The Airline Operations measures</h3>
   <div class="folders">
@@ -77,7 +77,7 @@ On-Time % Rolling 7D =
 CALCULATE ( [On-Time %],
     DATESINPERIOD ( dates[Date], MAX ( dates[Date] ), -7, DAY ) )`)}
   <h3>When the earlier period is incomplete</h3>
-  <p>The retail data starts in December 2009, so a plain year-over-year figure for 2010 compared twelve months with one and showed +93%. This version compares the last 12 months with the 12 before and stays blank until a full prior year exists. The real figure is +4.5%.</p>
+  <p>The retail data starts in December 2009, so a plain year-over-year figure for 2010 compared twelve months with one and showed +91%. This version compares the last 12 months with the 12 before and stays blank until a full prior year exists. The real figure is +2.0%.</p>
   ${code(`Last 12M Growth % =
 VAR MaxD = MAX ( retail_sales[OrderDate] )
 VAR Cur  = CALCULATE ( [Gross Revenue],
@@ -88,7 +88,7 @@ RETURN
     IF ( EDATE ( MaxD, -24 ) >= DATE ( 2009, 12, 1 ), DIVIDE ( Cur - Prev, Prev ) )`)}
   <div class="links">${link("#airline-ops", "Airline Operations")}${link("#hospitals", "Hospital Quality")}${link("#retail", "Retail Sales")}</div>`},
 
-{id: "how-models", title: "Star schemas", kind: "How I built them",
+{id: "how-models", title: "Data models", kind: "How I built them",
  intro: "Where the data has more than one thing to describe, I split it into one fact table of events and small dimension tables that describe them. Slicers then filter through clean one-to-many relationships, and the fact table stays narrow. These are the actual models from three of the reports.",
  body: () => `
   <h3>Airline Operations</h3>
@@ -100,10 +100,10 @@ RETURN
   <h3>Retail Sales</h3>
   ${star({name: "retail_sales", sub: "1.02M invoice lines"}, [
     {name: "retail_dates", sub: "marked date table", key: "OrderDate → Date"},
-    {name: "retail_products", sub: "4,724 products", key: "StockCode"},
-    {name: "retail_customers", sub: "5,852 customers + cohort", key: "CustomerID"}])}
+    {name: "retail_products", sub: "4,734 products", key: "StockCode"},
+    {name: "retail_customers", sub: "5,849 customers + cohort", key: "CustomerID"}])}
   <h3>West Valley Growth</h3>
-  <p>Four fact tables at different grains (annual permits, monthly permits, population, daily weather) share the same dimensions. That lets one city slicer drive every page.</p>
+  <p>Four fact tables at different grains (annual permits, monthly permits, population, daily weather) share the same dimensions. That lets one city slicer filter the permit and population pages together.</p>
   <div class="tbl"><table class="plain"><thead><tr><th scope="col">Fact table</th><th scope="col">DimDate</th><th scope="col">DimCity</th><th scope="col">DimHousingType</th></tr></thead><tbody>
     <tr><th scope="row">FactPermitAnnual</th><td>✓</td><td>✓</td><td>✓</td></tr>
     <tr><th scope="row">FactPermitMonthly</th><td>✓</td><td>✓</td><td>✓</td></tr>
@@ -130,11 +130,11 @@ RETURN
     <li>Turn cancellation codes A to D into names, and take the departure hour from the scheduled time block.</li>
     <li>Write a flight table plus airline, airport and date tables. A second script totals the flights into the small file that runs the live dashboard.</li>
   </ol>
-  <h3>Retail Sales · 1,021,254 rows after cleaning</h3>
+  <h3>Retail Sales · 1,018,112 rows after cleaning</h3>
   <ol class="steps">
     <li>Merge the two yearly Excel sheets and remove duplicate lines.</li>
     <li>Drop postage, bank charges and other lines that aren't products.</li>
-    <li>Split cancelled invoices out as returns instead of deleting them.</li>
+    <li>Split cancelled invoices out as returns instead of deleting them. The exception is an order cancelled in full on the same day it was placed, which never really sold: 1,571 of those pairs (£366K) are removed.</li>
     <li>Fix product codes that only differed by upper and lower case, and build the customer table from purchases only.</li>
   </ol>
   <h3>West Valley Growth · a small data lake</h3>

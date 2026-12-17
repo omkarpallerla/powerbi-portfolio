@@ -13,6 +13,15 @@ df = df[(df['IsReturn']==1) | (df['Quantity']>0)]
 df['Revenue'] = (df['Quantity']*df['UnitPrice']).round(2)
 df['CustomerID'] = df['CustomerID'].fillna(0).astype(int)
 df['OrderDate'] = pd.to_datetime(df['InvoiceDate']).dt.date
+# Orders cancelled in full on the day they were placed never really sold (two of them were worth 246K).
+# Drop both the sale line and the cancellation that reverses it: same customer, product, price and quantity, same day.
+_k = ['CustomerID','StockCode','UnitPrice','OrderDate','_q']
+_s = df[(df.IsReturn==0)&(df.CustomerID>0)].assign(_q=lambda d: d.Quantity)
+_r = df[(df.IsReturn==1)&(df.CustomerID>0)].assign(_q=lambda d: -d.Quantity)
+_s['_n'] = _s.groupby(_k).cumcount(); _r['_n'] = _r.groupby(_k).cumcount()
+_m = _r.reset_index().merge(_s.reset_index(), on=_k+['_n'], suffixes=('_r','_s'))
+ins_cancel = dict(pairs=len(_m), value=round(float((_m.Quantity_s*_m.UnitPrice).sum())))
+df = df.drop(index=pd.Index(_m.index_r).append(pd.Index(_m.index_s)))
 df['Description'] = df['Description'].fillna('').str.strip()
 prod = df.sort_values('InvoiceDate').groupby('StockCode').agg(Description=('Description', lambda s: s[s!=''].iloc[-1] if (s!='').any() else 'Unknown'), ListPrice=('UnitPrice','median')).reset_index()
 cust = df[(df.CustomerID>0)&(df.IsReturn==0)].groupby('CustomerID').agg(Country=('Country', lambda s: s.mode().iloc[0]), FirstOrder=('OrderDate','min')).reset_index()
@@ -26,7 +35,7 @@ prod.to_csv(os.path.join(out,'retail_products.csv'), index=False)
 cust.to_csv(os.path.join(out,'retail_customers.csv'), index=False)
 s = fact[fact.IsReturn==0]; r = fact[fact.IsReturn==1]
 s2 = s.copy(); s2['Y']=pd.to_datetime(s2.OrderDate).dt.year
-ins['retail'] = dict(rows=len(fact), gross_revenue=round(s.Revenue.sum()), returns=round(-r.Revenue.sum()), orders=s.InvoiceNo.nunique(), customers=s[s.CustomerID>0].CustomerID.nunique(), countries=s.Country.nunique(), products=s.StockCode.nunique(),
+ins['retail'] = dict(same_day_cancels=ins_cancel, rows=len(fact), gross_revenue=round(s.Revenue.sum()), returns=round(-r.Revenue.sum()), orders=s.InvoiceNo.nunique(), customers=s[s.CustomerID>0].CustomerID.nunique(), countries=s.Country.nunique(), products=s.StockCode.nunique(),
   aov=round(s.Revenue.sum()/s.InvoiceNo.nunique(),2), uk_share=round(s[s.Country=='United Kingdom'].Revenue.sum()/s.Revenue.sum()*100,1),
   rev_2010=round(s2[s2.Y==2010].Revenue.sum()), rev_2011=round(s2[s2.Y==2011].Revenue.sum()),
   top_countries_ex_uk=s[s.Country!='United Kingdom'].groupby('Country').Revenue.sum().nlargest(5).round().to_dict(),

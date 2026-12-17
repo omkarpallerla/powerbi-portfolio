@@ -5,3 +5,5 @@ model Model
 	sourceQueryCulture: en-US
 
 ref table cms_hospitals
+
+annotation __PBI_TimeIntelligenceEnabled = 0

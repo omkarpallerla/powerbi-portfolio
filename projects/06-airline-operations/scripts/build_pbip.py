@@ -66,6 +66,7 @@ def model(proj, tables, rels):
     ml = ["model Model", "\tculture: en-US", "\tdefaultPowerBIDataSourceVersion: powerBI_V3",
           "\tdiscourageImplicitMeasures", "\tsourceQueryCulture: en-US", ""]
     for t in tables: ml.append(f"ref table {t[0]}")
+    ml += ["", "annotation __PBI_TimeIntelligenceEnabled = 0"]
     w(os.path.join(sm, 'definition', 'model.tmdl'), "\n".join(ml) + "\n")
     for t in tables:
         w(os.path.join(sm, 'definition', 'tables', f"{t[0]}.tmdl"), table_tmdl(t[0], t[1], t[2], t[3] if len(t) > 3 else (), **(t[4] if len(t) > 4 else {})))
@@ -178,7 +179,7 @@ ops_measures = [
     ("Cancellations", f"CALCULATE(SUM({F}[Cancelled]), KEEPFILTERS({F}[CancelReason] <> \"\"))", "#,0", "Disruption"),
     ("Cancellation %", f"DIVIDE(SUM({F}[Cancelled]), [Flights])", "0.00%", "Disruption"),
     ("Diversion %", f"DIVIDE(SUM({F}[Diverted]), [Flights])", "0.00%", "Disruption"),
-    ("Avg Arrival Delay (min)", f"CALCULATE(AVERAGE({F}[ArrDelay]), {F}[ArrDelay] > 0)", "0.0", "Delay"),
+    ("Avg Arrival Delay (min)", f"CALCULATE(AVERAGE({F}[ArrDelay]), {F}[ArrDel15] = 1)", "0.0", "Delay"),
     ("Avg Taxi-Out (min)", f"AVERAGE({F}[TaxiOut])", "0.0", "Delay"),
     *[(f"{n} Delay (min)", f"SUM({F}[{c}])", "#,0", "Delay causes") for n, c in CAUSES],
     ("Total Cause Minutes", " + ".join(f"[{n} Delay (min)]" for n, _ in CAUSES), "#,0", "Delay causes"),
@@ -202,7 +203,7 @@ model('Airline_Operations', [
 ], [(f"{F}.FlightDate", "dates.Date"), (f"{F}.Reporting_Airline", "airlines.Reporting_Airline"), (f"{F}.Origin", "airports.Airport")])
 
 OM = lambda m: f"{F}.[{m}]"
-o_p1 = [header("Airline Operations: On-Time Performance", "1.81M US domestic flights · Jul–Sep 2026 · 12 reporting carriers, 355 airports · Source: US DOT Bureau of Transportation Statistics"),
+o_p1 = [header("Airline Operations: On-Time Performance", "1.81M US domestic flights · Jul to Sep 2026 · 12 reporting carriers, 355 airports · Source: US DOT Bureau of Transportation Statistics"),
         slicer("slMonth", (900, 14, 170, 56), "dates.Month", "Month"),
         slicer("slAir", (1080, 14, 180, 56), "airlines.Airline", "Airline"),
         *kpis("k", [(OM("Flights"), "Flights"), (OM("On-Time %"), "On-time arrivals"), (OM("On-Time vs Network (pts)"), "vs network (pts)"),

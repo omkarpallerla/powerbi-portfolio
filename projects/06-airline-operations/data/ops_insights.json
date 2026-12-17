@@ -2,7 +2,7 @@
  "flights": 1810625,
  "ontime": 73.9,
  "canc": 1.81,
- "avg_delay": 50.8,
+ "avg_delay": 76.4,
  "cause_share": {
   "CarrierDelay": 30.3,
   "WeatherDelay": 5.9,

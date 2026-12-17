@@ -123,7 +123,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Monthly revenue vs prior year \u2014 Q4 peaks every year'"
+                  "Value": "'Monthly revenue vs prior year: Q4 peaks every year'"
                 }
               }
             }

@@ -5,3 +5,5 @@ model Model
 	sourceQueryCulture: en-US
 
 ref table owid_co2
+
+annotation __PBI_TimeIntelligenceEnabled = 0

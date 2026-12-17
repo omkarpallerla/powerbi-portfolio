@@ -3,7 +3,7 @@ import json, sys
 import pandas as pd
 
 src, out = sys.argv[1], sys.argv[2]
-df = pd.read_csv(src, usecols=["FlightDate", "Reporting_Airline", "Origin", "Hour", "ArrDelay", "OnTime", "Completed", "Cancelled",
+df = pd.read_csv(src, usecols=["FlightDate", "Reporting_Airline", "Origin", "Hour", "ArrDelay", "ArrDel15", "OnTime", "Completed", "Cancelled",
                                "CarrierDelay", "LateAircraftDelay", "NASDelay", "WeatherDelay", "SecurityDelay", "TaxiOut"])
 air = {"AA": "American", "DL": "Delta", "UA": "United", "WN": "Southwest", "B6": "JetBlue", "AS": "Alaska", "F9": "Frontier",
        "G4": "Allegiant", "OO": "SkyWest", "YX": "Republic", "MQ": "Envoy", "OH": "PSA"}
@@ -17,8 +17,10 @@ A = sorted(df.Reporting_Airline.unique()); O = top + ["Other"]; M = sorted(df.m.
 df["a"] = df.Reporting_Airline.map({a: i for i, a in enumerate(A)})
 df["oi"] = df.o.map({o: i for i, o in enumerate(O)})
 df["mi"] = df.m.map({m: i for i, m in enumerate(M)})
-df["late"] = (df.ArrDelay > 0).astype(int)
-df["lateMin"] = df.ArrDelay.where(df.ArrDelay > 0, 0)
+# late means arriving 15 or more minutes late, the same rule as the on-time rate
+late = (df.ArrDel15 == 1) & (df.Completed == 1)
+df["late"] = late.astype(int)
+df["lateMin"] = df.ArrDelay.where(late, 0)
 df["tx"] = df.TaxiOut.notna().astype(int)
 causes = ["CarrierDelay", "LateAircraftDelay", "NASDelay", "WeatherDelay", "SecurityDelay"]
 # daily cube: day, airline, airport -> flights, completed, on-time, cancelled, late count, late minutes, taxi sum, taxi n, 5 causes

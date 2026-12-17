@@ -179,7 +179,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Hospital lookup \u2014 rating vs national average'"
+                  "Value": "'Hospital lookup: rating vs national average'"
                 }
               }
             }

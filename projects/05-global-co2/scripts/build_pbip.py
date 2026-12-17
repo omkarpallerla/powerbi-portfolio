@@ -65,6 +65,7 @@ def model(proj, tables, rels):
     ml = ["model Model", "\tculture: en-US", "\tdefaultPowerBIDataSourceVersion: powerBI_V3",
           "\tdiscourageImplicitMeasures", "\tsourceQueryCulture: en-US", ""]
     for t in tables: ml.append(f"ref table {t[0]}")
+    ml += ["", "annotation __PBI_TimeIntelligenceEnabled = 0"]
     w(os.path.join(sm, 'definition', 'model.tmdl'), "\n".join(ml) + "\n")
     for t in tables:
         w(os.path.join(sm, 'definition', 'tables', f"{t[0]}.tmdl"), table_tmdl(t[0], t[1], t[2], t[3] if len(t) > 3 else (), **(t[4] if len(t) > 4 else {})))
@@ -201,13 +202,13 @@ model('Retail_Sales_Performance', [
 ], [(f"{S}.OrderDate", "retail_dates.Date"), (f"{S}.StockCode", "retail_products.StockCode"), (f"{S}.CustomerID", "retail_customers.CustomerID")])
 
 M = lambda m: f"{S}.[{m}]"
-r_p1 = [header("Retail Sales Performance", "UK online gift retailer · 1.02M real transactions · Dec 2009 – Dec 2011 · Source: UCI Machine Learning Repository (Online Retail II)"),
+r_p1 = [header("Retail Sales Performance", "UK online gift retailer · 1.02M real transactions · Dec 2009 to Dec 2011 · Source: UCI Machine Learning Repository (Online Retail II)"),
         slicer("slYear", (900, 14, 170, 56), "retail_dates.Year", "Year"),
         slicer("slCountry", (1080, 14, 180, 56), f"{S}.Country", "Country"),
         *kpis("k", [(M("Gross Revenue"), "Gross Revenue"), (M("Last 12M Growth %"), "Last-12-Month Growth"), (M("Orders"), "Orders"),
                     (M("Customers"), "Customers"), (M("Avg Order Value"), "Avg Order Value"), (M("Return Rate %"), "Return Rate")]),
         visual("trend", "lineChart", (20, 184, 780, 260), {"Category": ["retail_dates.YearMonth"], "Y": [M("Gross Revenue"), M("Revenue PY")]},
-               "Monthly revenue vs prior year — Q4 peaks every year", sort=("retail_dates.YearMonth", "Ascending")),
+               "Monthly revenue vs prior year: Q4 peaks every year", sort=("retail_dates.YearMonth", "Ascending")),
         visual("country", "clusteredBarChart", (812, 184, 448, 260), {"Category": [f"{S}.Country"], "Y": [M("Gross Revenue")]},
                "Revenue by country", sort=(M("Gross Revenue"), "Descending"), units=1000),
         visual("products", "tableEx", (20, 456, 620, 250), {"Values": ["retail_products.Description", M("Gross Revenue"), M("Units Sold"), M("Orders")]},
@@ -247,11 +248,11 @@ model('US_Hospital_Quality', [
                               ("StarRating", "int64"), ("MortBetter", "int64"), ("MortWorse", "int64"), ("SafetyBetter", "int64"), ("SafetyWorse", "int64"),
                               ("ReadmBetter", "int64"), ("ReadmWorse", "int64"), ("OwnershipGroup", "string"), ("StarLabel", "string")], h_measures)], [])
 HM = lambda m: f"{H}.[{m}]"
-h_p1 = [header("US Hospital Quality Scorecard", "5,435 Medicare-certified hospitals · CMS Overall Star Ratings (1–5) · Source: CMS Provider Data Catalog, Hospital General Information"),
+h_p1 = [header("US Hospital Quality Scorecard", "5,435 Medicare-certified hospitals · CMS Overall Star Ratings (1-5) · Source: CMS Provider Data Catalog, Hospital General Information"),
         slicer("slType", (900, 14, 170, 56), f"{H}.HospitalType", "Hospital type"),
         slicer("slOwn", (1080, 14, 180, 56), f"{H}.OwnershipGroup", "Ownership"),
         *kpis("k", [(HM("Hospitals"), "Hospitals"), (HM("% Rated"), "% With a Star Rating"), (HM("Avg Star Rating"), "Avg Star Rating"),
-                    (HM("% 4-5 Star"), "% Rated 4–5 Stars"), (HM("% Worse on Readmission"), "% Worse on Readmissions")]),
+                    (HM("% 4-5 Star"), "% Rated 4-5 Stars"), (HM("% Worse on Readmission"), "% Worse on 1+ Readmission Measures")]),
         visual("dist", "clusteredColumnChart", (20, 184, 400, 260), {"Category": [f"{H}.StarLabel"], "Y": [HM("Hospitals")]},
                "Hospitals by star rating", sort=(f"{H}.StarLabel", "Ascending")),
         visual("own", "clusteredBarChart", (432, 184, 380, 260), {"Category": [f"{H}.OwnershipGroup"], "Y": [HM("Avg Star Rating")]},
@@ -259,7 +260,7 @@ h_p1 = [header("US Hospital Quality Scorecard", "5,435 Medicare-certified hospit
         visual("state", "clusteredColumnChart", (824, 184, 436, 260), {"Category": [f"{H}.State"], "Y": [HM("Avg Star Rating")]},
                "Avg rating by state (highest → lowest)", sort=(HM("Avg Star Rating"), "Descending")),
         visual("list", "tableEx", (20, 456, 1240, 250), {"Values": [f"{H}.FacilityName", f"{H}.City", f"{H}.State", f"{H}.HospitalType", f"{H}.OwnershipGroup", HM("Avg Star Rating"), HM("Rating vs National")]},
-               "Hospital lookup — rating vs national average", sort=(HM("Avg Star Rating"), "Descending"))]
+               "Hospital lookup: rating vs national average", sort=(HM("Avg Star Rating"), "Descending"))]
 report('US_Hospital_Quality', [("p1", "Quality Scorecard", h_p1)])
 
 # ======================= 3. EMISSIONS =======================
@@ -283,7 +284,7 @@ model('Global_CO2_Emissions', [
                                    ("co2", "double", "#,0.0"), ("co2_per_capita", "double", "0.00"), ("coal_co2", "double"), ("oil_co2", "double"), ("gas_co2", "double"),
                                    ("cement_co2", "double"), ("flaring_co2", "double"), ("primary_energy_consumption", "double"), ("share_global_co2", "double")], e_measures)], [])
 EM = lambda m: f"{E}.[{m}]"
-e_p1 = [header("Global CO₂ Emissions 1990–2025", "Fossil-fuel & industry CO₂ for 223 countries · Source: Our World in Data / Global Carbon Project (latest year preliminary)"),
+e_p1 = [header("Global CO₂ Emissions 1990-2025", "Fossil-fuel & industry CO₂ for 223 countries · Source: Our World in Data / Global Carbon Project (latest year preliminary)"),
         slicer("slCountry", (1080, 14, 180, 56), f"{E}.country", "Country"),
         *kpis("k", [(EM("CO2 Latest Year (Mt)"), "CO₂ Latest Year (Mt)", 1), (EM("Change since 1990 %"), "Change since 1990"),
                     (EM("CO2 per Capita (t)"), "Tonnes CO₂ per Person"), (EM("Top 5 Emitters Share %"), "Top 5 Countries' Share"), (EM("Coal Share %"), "Share from Coal")]),

@@ -87,7 +87,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'% Worse on Readmissions'"
+                  "Value": "'% Worse on 1+ Readmission Measures'"
                 }
               }
             }

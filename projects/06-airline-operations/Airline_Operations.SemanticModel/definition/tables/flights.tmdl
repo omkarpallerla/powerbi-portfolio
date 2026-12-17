@@ -80,7 +80,7 @@ table flights
 		displayFolder: Disruption
 
 	measure 'Avg Arrival Delay (min)' = ```
-			CALCULATE(AVERAGE(flights[ArrDelay]), flights[ArrDelay] > 0)
+			CALCULATE(AVERAGE(flights[ArrDelay]), flights[ArrDel15] = 1)
 			```
 		formatString: 0.0
 		displayFolder: Delay

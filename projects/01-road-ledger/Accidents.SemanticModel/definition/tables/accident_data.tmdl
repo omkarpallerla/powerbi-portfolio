@@ -24,11 +24,6 @@ table accident_data
 		summarizeBy: none
 		sourceColumn: Accident Date
 
-		variation Variation
-			isDefault
-			relationship: 385a6ee6-ba1a-4c3b-a481-ef3d32eebe3f
-			defaultHierarchy: LocalDateTable_a6d334a3-45f5-4348-a9fe-91780c240121.'Date Hierarchy'
-
 		changedProperty = DataType
 
 		annotation SummarizationSetBy = Automatic
@@ -135,9 +130,11 @@ table accident_data
 				let
 				    Source = Csv.Document(File.Contents("C:\powerbi-portfolio\projects\01-road-ledger\data\accident_data.csv"),[Delimiter=",", Columns=14, Encoding=1252, QuoteStyle=QuoteStyle.None]),
 				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Index", type text}, {"Accident_Severity", type text}, {"Accident Date", type text}, {"Latitude", type number}, {"Light_Conditions", type text}, {"District Area", type text}, {"Longitude", type number}, {"Number_of_Casualties", Int64.Type}, {"Number_of_Vehicles", Int64.Type}, {"Road_Surface_Conditions", type text}, {"Road_Type", type text}, {"Urban_or_Rural_Area", type text}, {"Weather_Conditions", type text}, {"Vehicle_Type", type text}})
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Index", type text}, {"Accident_Severity", type text}, {"Accident Date", type text}, {"Latitude", type number}, {"Light_Conditions", type text}, {"District Area", type text}, {"Longitude", type number}, {"Number_of_Casualties", Int64.Type}, {"Number_of_Vehicles", Int64.Type}, {"Road_Surface_Conditions", type text}, {"Road_Type", type text}, {"Urban_or_Rural_Area", type text}, {"Weather_Conditions", type text}, {"Vehicle_Type", type text}}),
+				    // The source has only about 3,000 rows a year after 2022, so the report covers 2019 to 2022
+				    #"Kept 2019-2022" = Table.SelectRows(#"Changed Type", each Number.FromText(Text.End([Accident Date], 4)) <= 2022)
 				in
-				    #"Changed Type"
+				    #"Kept 2019-2022"
 
 	annotation PBI_ResultType = Table
 

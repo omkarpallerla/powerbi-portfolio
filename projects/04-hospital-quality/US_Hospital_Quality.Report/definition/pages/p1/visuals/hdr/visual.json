@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "5,435 Medicare-certified hospitals \u00b7 CMS Overall Star Ratings (1\u20135) \u00b7 Source: CMS Provider Data Catalog, Hospital General Information",
+                    "value": "5,435 Medicare-certified hospitals \u00b7 CMS Overall Star Ratings (1-5) \u00b7 Source: CMS Provider Data Catalog, Hospital General Information",
                     "textStyle": {
                       "fontSize": "9pt",
                       "fontWeight": "normal",
