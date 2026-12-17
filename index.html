@@ -39,11 +39,11 @@ section{padding:56px 0}
 .hero{background:var(--surface);border-bottom:1px solid var(--line);padding:56px 0 44px}
 .hero .lead{margin:16px 0 24px}
 .cta{display:flex;gap:10px;flex-wrap:wrap}
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:40px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:40px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
 .facts div{padding:16px 20px;border-left:1px solid var(--line)}.facts div:first-child{border-left:0}
 .facts strong{display:block;font-size:28px;font-weight:800;line-height:1.1}
 .facts span{color:var(--mute);font-size:14px}
-@media(max-width:700px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(3){border-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:520px){.facts div{padding:12px}.facts strong{font-size:22px}}
 /* live dashboard */
 .live-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:18px}
 .live-head p{margin:8px 0 0;color:var(--mute);max-width:70ch}
@@ -133,12 +133,12 @@ footer .cta{margin-top:16px}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Omkar Pallerla</b><a href="#live">Live dashboard</a><a href="#work">Reports</a><a href="#skills">What's inside</a><a href="#contact">Contact</a></div></nav>
+<nav><div class="wrap"><b>Omkar Pallerla</b><a href="#live">Live dashboard</a><a href="#work">Reports</a><a href="#skills">How I built them</a><a href="#contact">Contact</a></div></nav>
 
 <header class="hero"><div class="wrap">
   <div class="eyebrow">Power BI developer · BI and analytics</div>
-  <h1>Power BI reports people can make decisions from</h1>
-  <p class="lead">I've worked in BI and analytics for over four years. Below is a dashboard you can click right now, built on 1.8 million real US flights, then five more Power BI reports with their files on GitHub. Every one runs on public data, so you can check the numbers yourself.</p>
+  <h1>My Power BI work</h1>
+  <p class="lead">I've worked in BI and analytics for over four years. Below is a dashboard you can click right now, built on 1.8 million real US flights, then five more Power BI reports with their files on GitHub. All of them use public data.</p>
   <div class="cta">
     <a class="btn primary" href="#live">Try the live dashboard</a>
     <a class="btn" href="https://github.com/omkarpallerla/powerbi-portfolio">Power BI files on GitHub</a>
@@ -200,14 +200,14 @@ footer .cta{margin-top:16px}
 </div></section>
 
 <section id="skills" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
-  <div class="eyebrow">What's inside the reports</div>
-  <h2>The parts a reviewer usually asks about</h2>
+  <div class="eyebrow">Behind the reports</div>
+  <h2>How I built them</h2>
   <div class="checks">
     <div class="check"><h3>KPIs defined once, in DAX</h3><p>On-time rate, cancellation rate and delay minutes are explicit measures, so every visual gets the same definition. I don't rely on implicit sums. The six reports have more than 200 measures between them.</p><a href="#airline-ops">See the operations measures</a></div>
     <div class="check"><h3>Benchmarks and time comparisons</h3><p>Each site against the network average, month over month, rolling 7 days and prior year. REMOVEFILTERS, DATEADD and DATESINPERIOD, written so they stay correct when the user slices.</p><a href="#hospitals">Benchmarking example</a></div>
     <div class="check"><h3>Star schemas</h3><p>Fact tables with date, airline, airport, product or customer dimensions. A marked date table and one-to-many relationships, with no bidirectional filters unless they're needed.</p><a href="#retail">Retail model</a></div>
-    <div class="check"><h3>Data prep that holds up</h3><p>Python and SQL for files too big or messy for Power Query: 1.8 million flights, a million invoice lines. Raw files kept, every load logged, and quality checks run before the report reads anything.</p><a href="#west-valley">Pipeline project</a></div>
-    <div class="check"><h3>Reports people can use</h3><p>Slicers kept in one place, titles that say what the chart shows, and a takeaways page that turns charts into actions. Limits in the data are called out on the page rather than hidden.</p><a href="#road-ledger">Data story example</a></div>
+    <div class="check"><h3>Data prep</h3><p>Python and SQL for files too big or messy for Power Query: 1.8 million flights, a million invoice lines. Raw files kept, every load logged, and quality checks run before the report reads anything.</p><a href="#west-valley">Pipeline project</a></div>
+    <div class="check"><h3>Report design</h3><p>Slicers kept in one place, titles that say what the chart shows, and a takeaways page that turns charts into actions. Limits in the data are called out on the page rather than hidden.</p><a href="#road-ledger">Data story example</a></div>
     <div class="check"><h3>Version control</h3><p>Every report is saved as a Power BI Project (PBIP), so the model and visuals are text files in Git. You can read the DAX and table definitions straight on GitHub.</p><a href="https://github.com/omkarpallerla/powerbi-portfolio">Browse the repo</a></div>
   </div>
 </div></section>
@@ -320,7 +320,7 @@ CONCATENATEX (
 
  {id:"retail", title:"Retail Sales Performance", kind:"Sales and demand",
   blurb:"Two years of real invoices from a UK online gift shop: where the revenue comes from, how seasonal it is, and how loyal customers are.",
-  angle:"Seasonality, repeat customers, and growth comparisons that stay honest when a year is incomplete.",
+  angle:"Seasonality, repeat customers, and growth comparisons that handle incomplete years.",
   meta:[["1.02M","transactions"],["17","DAX measures"],["2","pages"]],
   intro:"The shop sells mostly to wholesalers, so the numbers swing hard with the gift season. I built a star schema around the invoice lines and spent most of the DAX effort on comparisons that stay honest when the prior period is incomplete.",
   pages:[["retail1","Executive overview: KPIs, monthly trend vs prior year, countries, products"]],
@@ -387,7 +387,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 const img = n => `assets/${n}.png`;
 const $ = id => document.getElementById(id);
 const sum = k => P.reduce((a, p) => a + Number(p.meta[k][0]), 0);
-$("facts").innerHTML = [[P.length, "Power BI reports"], [sum(2), "report pages"], [sum(1), "DAX measures"], ["100%", "real public data"]]
+$("facts").innerHTML = [[P.length, "Power BI reports"], [sum(2), "report pages"], [sum(1), "DAX measures"]]
   .map(([n, l]) => `<div><strong>${n}</strong><span>${l}</span></div>`).join("");
 
 $("grid").innerHTML = P.map(p => `
@@ -397,7 +397,7 @@ $("grid").innerHTML = P.map(p => `
       <div class="kind">${esc(p.kind)}</div>
       <h3>${esc(p.title)}</h3>
       <p>${esc(p.blurb)}</p>
-      <div class="angle"><b>What it shows:</b> ${esc(p.angle)}</div>
+      <div class="angle">${esc(p.angle)}</div>
       <div class="meta">${p.meta.map(([n, l]) => `<span><b>${esc(n)}</b> ${esc(l)}</span>`).join("")}</div>
     </div>
   </a>`).join("");
