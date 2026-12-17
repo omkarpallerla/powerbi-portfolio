@@ -1,0 +1,173 @@
+table retail_sales
+
+	measure 'Gross Revenue' = ```
+			CALCULATE(SUM(retail_sales[Revenue]), retail_sales[IsReturn] = 0)
+			```
+		formatString: "£"#,0
+		displayFolder: Revenue
+
+	measure 'Returns' = ```
+			-CALCULATE(SUM(retail_sales[Revenue]), retail_sales[IsReturn] = 1)
+			```
+		formatString: "£"#,0
+		displayFolder: Revenue
+
+	measure 'Net Revenue' = ```
+			[Gross Revenue] - [Returns]
+			```
+		formatString: "£"#,0
+		displayFolder: Revenue
+
+	measure 'Return Rate %' = ```
+			DIVIDE([Returns], [Gross Revenue])
+			```
+		formatString: 0.0%
+		displayFolder: Revenue
+
+	measure 'Orders' = ```
+			CALCULATE(DISTINCTCOUNT(retail_sales[InvoiceNo]), retail_sales[IsReturn] = 0)
+			```
+		formatString: #,0
+		displayFolder: Volume
+
+	measure 'Units Sold' = ```
+			CALCULATE(SUM(retail_sales[Quantity]), retail_sales[IsReturn] = 0)
+			```
+		formatString: #,0
+		displayFolder: Volume
+
+	measure 'Customers' = ```
+			CALCULATE(DISTINCTCOUNT(retail_sales[CustomerID]), retail_sales[IsReturn] = 0, retail_sales[CustomerID] <> 0)
+			```
+		formatString: #,0
+		displayFolder: Customers
+
+	measure 'Avg Order Value' = ```
+			DIVIDE([Gross Revenue], [Orders])
+			```
+		formatString: "£"#,0.00
+		displayFolder: Revenue
+
+	measure 'Revenue PY' = ```
+			CALCULATE([Gross Revenue], SAMEPERIODLASTYEAR(retail_dates[Date]))
+			```
+		formatString: "£"#,0
+		displayFolder: Time Intelligence
+
+	measure 'Revenue YoY %' = ```
+			VAR PY = [Revenue PY]
+			RETURN IF(NOT ISBLANK(PY), DIVIDE([Gross Revenue] - PY, PY))
+			```
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Time Intelligence
+
+	measure 'Revenue YTD' = ```
+			TOTALYTD([Gross Revenue], retail_dates[Date])
+			```
+		formatString: "£"#,0
+		displayFolder: Time Intelligence
+
+	measure 'Revenue Rolling 3M' = ```
+			CALCULATE([Gross Revenue], DATESINPERIOD(retail_dates[Date], MAX(retail_dates[Date]), -3, MONTH))
+			```
+		formatString: "£"#,0
+		displayFolder: Time Intelligence
+
+	measure 'Last 12M Growth %' = ```
+			VAR MaxD = MAX(retail_sales[OrderDate])
+			VAR Cur = CALCULATE([Gross Revenue], DATESINPERIOD(retail_dates[Date], MaxD, -12, MONTH))
+			VAR Prev = CALCULATE([Gross Revenue], DATESINPERIOD(retail_dates[Date], EDATE(MaxD, -12), -12, MONTH))
+			RETURN IF(EDATE(MaxD, -24) >= DATE(2009, 12, 1), DIVIDE(Cur - Prev, Prev))
+			```
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Time Intelligence
+
+	measure 'Revenue Share %' = ```
+			DIVIDE([Gross Revenue], CALCULATE([Gross Revenue], ALLSELECTED(retail_sales[Country])))
+			```
+		formatString: 0.0%
+		displayFolder: Revenue
+
+	measure 'Repeat Customer Rate %' = ```
+			VAR Cust = FILTER(VALUES(retail_sales[CustomerID]), retail_sales[CustomerID] <> 0)
+			VAR Repeaters = COUNTROWS(FILTER(Cust, [Orders] > 1))
+			RETURN DIVIDE(Repeaters, COUNTROWS(FILTER(Cust, [Orders] > 0)))
+			```
+		formatString: 0.0%
+		displayFolder: Customers
+
+	measure 'Revenue per Customer' = ```
+			DIVIDE(CALCULATE([Gross Revenue], retail_sales[CustomerID] <> 0), [Customers])
+			```
+		formatString: "£"#,0
+		displayFolder: Customers
+
+	measure 'New Customers' = ```
+			VAR MinD = MIN(retail_dates[Date]) VAR MaxD = MAX(retail_dates[Date])
+			RETURN CALCULATE(COUNTROWS(retail_customers), FILTER(ALL(retail_customers[FirstOrder]), retail_customers[FirstOrder] >= MinD && retail_customers[FirstOrder] <= MaxD), ALL(retail_dates))
+			```
+		formatString: #,0
+		displayFolder: Customers
+
+	column InvoiceNo
+		dataType: string
+		summarizeBy: none
+		sourceColumn: InvoiceNo
+
+	column OrderDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		isHidden
+		summarizeBy: none
+		sourceColumn: OrderDate
+
+	column StockCode
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: StockCode
+
+	column CustomerID
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+	column Country
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Country
+
+	column Quantity
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Quantity
+
+	column UnitPrice
+		dataType: double
+		formatString: "£"#,0.00
+		summarizeBy: none
+		sourceColumn: UnitPrice
+
+	column Revenue
+		dataType: double
+		formatString: "£"#,0.00
+		summarizeBy: none
+		sourceColumn: Revenue
+
+	column IsReturn
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: IsReturn
+
+	partition retail_sales = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\powerbi-portfolio\projects\03-retail-sales\data\retail_sales.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"InvoiceNo", type text}, {"OrderDate", type date}, {"StockCode", type text}, {"CustomerID", Int64.Type}, {"Country", type text}, {"Quantity", Int64.Type}, {"UnitPrice", type number}, {"Revenue", type number}, {"IsReturn", Int64.Type}}, "en-US")
+				in
+				    Typed
+

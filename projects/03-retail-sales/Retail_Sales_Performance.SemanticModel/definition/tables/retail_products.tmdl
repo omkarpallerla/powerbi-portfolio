@@ -1,0 +1,28 @@
+table retail_products
+
+	column StockCode
+		dataType: string
+		summarizeBy: none
+		sourceColumn: StockCode
+
+	column Description
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Description
+
+	column ListPrice
+		dataType: double
+		formatString: "£"#,0.00
+		summarizeBy: none
+		sourceColumn: ListPrice
+
+	partition retail_products = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\powerbi-portfolio\projects\03-retail-sales\data\retail_products.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"StockCode", type text}, {"Description", type text}, {"ListPrice", type number}}, "en-US")
+				in
+				    Typed
+

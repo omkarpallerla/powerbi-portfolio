@@ -1,0 +1,152 @@
+table cms_hospitals
+
+	measure 'Hospitals' = ```
+			COUNTROWS(cms_hospitals)
+			```
+		formatString: #,0
+
+	measure 'Rated Hospitals' = ```
+			COUNT(cms_hospitals[StarRating])
+			```
+		formatString: #,0
+
+	measure '% Rated' = ```
+			DIVIDE([Rated Hospitals], [Hospitals])
+			```
+		formatString: 0.0%
+
+	measure 'Avg Star Rating' = ```
+			AVERAGE(cms_hospitals[StarRating])
+			```
+		formatString: 0.00
+
+	measure '% 4-5 Star' = ```
+			DIVIDE(CALCULATE([Rated Hospitals], cms_hospitals[StarRating] >= 4), [Rated Hospitals])
+			```
+		formatString: 0.0%
+
+	measure '% 1-2 Star' = ```
+			DIVIDE(CALCULATE([Rated Hospitals], cms_hospitals[StarRating] <= 2), [Rated Hospitals])
+			```
+		formatString: 0.0%
+
+	measure 'Rating vs National' = ```
+			[Avg Star Rating] - CALCULATE([Avg Star Rating], REMOVEFILTERS(cms_hospitals))
+			```
+		formatString: +0.00;-0.00;0.00
+
+	measure 'Hospitals Worse on Mortality' = ```
+			CALCULATE([Hospitals], cms_hospitals[MortWorse] > 0)
+			```
+		formatString: #,0
+
+	measure 'Hospitals Worse on Readmission' = ```
+			CALCULATE([Hospitals], cms_hospitals[ReadmWorse] > 0)
+			```
+		formatString: #,0
+
+	measure '% Worse on Readmission' = ```
+			DIVIDE([Hospitals Worse on Readmission], CALCULATE([Hospitals], NOT ISBLANK(cms_hospitals[ReadmWorse])))
+			```
+		formatString: 0.0%
+
+	column FacilityID
+		dataType: string
+		summarizeBy: none
+		sourceColumn: FacilityID
+
+	column FacilityName
+		dataType: string
+		summarizeBy: none
+		sourceColumn: FacilityName
+
+	column City
+		dataType: string
+		summarizeBy: none
+		sourceColumn: City
+
+	column State
+		dataType: string
+		summarizeBy: none
+		sourceColumn: State
+
+	column County
+		dataType: string
+		summarizeBy: none
+		sourceColumn: County
+
+	column HospitalType
+		dataType: string
+		summarizeBy: none
+		sourceColumn: HospitalType
+
+	column Ownership
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Ownership
+
+	column EmergencyServices
+		dataType: string
+		summarizeBy: none
+		sourceColumn: EmergencyServices
+
+	column BirthingFriendly
+		dataType: string
+		summarizeBy: none
+		sourceColumn: BirthingFriendly
+
+	column StarRating
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: StarRating
+
+	column MortBetter
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: MortBetter
+
+	column MortWorse
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: MortWorse
+
+	column SafetyBetter
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: SafetyBetter
+
+	column SafetyWorse
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: SafetyWorse
+
+	column ReadmBetter
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: ReadmBetter
+
+	column ReadmWorse
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: ReadmWorse
+
+	column OwnershipGroup
+		dataType: string
+		summarizeBy: none
+		sourceColumn: OwnershipGroup
+
+	column StarLabel
+		dataType: string
+		summarizeBy: none
+		sourceColumn: StarLabel
+
+	partition cms_hospitals = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\powerbi-portfolio\projects\04-hospital-quality\data\cms_hospitals.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"FacilityID", type text}, {"FacilityName", type text}, {"City", type text}, {"State", type text}, {"County", type text}, {"HospitalType", type text}, {"Ownership", type text}, {"EmergencyServices", type text}, {"BirthingFriendly", type text}, {"StarRating", Int64.Type}, {"MortBetter", Int64.Type}, {"MortWorse", Int64.Type}, {"SafetyBetter", Int64.Type}, {"SafetyWorse", Int64.Type}, {"ReadmBetter", Int64.Type}, {"ReadmWorse", Int64.Type}, {"OwnershipGroup", type text}, {"StarLabel", type text}}, "en-US")
+				in
+				    Typed
+

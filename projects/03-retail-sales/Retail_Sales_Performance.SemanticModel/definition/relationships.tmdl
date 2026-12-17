@@ -1,0 +1,11 @@
+relationship r1
+	fromColumn: retail_sales.OrderDate
+	toColumn: retail_dates.Date
+
+relationship r2
+	fromColumn: retail_sales.StockCode
+	toColumn: retail_products.StockCode
+
+relationship r3
+	fromColumn: retail_sales.CustomerID
+	toColumn: retail_customers.CustomerID

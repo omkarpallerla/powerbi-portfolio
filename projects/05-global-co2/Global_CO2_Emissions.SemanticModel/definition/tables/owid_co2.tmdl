@@ -1,0 +1,148 @@
+table owid_co2
+
+	measure 'Total CO2 (Mt)' = ```
+			SUM(owid_co2[co2])
+			```
+		formatString: #,0
+
+	measure 'Latest Year' = ```
+			CALCULATE(MAX(owid_co2[year]), owid_co2[co2] > 0)
+			```
+		formatString: 0
+
+	measure 'CO2 Latest Year (Mt)' = ```
+			VAR Y = MAX(owid_co2[year]) RETURN CALCULATE([Total CO2 (Mt)], owid_co2[year] = Y)
+			```
+		formatString: #,0
+
+	measure 'CO2 1990 (Mt)' = ```
+			CALCULATE([Total CO2 (Mt)], owid_co2[year] = 1990)
+			```
+		formatString: #,0
+
+	measure 'Change since 1990 %' = ```
+			DIVIDE([CO2 Latest Year (Mt)] - [CO2 1990 (Mt)], [CO2 1990 (Mt)])
+			```
+		formatString: +0%;-0%;0%
+
+	measure 'CO2 per Capita (t)' = ```
+			VAR Y = MAX(owid_co2[year]) RETURN CALCULATE(DIVIDE(SUM(owid_co2[co2]) * 1000000, SUM(owid_co2[population])), owid_co2[year] = Y, NOT ISBLANK(owid_co2[co2]))
+			```
+		formatString: 0.0
+
+	measure 'Share of Global CO2 %' = ```
+			DIVIDE([CO2 Latest Year (Mt)], CALCULATE([CO2 Latest Year (Mt)], REMOVEFILTERS(owid_co2[country])))
+			```
+		formatString: 0.0%
+
+	measure 'Top 5 Emitters Share %' = ```
+			VAR T = TOPN(5, VALUES(owid_co2[country]), [CO2 Latest Year (Mt)])
+			RETURN DIVIDE(CALCULATE([CO2 Latest Year (Mt)], T), [CO2 Latest Year (Mt)])
+			```
+		formatString: 0.0%
+
+	measure 'Coal CO2 (Mt)' = ```
+			SUM(owid_co2[coal_co2])
+			```
+		formatString: #,0
+
+	measure 'Oil CO2 (Mt)' = ```
+			SUM(owid_co2[oil_co2])
+			```
+		formatString: #,0
+
+	measure 'Gas CO2 (Mt)' = ```
+			SUM(owid_co2[gas_co2])
+			```
+		formatString: #,0
+
+	measure 'Coal Share %' = ```
+			VAR Y = MAX(owid_co2[year]) RETURN CALCULATE(DIVIDE(SUM(owid_co2[coal_co2]), SUM(owid_co2[co2])), owid_co2[year] = Y)
+			```
+		formatString: 0.0%
+
+	column country
+		dataType: string
+		summarizeBy: none
+		sourceColumn: country
+
+	column iso_code
+		dataType: string
+		summarizeBy: none
+		sourceColumn: iso_code
+
+	column year
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: year
+
+	column population
+		dataType: double
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: population
+
+	column gdp
+		dataType: double
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: gdp
+
+	column co2
+		dataType: double
+		formatString: #,0.0
+		summarizeBy: none
+		sourceColumn: co2
+
+	column co2_per_capita
+		dataType: double
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: co2_per_capita
+
+	column coal_co2
+		dataType: double
+		summarizeBy: none
+		sourceColumn: coal_co2
+
+	column oil_co2
+		dataType: double
+		summarizeBy: none
+		sourceColumn: oil_co2
+
+	column gas_co2
+		dataType: double
+		summarizeBy: none
+		sourceColumn: gas_co2
+
+	column cement_co2
+		dataType: double
+		summarizeBy: none
+		sourceColumn: cement_co2
+
+	column flaring_co2
+		dataType: double
+		summarizeBy: none
+		sourceColumn: flaring_co2
+
+	column primary_energy_consumption
+		dataType: double
+		summarizeBy: none
+		sourceColumn: primary_energy_consumption
+
+	column share_global_co2
+		dataType: double
+		summarizeBy: none
+		sourceColumn: share_global_co2
+
+	partition owid_co2 = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\powerbi-portfolio\projects\05-global-co2\data\owid_co2_countries.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"country", type text}, {"iso_code", type text}, {"year", Int64.Type}, {"population", type number}, {"gdp", type number}, {"co2", type number}, {"co2_per_capita", type number}, {"coal_co2", type number}, {"oil_co2", type number}, {"gas_co2", type number}, {"cement_co2", type number}, {"flaring_co2", type number}, {"primary_energy_consumption", type number}, {"share_global_co2", type number}}, "en-US")
+				in
+				    Typed
+
