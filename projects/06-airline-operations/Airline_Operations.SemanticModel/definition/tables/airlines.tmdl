@@ -1,0 +1,23 @@
+table airlines
+
+	column Reporting_Airline
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Reporting_Airline
+
+	column Airline
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Airline
+
+	partition airlines = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\powerbi-portfolio\projects\06-airline-operations\data\airlines.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Reporting_Airline", type text}, {"Airline", type text}}, "en-US")
+				in
+				    Typed
+

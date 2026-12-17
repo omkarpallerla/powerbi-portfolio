@@ -1,0 +1,75 @@
+{
+ "flights": 1810625,
+ "ontime": 73.9,
+ "canc": 1.81,
+ "avg_delay": 50.8,
+ "cause_share": {
+  "CarrierDelay": 30.3,
+  "WeatherDelay": 5.9,
+  "NASDelay": 22.3,
+  "SecurityDelay": 0.1,
+  "LateAircraftDelay": 41.4
+ },
+ "by_airline": {
+  "JetBlue": 66.4,
+  "Frontier": 68.8,
+  "PSA": 69.8,
+  "American": 70.6,
+  "Southwest": 70.7,
+  "Allegiant": 72.9,
+  "United": 74.0,
+  "Republic": 76.1,
+  "SkyWest": 77.2,
+  "Alaska": 77.8,
+  "Delta": 78.0,
+  "Envoy": 80.5
+ },
+ "by_hour": {
+  "0": 91.4,
+  "6": 90.9,
+  "7": 87.8,
+  "8": 85.4,
+  "9": 82.9,
+  "10": 80.1,
+  "11": 77.8,
+  "12": 74.7,
+  "13": 72.1,
+  "14": 68.0,
+  "15": 65.7,
+  "16": 63.1,
+  "17": 62.0,
+  "18": 61.0,
+  "19": 59.8,
+  "20": 60.5,
+  "21": 64.9,
+  "22": 68.0,
+  "23": 75.6
+ },
+ "by_month": {
+  "2026-07": 71.7,
+  "2026-08": 73.1,
+  "2026-09": 77.1
+ },
+ "worst_airports": {
+  "SFO": 67.1,
+  "FLL": 67.2,
+  "SAN": 67.7,
+  "DCA": 68.2,
+  "ORD": 68.2
+ },
+ "best_airports": {
+  "SLC": 80.4,
+  "MSP": 79.9,
+  "PDX": 79.7,
+  "IAH": 77.6,
+  "DTW": 77.4
+ },
+ "canc_reason": {
+  "Weather": 48.3,
+  "Carrier": 27.2,
+  "National Air System": 24.4,
+  "Security": 0.0
+ },
+ "airports": 355,
+ "airlines": 12
+}

@@ -1,0 +1,11 @@
+relationship r1
+	fromColumn: flights.FlightDate
+	toColumn: dates.Date
+
+relationship r2
+	fromColumn: flights.Reporting_Airline
+	toColumn: airlines.Reporting_Airline
+
+relationship r3
+	fromColumn: flights.Origin
+	toColumn: airports.Airport

@@ -1,0 +1,279 @@
+table flights
+
+	measure 'Flights' = ```
+			COUNTROWS(flights)
+			```
+		formatString: #,0
+		displayFolder: Volume
+
+	measure 'Completed Flights' = ```
+			SUM(flights[Completed])
+			```
+		formatString: #,0
+		displayFolder: Volume
+
+	measure 'Flights per Day' = ```
+			DIVIDE([Flights], DISTINCTCOUNT(flights[FlightDate]))
+			```
+		formatString: #,0
+		displayFolder: Volume
+
+	measure 'On-Time Flights' = ```
+			SUM(flights[OnTime])
+			```
+		formatString: #,0
+		displayFolder: Reliability
+
+	measure 'On-Time %' = ```
+			DIVIDE([On-Time Flights], [Completed Flights])
+			```
+		formatString: 0.0%
+		displayFolder: Reliability
+
+	measure 'On-Time % Network' = ```
+			CALCULATE([On-Time %], REMOVEFILTERS(airlines), REMOVEFILTERS(airports))
+			```
+		formatString: 0.0%
+		displayFolder: Reliability
+
+	measure 'On-Time vs Network (pts)' = ```
+			IF(NOT ISBLANK([Flights]), ([On-Time %] - [On-Time % Network]) * 100)
+			```
+		formatString: +0.0;-0.0;0.0
+		displayFolder: Reliability
+
+	measure 'On-Time % Prior Month' = ```
+			CALCULATE([On-Time %], DATEADD(dates[Date], -1, MONTH))
+			```
+		formatString: 0.0%
+		displayFolder: Reliability
+
+	measure 'On-Time MoM (pts)' = ```
+			VAR PM = [On-Time % Prior Month]
+			RETURN IF(NOT ISBLANK(PM), ([On-Time %] - PM) * 100)
+			```
+		formatString: +0.0;-0.0;0.0
+		displayFolder: Reliability
+
+	measure 'On-Time % Rolling 7D' = ```
+			CALCULATE([On-Time %], DATESINPERIOD(dates[Date], MAX(dates[Date]), -7, DAY))
+			```
+		formatString: 0.0%
+		displayFolder: Reliability
+
+	measure 'Cancellations' = ```
+			CALCULATE(SUM(flights[Cancelled]), KEEPFILTERS(flights[CancelReason] <> ""))
+			```
+		formatString: #,0
+		displayFolder: Disruption
+
+	measure 'Cancellation %' = ```
+			DIVIDE(SUM(flights[Cancelled]), [Flights])
+			```
+		formatString: 0.00%
+		displayFolder: Disruption
+
+	measure 'Diversion %' = ```
+			DIVIDE(SUM(flights[Diverted]), [Flights])
+			```
+		formatString: 0.00%
+		displayFolder: Disruption
+
+	measure 'Avg Arrival Delay (min)' = ```
+			CALCULATE(AVERAGE(flights[ArrDelay]), flights[ArrDelay] > 0)
+			```
+		formatString: 0.0
+		displayFolder: Delay
+
+	measure 'Avg Taxi-Out (min)' = ```
+			AVERAGE(flights[TaxiOut])
+			```
+		formatString: 0.0
+		displayFolder: Delay
+
+	measure 'Carrier Delay (min)' = ```
+			SUM(flights[CarrierDelay])
+			```
+		formatString: #,0
+		displayFolder: Delay causes
+
+	measure 'Late Aircraft Delay (min)' = ```
+			SUM(flights[LateAircraftDelay])
+			```
+		formatString: #,0
+		displayFolder: Delay causes
+
+	measure 'Air Traffic System Delay (min)' = ```
+			SUM(flights[NASDelay])
+			```
+		formatString: #,0
+		displayFolder: Delay causes
+
+	measure 'Weather Delay (min)' = ```
+			SUM(flights[WeatherDelay])
+			```
+		formatString: #,0
+		displayFolder: Delay causes
+
+	measure 'Security Delay (min)' = ```
+			SUM(flights[SecurityDelay])
+			```
+		formatString: #,0
+		displayFolder: Delay causes
+
+	measure 'Total Cause Minutes' = ```
+			[Carrier Delay (min)] + [Late Aircraft Delay (min)] + [Air Traffic System Delay (min)] + [Weather Delay (min)] + [Security Delay (min)]
+			```
+		formatString: #,0
+		displayFolder: Delay causes
+
+	measure 'Late Aircraft Share %' = ```
+			DIVIDE([Late Aircraft Delay (min)], [Total Cause Minutes])
+			```
+		formatString: 0.0%
+		displayFolder: Delay causes
+
+	measure 'Carrier Share %' = ```
+			DIVIDE([Carrier Delay (min)], [Total Cause Minutes])
+			```
+		formatString: 0.0%
+		displayFolder: Delay causes
+
+	measure 'Weather Share %' = ```
+			DIVIDE([Weather Delay (min)], [Total Cause Minutes])
+			```
+		formatString: 0.0%
+		displayFolder: Delay causes
+
+	measure 'Air Traffic Share %' = ```
+			DIVIDE([Air Traffic System Delay (min)], [Total Cause Minutes])
+			```
+		formatString: 0.0%
+		displayFolder: Delay causes
+
+	measure 'Delay Minutes per Flight' = ```
+			DIVIDE([Total Cause Minutes], [Completed Flights])
+			```
+		formatString: 0.0
+		displayFolder: Delay causes
+
+	column FlightDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		isHidden
+		summarizeBy: none
+		sourceColumn: FlightDate
+
+	column Reporting_Airline
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Reporting_Airline
+
+	column Origin
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Origin
+
+	column Dest
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Dest
+
+	column Hour
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Hour
+
+	column DepDelay
+		dataType: double
+		summarizeBy: none
+		sourceColumn: DepDelay
+
+	column ArrDelay
+		dataType: double
+		summarizeBy: none
+		sourceColumn: ArrDelay
+
+	column ArrDel15
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: ArrDel15
+
+	column OnTime
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: OnTime
+
+	column Completed
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Completed
+
+	column Cancelled
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Cancelled
+
+	column CancelReason
+		dataType: string
+		summarizeBy: none
+		sourceColumn: CancelReason
+
+	column Diverted
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Diverted
+
+	column CarrierDelay
+		dataType: double
+		summarizeBy: none
+		sourceColumn: CarrierDelay
+
+	column WeatherDelay
+		dataType: double
+		summarizeBy: none
+		sourceColumn: WeatherDelay
+
+	column NASDelay
+		dataType: double
+		summarizeBy: none
+		sourceColumn: NASDelay
+
+	column SecurityDelay
+		dataType: double
+		summarizeBy: none
+		sourceColumn: SecurityDelay
+
+	column LateAircraftDelay
+		dataType: double
+		summarizeBy: none
+		sourceColumn: LateAircraftDelay
+
+	column TaxiOut
+		dataType: double
+		summarizeBy: none
+		sourceColumn: TaxiOut
+
+	column Distance
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Distance
+
+	partition flights = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\powerbi-portfolio\projects\06-airline-operations\data\flights.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"FlightDate", type date}, {"Reporting_Airline", type text}, {"Origin", type text}, {"Dest", type text}, {"Hour", Int64.Type}, {"DepDelay", type number}, {"ArrDelay", type number}, {"ArrDel15", Int64.Type}, {"OnTime", Int64.Type}, {"Completed", Int64.Type}, {"Cancelled", Int64.Type}, {"CancelReason", type text}, {"Diverted", Int64.Type}, {"CarrierDelay", type number}, {"WeatherDelay", type number}, {"NASDelay", type number}, {"SecurityDelay", type number}, {"LateAircraftDelay", type number}, {"TaxiOut", type number}, {"Distance", type number}}, "en-US")
+				in
+				    Typed
+

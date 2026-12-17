@@ -1,0 +1,27 @@
+table airports
+
+	column Airport
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Airport
+
+	column City
+		dataType: string
+		summarizeBy: none
+		sourceColumn: City
+
+	column State
+		dataType: string
+		summarizeBy: none
+		sourceColumn: State
+
+	partition airports = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\powerbi-portfolio\projects\06-airline-operations\data\airports.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Airport", type text}, {"City", type text}, {"State", type text}}, "en-US")
+				in
+				    Typed
+

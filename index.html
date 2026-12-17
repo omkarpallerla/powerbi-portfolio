@@ -3,119 +3,296 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Power BI Portfolio</title>
-<meta name="claude:search" content="An interactive Power BI portfolio with five report projects on public data: UK road accidents, Arizona West Valley housing growth, retail sales, US hospital quality and global CO2 emissions. Filter projects by topic, open one to page through its report screenshots, read the findings, data model notes and DAX. Dark navy case-study site with large dashboard galleries.">
+<title>Omkar Pallerla · Power BI Portfolio</title>
+<meta name="description" content="Power BI portfolio of Omkar Pallerla: six reports on real public data, led by an interactive airline operations dashboard.">
+<meta name="claude:search" content="Power BI portfolio for Omkar Pallerla, a BI developer. Leads with a live, clickable airline operations dashboard built on 1.8 million real US flights (on-time rate, cancellations, delay causes, airport scorecard), then six Power BI report case studies with screenshots, findings, data model notes and DAX. Clean light layout with a sticky nav.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;800&family=Red+Hat+Text:wght@400;500;700&family=Red+Hat+Mono&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#0b1433;--band:#111c45;--card:#16224f;--card2:#1c2a5e;--ink:#eef1fb;--mute:#aab3d6;--line:#26336a;--teal:#4fc1c6;--yel:#f7e463;--red:#e8452c;--blue:#3b4fd8}
+:root{color-scheme:light;--bg:#f6f7f9;--surface:#fff;--ink:#16181d;--mute:#5c6370;--line:#e3e6eb;--accent:#1a5fb4;--accent-2:#e8f0fb;--good:#1d7a3a;--bad:#b3261e;
+  --s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--grey:#c9ced6}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;margin:0}
-h1{font-size:clamp(34px,5vw,52px);font-weight:800}
-h2{font-size:clamp(26px,3.4vw,38px);font-weight:800}
-h3{font-size:17px;font-weight:800;margin-bottom:6px}
-a{color:var(--teal)}p{margin:0 0 12px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
-button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer}
-button:hover{border-color:var(--teal)}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
-button[aria-pressed=true]{background:var(--teal);color:#061024;border-color:var(--teal);font-weight:700}
-nav{position:sticky;top:0;z-index:5;background:rgba(11,20,51,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;gap:22px;align-items:center;height:56px;white-space:nowrap}
-nav b{font-family:"Red Hat Display";font-weight:800;margin-right:auto}
-nav a{color:var(--mute);text-decoration:none;font-weight:500}nav a:hover{color:var(--ink)}
-@media(max-width:900px){nav{position:static}}
-.hero{padding:52px 0 36px;background:linear-gradient(180deg,var(--bg),var(--band))}
-.hero .lead{font-size:19px;color:var(--mute);max-width:64ch;margin:18px 0 28px}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.stat{border-left:3px solid var(--teal);padding:4px 0 4px 14px}
-.stat strong{display:block;font:800 clamp(26px,3.2vw,36px)/1.1 "Red Hat Display"}
-.stat span{color:var(--mute);font-size:14px}
-.stat:nth-child(2){border-color:var(--yel)}.stat:nth-child(3){border-color:var(--red)}.stat:nth-child(4){border-color:var(--blue)}
-@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:34px 0 22px}
-.tools input{flex:1 1 220px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:18px;padding-bottom:60px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;color:var(--ink)}
-.card:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
-.thumb{aspect-ratio:1164/656;background:#fff;overflow:hidden;flex:none}
-.card:hover{border-color:var(--teal);transform:translateY(-2px)}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(32px,4.6vw,48px);font-weight:800}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800}
+h3{font-size:17px;font-weight:700}
+p{margin:0 0 12px}a{color:var(--accent)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+button,select{font:inherit;color:var(--ink)}
+button{background:var(--surface);border:1px solid var(--line);border-radius:8px;min-height:40px;padding:0 14px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:58px;overflow-x:auto;white-space:nowrap}
+nav .wrap>*{flex:none}nav b{margin-right:auto;font-weight:800}
+@media(max-width:600px){nav a:not(:first-of-type){display:none}}
+nav a{color:var(--mute);text-decoration:none;font-weight:500;font-size:15px}nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:8px;text-decoration:none;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:hover{border-color:var(--accent)}
+section{padding:56px 0}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.lead{font-size:18px;color:var(--mute);max-width:66ch}
+/* hero */
+.hero{background:var(--surface);border-bottom:1px solid var(--line);padding:56px 0 44px}
+.hero .lead{margin:16px 0 24px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:40px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.facts div{padding:16px 20px;border-left:1px solid var(--line)}.facts div:first-child{border-left:0}
+.facts strong{display:block;font-size:28px;font-weight:800;line-height:1.1}
+.facts span{color:var(--mute);font-size:14px}
+@media(max-width:700px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(3){border-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--line)}}
+/* live dashboard */
+.live-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:18px}
+.live-head p{margin:8px 0 0;color:var(--mute);max-width:70ch}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--good);background:#e6f4ea;border-radius:999px;padding:3px 10px}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--good)}
+#ops{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(16,24,40,.06)}
+.ops-load{color:var(--mute);padding:40px;text-align:center}
+#ops:not(.ready) .ops-body{display:none}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.filters select{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:0 10px;flex:0 1 230px}
+.filters #scope{margin-left:auto;color:var(--mute);font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:14px}
+@media(max-width:980px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi strong{display:block;font-size:24px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.kpi span{font-size:13.5px;color:var(--ink)}.kpi em{display:block;font-style:normal;font-size:12.5px;color:var(--mute)}
+.panels{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px}
+@media(max-width:900px){.panels{grid-template-columns:minmax(0,1fr)}}
+.panel{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.panel h3{font-size:14.5px;margin-bottom:2px}.panel .sub{font-size:13px;color:var(--mute);margin-bottom:6px}
+.panel svg{width:100%;height:auto;display:block;overflow:visible}
+.gl{stroke:#eceef2}.ax{font-size:11px;fill:var(--mute)}.lab{font-size:12px;fill:var(--ink)}.val{font-size:11.5px;fill:var(--mute);font-variant-numeric:tabular-nums}
+.ln{fill:none;stroke-width:2;stroke-linejoin:round}.ln-day{stroke:var(--grey);stroke-width:1.5}.ln-roll{stroke:var(--s1)}
+.cross{stroke:var(--mute);stroke-dasharray:3 3}
+.mk{fill:var(--s1)}.bar{cursor:pointer}.bar:hover .mk{fill:#1b64be}.bar.dim .mk{fill:#bcd3f2}
+.key{display:flex;gap:16px;font-size:12.5px;color:var(--mute);margin-bottom:4px}.key i{display:inline-block;width:14px;height:2px;vertical-align:middle;margin-right:6px}
+.stk{display:flex;gap:2px;height:26px;margin:10px 0 12px}.stk span{border-radius:3px;cursor:default}
+.s1{background:var(--s1)}.s2{background:var(--s2)}.s3{background:var(--s3)}.s4{background:var(--s4)}.s5{background:var(--s5)}
+.legend{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:13.5px}
+.legend li{display:flex;align-items:center;gap:8px}.legend i{width:11px;height:11px;border-radius:3px;flex:none}.legend b{margin-left:auto;font-variant-numeric:tabular-nums}
+.tbl{max-height:360px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+thead th{position:sticky;top:0;background:#f3f5f8;z-index:1}
+th button{all:unset;cursor:pointer;font-weight:600;padding:8px 10px;display:block}th button:focus-visible{outline:2px solid var(--accent)}
+td,tbody th{padding:7px 10px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}
+tbody th{text-align:left;font-weight:400}thead th:first-child button{text-align:left}thead th button{text-align:right}
+tbody th span{color:var(--mute)}
+tbody tr{cursor:pointer}tbody tr:hover{background:#f6f9fe}tbody tr.on{background:var(--accent-2)}
+.up{color:var(--good)}.dn{color:var(--bad)}
+.note{font-size:13px;color:var(--mute);margin:12px 2px 0}
+.tip{position:fixed;z-index:50;pointer-events:none;background:#16181d;color:#fff;font-size:13px;line-height:1.45;padding:8px 10px;border-radius:6px;max-width:260px}
+/* checklist */
+.checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+@media(max-width:900px){.checks{grid-template-columns:minmax(0,1fr)}}
+.check{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.check h3{margin-bottom:6px}.check p{color:var(--mute);font-size:15px;margin:0 0 8px}.check a{font-size:14px;font-weight:600}
+/* projects */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px;margin-top:22px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(16,24,40,.1)}
+.thumb{aspect-ratio:1164/656;background:#fff;border-bottom:1px solid var(--line)}
 .thumb img{width:100%;height:100%;object-fit:contain;display:block}
-.card{text-decoration:none}
 .card .body{padding:16px 18px 18px;display:grid;gap:8px}
-.card .kind{color:var(--teal);font-size:14px;font-weight:700}
-.card h3{font-size:21px;margin:0}
-.card p{color:var(--mute);font-size:15px;margin:0}
-.card .meta{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--ink)}
-.card .meta b{color:var(--yel);font-family:"Red Hat Display"}
-.mine{font-size:12.5px;border:1px solid var(--yel);color:var(--yel);border-radius:999px;padding:1px 9px;margin-left:8px;vertical-align:2px;font-weight:500}
-.empty{color:var(--mute);padding:30px 0}
-#detail{display:none;padding:34px 0 70px;background:var(--band);border-top:1px solid var(--line)}
+.kind{color:var(--accent);font-size:13px;font-weight:700}
+.card h3{font-size:19px}.card p{color:var(--mute);font-size:14.5px;margin:0}
+.angle{font-size:13.5px;background:var(--bg);border-radius:8px;padding:8px 10px;color:var(--ink)}
+.meta{display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px;color:var(--mute)}.meta b{color:var(--ink)}
+.mine{font-size:12px;font-weight:600;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:0 8px;margin-left:8px;vertical-align:3px}
+/* detail */
+#detail{display:none;background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 #detail.on{display:block}
-.back{margin-bottom:22px}
-.intro{color:var(--mute);font-size:18px;max-width:72ch;margin:14px 0 24px}
+.intro{color:var(--mute);font-size:17px;max-width:72ch;margin:12px 0 22px}
 .gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;scrollbar-width:thin}
 .gallery figure{flex:0 0 100%;scroll-snap-align:start;margin:0}
-.gallery img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line);background:#fff;box-shadow:0 18px 50px rgba(0,0,0,.4)}
-.gnav{display:flex;align-items:center;gap:10px;margin:14px 0 6px;flex-wrap:wrap}
-.gnav .cap{color:var(--mute);font-size:15px;margin-right:auto}
-.dots{display:flex;gap:6px;flex-wrap:wrap}
-.dots button{min-height:36px;padding:0 12px;font-size:14px}
-.findings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:28px 0}
+.gallery img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line);background:#fff}
+.gnav{display:flex;align-items:center;gap:8px;margin:12px 0 6px;flex-wrap:wrap}
+.gnav .cap{color:var(--mute);font-size:14.5px;margin-right:auto}
+.dots{display:flex;gap:6px;flex-wrap:wrap}.dots button{min-width:40px}
+button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.findings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0}
 @media(max-width:800px){.findings{grid-template-columns:minmax(0,1fr)}}
-.find{background:var(--card);border-radius:10px;padding:18px 20px}
-.find strong{display:block;font:800 28px/1.1 "Red Hat Display";color:var(--yel);margin-bottom:6px}
-.find span{color:var(--mute);font-size:15px}
-.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.find{background:var(--bg);border-radius:10px;padding:16px 18px}
+.find strong{display:block;font-size:26px;font-weight:800;line-height:1.1;margin-bottom:6px}
+.find span{color:var(--mute);font-size:14.5px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px}
 @media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
-.facts{display:grid;gap:16px}.facts p{color:var(--mute)}
-.tags{display:flex;flex-wrap:wrap;gap:8px}
-.tags span{font-size:13.5px;border:1px solid var(--line);border-radius:999px;padding:3px 11px}
-.code{background:#070d24;border:1px solid var(--line);border-radius:10px;overflow:hidden;align-self:start}
-.code header{display:flex;justify-content:space-between;align-items:center;padding:8px 8px 8px 16px;border-bottom:1px solid var(--line);color:var(--mute);font-size:14px}
-.code pre{margin:0;padding:16px;font:13.5px/1.55 "Red Hat Mono",ui-monospace,monospace;color:#d6dcf5;white-space:pre}
-.code header button{border-radius:8px}
-.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
-.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink);background:var(--card)}
-.links a:hover{border-color:var(--teal)}
-footer{padding:40px 0 60px;color:var(--mute);font-size:15px;border-top:1px solid var(--line)}
+.dfacts{display:grid;gap:14px}.dfacts p{color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.code{background:#0f1729;border-radius:10px;overflow:hidden;align-self:start}
+.code header{display:flex;justify-content:space-between;align-items:center;padding:6px 6px 6px 14px;color:#a9b4cc;font-size:13.5px;border-bottom:1px solid #22304d}
+.code header button{background:#1c2742;color:#e6ebf5;border-color:#2c3a5c;min-height:34px}
+.code pre{margin:0;padding:14px;overflow-x:auto;font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;color:#d6deef}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+footer{padding:48px 0 64px;background:var(--surface);border-top:1px solid var(--line)}
+footer .cta{margin-top:16px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-.card{transition:transform .15s,border-color .15s}
 </style>
 </head>
 <body>
-<nav><div class="wrap scroll"><b>Power BI Portfolio</b><a href="#projects">Projects</a><a href="#about">How I work</a></div></nav>
+<nav><div class="wrap"><b>Omkar Pallerla</b><a href="#live">Live dashboard</a><a href="#work">Reports</a><a href="#skills">What's inside</a><a href="#contact">Contact</a></div></nav>
 
 <header class="hero"><div class="wrap">
-  <h1>Five Power BI reports built on real public data</h1>
-  <p class="lead">Road safety, city growth, retail, hospital quality and emissions. Every report here starts from a public dataset, goes through cleaning and modelling, and ends with a few findings I'd be comfortable defending in a meeting. Pick a project to page through the report.</p>
-  <div class="stats" id="stats"></div>
+  <div class="eyebrow">Power BI developer · BI and analytics</div>
+  <h1>Power BI reports that help operations teams make the call</h1>
+  <p class="lead">I've worked in BI and analytics for over four years. Below is a dashboard you can click right now, built on 1.8 million real US flights, then five more Power BI reports with their files on GitHub. Every one runs on public data, so you can check the numbers yourself.</p>
+  <div class="cta">
+    <a class="btn primary" href="#live">Try the live dashboard</a>
+    <a class="btn" href="https://github.com/omkarpallerla/powerbi-portfolio">Power BI files on GitHub</a>
+    <a class="btn" href="https://www.linkedin.com/in/omkar-pallerla">LinkedIn</a>
+  </div>
+  <div class="facts" id="facts"></div>
 </div></header>
 
-<main id="projects"><div class="wrap">
-  <div class="tools">
-    <input id="q" type="search" placeholder="Search projects, skills or data" aria-label="Search projects">
-    <div class="tags" id="chips" role="group" aria-label="Filter by topic"></div>
+<section id="live"><div class="wrap">
+  <div class="live-head">
+    <div>
+      <div class="eyebrow">Live demo · operations</div>
+      <h2>Airline on-time performance, July to September 2026</h2>
+      <p>Pick a month, airline or airport, click an airline bar, or click an airport row and every number updates. It's a web rebuild of my Power BI report, so it works without a Power BI login. The data and the measure logic are the same, and screenshots of the real report are in the Airline Operations project below.</p>
+    </div>
+    <span class="pill">Real data · US DOT</span>
   </div>
+  <div id="ops">
+    <p class="ops-load">Loading 1.8 million flights…</p>
+    <div class="ops-body">
+      <div class="filters">
+        <select id="fm" data-k="m" aria-label="Month"></select>
+        <select id="fa" data-k="a" aria-label="Airline"></select>
+        <select id="fo" data-k="o" aria-label="Airport"></select>
+        <button type="button" id="freset" hidden>Clear filters</button>
+        <span id="scope" aria-live="polite"></span>
+      </div>
+      <div class="kpis" id="kpis"></div>
+      <div class="panels">
+        <div class="panel">
+          <h3>On-time arrivals by day</h3>
+          <div class="key"><span><i style="background:var(--grey)"></i>Daily</span><span><i style="background:var(--s1)"></i>7-day average</span></div>
+          <div id="c-trend"></div>
+        </div>
+        <div class="panel">
+          <h3>On-time rate by airline</h3>
+          <div class="sub">Click a bar to filter. Click it again to clear.</div>
+          <div id="c-air"></div>
+        </div>
+        <div class="panel">
+          <h3>On-time rate by scheduled departure hour</h3>
+          <div class="sub">Delays pile up as the day goes on. Late aircraft carry the morning's problems into the evening.</div>
+          <div id="c-hour"></div>
+        </div>
+        <div class="panel">
+          <h3>What caused the delay minutes</h3>
+          <div class="sub">Share of all minutes the airlines attributed to each cause</div>
+          <div id="c-cause"></div>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:14px">
+        <h3>Airport scorecard, 30 busiest departure airports</h3>
+        <div class="sub">Sort by any column. Click a row to filter the whole page to that airport.</div>
+        <div class="tbl"><table id="t-apt"></table></div>
+      </div>
+      <p class="note">Source: Bureau of Transportation Statistics, Reporting Carrier On-Time Performance, July to September 2026 (1,810,625 flights). On time means arriving less than 15 minutes late. Cancelled and diverted flights are left out of the on-time rate and counted separately. "vs network" compares the selection with every flight in the same months.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="skills" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+  <div class="eyebrow">What's inside the reports</div>
+  <h2>The parts a reviewer usually asks about</h2>
+  <div class="checks">
+    <div class="check"><h3>KPIs defined once, in DAX</h3><p>On-time rate, cancellation rate and delay minutes are explicit measures, so every visual gets the same definition. I don't rely on implicit sums. The six reports have more than 200 measures between them.</p><a href="#airline-ops">See the operations measures</a></div>
+    <div class="check"><h3>Benchmarks and time comparisons</h3><p>Each site against the network average, month over month, rolling 7 days and prior year. REMOVEFILTERS, DATEADD and DATESINPERIOD, written so they stay correct when the user slices.</p><a href="#hospitals">Benchmarking example</a></div>
+    <div class="check"><h3>Star schemas</h3><p>Fact tables with date, airline, airport, product or customer dimensions. A marked date table and one-to-many relationships, with no bidirectional filters unless they're needed.</p><a href="#retail">Retail model</a></div>
+    <div class="check"><h3>Data prep that holds up</h3><p>Python and SQL for files too big or messy for Power Query: 1.8 million flights, a million invoice lines. Raw files kept, every load logged, and quality checks run before the report reads anything.</p><a href="#west-valley">Pipeline project</a></div>
+    <div class="check"><h3>Reports people can use</h3><p>Slicers kept in one place, titles that say what the chart shows, and a takeaways page that turns charts into actions. Limits in the data are called out on the page rather than hidden.</p><a href="#road-ledger">Data story example</a></div>
+    <div class="check"><h3>Version control</h3><p>Every report is saved as a Power BI Project (PBIP), so the model and visuals are text files in Git. You can read the DAX and table definitions straight on GitHub.</p><a href="https://github.com/omkarpallerla/powerbi-portfolio">Browse the repo</a></div>
+  </div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <div class="eyebrow">Power BI reports</div>
+  <h2>Six reports, each with the .pbip files and data</h2>
+  <p class="lead" style="margin-top:10px">Open one to page through the actual report, read what I found, and see the DAX behind it.</p>
   <div class="grid" id="grid"></div>
-</div></main>
+</div></section>
 
 <section id="detail" aria-live="polite"><div class="wrap" id="dbody"></div></section>
 
-<footer id="about"><div class="wrap">
-  <h3 style="color:var(--ink)">How I work</h3>
-  <p>I prepare data in Power Query, or in Python and SQL when the file is too big or messy for Power Query to handle well. I model it as a star schema where the data allows, write DAX measures instead of relying on implicit sums, and save reports in the PBIP format so the model and report live in Git as readable text.</p>
-  <p>Each project folder in the GitHub repo has the Power BI project files, the data or a script to get it, and a README.</p>
+<footer id="contact"><div class="wrap">
+  <h2>Let's talk</h2>
+  <p class="lead" style="margin-top:10px">If one of these is close to what your team needs, I'm happy to walk through how it's built, or rebuild it on your kind of data.</p>
+  <div class="cta">
+    <a class="btn primary" href="https://www.linkedin.com/in/omkar-pallerla">Message me on LinkedIn</a>
+    <a class="btn" href="https://github.com/omkarpallerla">GitHub</a>
+    <a class="btn" href="https://omkarpallerla.github.io/portfolio/">Main portfolio</a>
+  </div>
 </div></footer>
 
 <script>
 {
 const REPO = "https://github.com/omkarpallerla/powerbi-portfolio";
-
 const P = [
- {id:"road-ledger", mine:true, title:"The Road Ledger", kind:"Public safety", topics:["Public sector","Storytelling"],
+ {id:"airline-ops", title:"Airline Operations Performance", kind:"Operations",
+  blurb:"1.8 million US domestic flights from July to September 2026: on-time rate, cancellations, what causes delays, and which airports pull the network down.",
+  angle:"A daily ops view: service level against target, a breakdown of root causes, and a scorecard for each site.",
+  meta:[["1.81M","flights"],["26","DAX measures"],["2","pages"]],
+  intro:"I built this the way an operations control team would want it. The top row answers \"are we on time today, and compared with what?\". The charts below answer \"why not?\". Compare any airline or airport against the whole network with the slicers. The live version at the top of this page is the same report rebuilt for the web.",
+  pages:[["ops_1","Operations overview: KPIs, daily trend with 7-day average, airlines, departure hour, delay causes"],["ops_2","Delay drivers: airport scorecard, weekday pattern, cancellations by reason"]],
+  finds:[["41%","of delay minutes came from late inbound aircraft, more than the airlines' own problems (30%). Weather caused only 6%."],["91% → 60%","Flights leaving before 6am arrived on time 91% of the time. By 7pm it was 60%, as delays carried through the day."],["80% vs 66%","on-time rate, Envoy against JetBlue. Salt Lake City was the best big airport (80%) and San Francisco the worst (67%)."]],
+  facts:[["Data","US DOT Bureau of Transportation Statistics, Reporting Carrier On-Time Performance. Every domestic flight by the 12 reporting airlines from July to September 2026: 1,810,625 flights from 355 airports."],
+         ["Model","A flight fact table with Date, Airline and Airport dimensions. 26 measures in display folders: volume, reliability, disruption, delay and delay causes. On-time rate leaves out cancelled and diverted flights, the way DOT counts it."],
+         ["What I'd tell an ops lead","Protect the first departures of the day and the turn times. Most lost minutes come from aircraft arriving late, so a 15-minute slip at 8am is still on the board at 7pm."]],
+  tags:["Operations KPIs","Benchmark vs network","Rolling 7-day","Month over month","Root-cause breakdown","Python prep (1.8M rows)"],
+  dax:`On-Time % =
+DIVIDE ( [On-Time Flights], [Completed Flights] )
+
+On-Time vs Network (pts) =
+VAR Network =
+    CALCULATE ( [On-Time %],
+        REMOVEFILTERS ( airlines ), REMOVEFILTERS ( airports ) )
+RETURN
+    IF ( NOT ISBLANK ( [Flights] ), ( [On-Time %] - Network ) * 100 )
+
+On-Time % Rolling 7D =
+CALCULATE ( [On-Time %],
+    DATESINPERIOD ( dates[Date], MAX ( dates[Date] ), -7, DAY ) )
+
+On-Time MoM (pts) =
+VAR PM = CALCULATE ( [On-Time %], DATEADD ( dates[Date], -1, MONTH ) )
+RETURN IF ( NOT ISBLANK ( PM ), ( [On-Time %] - PM ) * 100 )`,
+  folder:"projects/06-airline-operations", src:[["BTS On-Time Performance data","https://www.transtats.bts.gov/Fields.asp?gnoyr_VQ=FGJ"]]},
+
+ {id:"west-valley", mine:true, title:"West Valley Growth Lakehouse", kind:"Data engineering + Power BI",
+  blurb:"How fast Goodyear, Arizona is growing next to its neighbours, built on a small bronze-silver-gold data lake from Census and NOAA files.",
+  angle:"The pipeline side: raw files to tested tables with a load log. It's the part that keeps an ops dashboard trustworthy.",
+  meta:[["31","source files"],["26","DAX measures"],["6","pages"]],
+  intro:"This started as a question about one city and turned into a data engineering project. Python downloads 31 public files exactly as published and logs a hash for each one. DuckDB SQL turns them into typed Parquet and then a star schema, and quality checks run before Power BI reads anything. It's an independent analysis, not a City of Goodyear product.",
+  pages:[["wv_1_overview","Goodyear overview: population, permits, units per 1,000 residents"],["wv_2_compare","West Valley comparison: growth relative to city size"],["wv_3_housing","Housing mix and construction value per unit"],["wv_4_pace","2026 pace: this year against last year, through October"],["wv_5_heat","Heat watch: days that broke from the 1991-2020 normal"],["wv_6_health","Data lake health: ingest log and quality checks"]],
+  finds:[["+28%","Goodyear's population, about 97,800 in 2020 to 125,400 in 2025. Only Buckeye grew faster."],["17.6","housing units permitted per 1,000 residents in 2025, second to Surprise (19.1). Phoenix was 6.2."],["415","more units in the 2025 monthly Census files than in the annual file, all in Buckeye and Phoenix. I show the gap rather than hide it."]],
+  facts:[["Data","US Census Bureau Building Permits Survey (annual and monthly place files), Census population estimates, and NOAA daily weather for Phoenix Sky Harbor, the nearest long-record station."],
+         ["Pipeline","Bronze keeps raw files plus a size and hash log. Silver is parsed, typed Parquet for West Valley cities. Gold is a star schema: date, city and housing type dimensions with four fact tables."],
+         ["Honest limits","It's a local lakehouse on one laptop, not a cloud platform. The same layers would map to Microsoft Fabric lakehouse files and tables."]],
+  tags:["Python","DuckDB SQL","Parquet","Star schema","Data quality checks","Data lake health page"],
+  dax:`Units per 1,000 Residents =
+VAR yrs =
+    FILTER ( VALUES ( DimDate[Year] ),
+        NOT ISBLANK ( CALCULATE ( SUM ( FactPopulation[Estimate] ) ) )
+            && NOT ISBLANK ( [Annual Units] ) )
+RETURN
+    DIVIDE ( SUMX ( yrs, [Annual Units] ),
+             SUMX ( yrs, CALCULATE ( SUM ( FactPopulation[Estimate] ) ) ) ) * 1000
+
+YTD Change % =
+DIVIDE ( [YTD Units] - [Prior YTD Units], [Prior YTD Units] )`,
+  folder:"projects/02-west-valley-growth", src:[["Census Building Permits Survey","https://www.census.gov/construction/bps/"],["NOAA daily weather (GHCN)","https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily"]]},
+
+ {id:"road-ledger", mine:true, title:"The Road Ledger", kind:"Incident analysis",
   blurb:"Seven years of UK road accidents told as a five-chapter story: when, where and why crashes happen, and what makes one fatal.",
+  angle:"Same shape as an incident or safety dashboard: volume, severity rate, when and where it happens, then an action list.",
   meta:[["661K","accidents"],["121","DAX measures"],["5","pages"]],
   intro:"I wanted this one to read like a short book, not a wall of charts. The cover sets up the numbers, three chapters answer when, where and why, and the last page lists what I'd actually do about it. Every chart responds to the slicers on its page, and the chapter tabs work like a table of contents.",
   pages:[["acc_1_cover","Cover: headline numbers and the monthly trend"],["acc_2_when","When: day of week, month, and a weekday-by-month heat grid"],["acc_3_where","Where: top districts, road types, urban vs rural"],["acc_4_why","Why: light, weather and road surface against fatality rate"],["acc_5_takeaways","Takeaways: five findings, each with a suggested action"]],
@@ -123,15 +300,12 @@ const P = [
   facts:[["Data","670,678 accident records from a public UK road accident dataset (Kaggle download), one row per accident with severity, date, location, light, weather, surface and vehicle type."],
          ["Model","One accident table, a dedicated Calendar table and a separate measures table holding all 121 measures, grouped by theme: severity, time intelligence, conditions, urban vs rural."],
          ["Something I'd flag","Records drop off sharply after 2022. I call that out on the takeaways page rather than letting the trend line suggest roads suddenly got safer."]],
-  tags:["Data storytelling","Custom theme","Time intelligence (YTD, PYTD, MoM, rolling 12M)","KSI metrics","TOPN"],
+  tags:["Data storytelling","Custom theme","Time intelligence (YTD, PYTD, MoM, rolling 12M)","Severity rates","TOPN"],
   dax:`Fatal % Rural =
 DIVIDE (
     CALCULATE ( [Fatal Accidents],
         KEEPFILTERS ( accident_data[Urban_or_Rural_Area] = "Rural" ) ),
     [Rural Accidents] )
-
-Accidents YTD vs PYTD % =
-DIVIDE ( [Accidents YTD] - [Accidents PYTD], [Accidents PYTD] )
 
 Accidents 30D Moving Avg =
 DIVIDE (
@@ -145,36 +319,9 @@ CONCATENATEX (
     accident_data[District Area], ", " )`,
   folder:"projects/01-road-ledger", src:[]},
 
- {id:"west-valley", mine:true, title:"West Valley Growth Lakehouse", kind:"City growth and data engineering", topics:["Public sector","Data engineering"],
-  blurb:"How fast Goodyear, Arizona is growing next to its neighbours, built on a small bronze-silver-gold data lake from Census and NOAA files.",
-  meta:[["31","source files"],["26","DAX measures"],["6","pages"]],
-  intro:"This started as a question about one city and turned into a data engineering project. Python downloads 31 public files exactly as published and logs a hash for each one. DuckDB SQL turns them into typed Parquet and then a star schema, and quality checks run before Power BI reads anything. An independent analysis, not a City of Goodyear product.",
-  pages:[["wv_1_overview","Goodyear overview: population, permits, units per 1,000 residents"],["wv_2_compare","West Valley comparison: growth relative to city size"],["wv_3_housing","Housing mix and construction value per unit"],["wv_4_pace","2026 pace: this year against last year, through October"],["wv_5_heat","Heat watch: days that broke from the 1991-2020 normal"],["wv_6_health","Data lake health: ingest log and quality checks"]],
-  finds:[["+28%","Goodyear's population, about 97,800 in 2020 to 125,400 in 2025. Only Buckeye grew faster."],["17.6","housing units permitted per 1,000 residents in 2025, second to Surprise (19.1). Phoenix was 6.2."],["415","more units in the 2025 monthly Census files than in the annual file, all in Buckeye and Phoenix. I show the gap rather than hide it."]],
-  facts:[["Data","US Census Bureau Building Permits Survey (annual and monthly place files), Census population estimates, and NOAA daily weather for Phoenix Sky Harbor, the nearest long-record station."],
-         ["Pipeline","Bronze keeps raw files plus a size and hash log. Silver is parsed, typed Parquet for West Valley cities. Gold is a star schema: date, city and housing type dimensions with four fact tables."],
-         ["Honest limits","It's a local lakehouse on one laptop, not a cloud platform. The same layers would map to Microsoft Fabric lakehouse files and tables."]],
-  tags:["Python","DuckDB SQL","Parquet","Star schema","Data quality checks","Per-capita DAX"],
-  dax:`Units per 1,000 Residents =
-VAR yrs =
-    FILTER ( VALUES ( DimDate[Year] ),
-        NOT ISBLANK ( CALCULATE ( SUM ( FactPopulation[Estimate] ) ) )
-            && NOT ISBLANK ( [Annual Units] ) )
-RETURN
-    DIVIDE ( SUMX ( yrs, [Annual Units] ),
-             SUMX ( yrs, CALCULATE ( SUM ( FactPopulation[Estimate] ) ) ) ) * 1000
-
-YTD Change % =
-DIVIDE ( [YTD Units] - [Prior YTD Units], [Prior YTD Units] )
-
-Multifamily Share % =
-DIVIDE (
-    CALCULATE ( [Annual Units], DimHousingType[HousingGroup] = "Multifamily" ) + 0,
-    [Annual Units] )`,
-  folder:"projects/02-west-valley-growth", src:[["Census Building Permits Survey","https://www.census.gov/construction/bps/"],["NOAA daily weather (GHCN)","https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily"]]},
-
- {id:"retail", title:"Retail Sales Performance", kind:"Retail", topics:["Business"],
+ {id:"retail", title:"Retail Sales Performance", kind:"Sales and demand",
   blurb:"Two years of real invoices from a UK online gift shop: where the revenue comes from, how seasonal it is, and how loyal customers are.",
+  angle:"Demand seasonality and order volume, the inputs to staffing and inventory planning.",
   meta:[["1.02M","transactions"],["17","DAX measures"],["2","pages"]],
   intro:"The shop sells mostly to wholesalers, so the numbers swing hard with the gift season. I built a star schema around the invoice lines and spent most of the DAX effort on comparisons that stay honest when the prior period is incomplete.",
   pages:[["retail1","Executive overview: KPIs, monthly trend vs prior year, countries, products"]],
@@ -191,16 +338,12 @@ VAR Prev = CALCULATE ( [Gross Revenue],
              DATESINPERIOD ( retail_dates[Date], EDATE ( MaxD, -12 ), -12, MONTH ) )
 RETURN
     -- blank unless a full prior year exists
-    IF ( EDATE ( MaxD, -24 ) >= DATE ( 2009, 12, 1 ), DIVIDE ( Cur - Prev, Prev ) )
-
-Repeat Customer Rate % =
-VAR Cust = FILTER ( VALUES ( retail_sales[CustomerID] ), retail_sales[CustomerID] <> 0 )
-RETURN DIVIDE ( COUNTROWS ( FILTER ( Cust, [Orders] > 1 ) ),
-                COUNTROWS ( FILTER ( Cust, [Orders] > 0 ) ) )`,
+    IF ( EDATE ( MaxD, -24 ) >= DATE ( 2009, 12, 1 ), DIVIDE ( Cur - Prev, Prev ) )`,
   folder:"projects/03-retail-sales", src:[["UCI Online Retail II","https://archive.ics.uci.edu/dataset/502/online+retail+ii"]]},
 
- {id:"hospitals", title:"US Hospital Quality Scorecard", kind:"Healthcare", topics:["Healthcare"],
+ {id:"hospitals", title:"US Hospital Quality Scorecard", kind:"Site benchmarking",
   blurb:"Every Medicare-certified hospital in the US, compared by star rating, state, type and ownership, with a lookup for single facilities.",
+  angle:"Benchmarking sites against a network average, the same pattern as comparing plants, stores or warehouses.",
   meta:[["5,435","hospitals"],["10","DAX measures"],["1","page"]],
   intro:"Written with a payer or health-system analyst in mind: someone who needs the national picture first and then wants to look up one hospital. About 40% of hospitals have no overall rating, so I count them but keep them out of the averages.",
   pages:[["hosp","Quality scorecard: rating mix, ownership, states, hospital lookup"]],
@@ -208,15 +351,10 @@ RETURN DIVIDE ( COUNTROWS ( FILTER ( Cust, [Orders] > 1 ) ),
   facts:[["Data","CMS Provider Data Catalog, Hospital General Information, current release. 5,435 hospitals, 3,166 with an overall star rating."],
          ["Cleaning","Converted 'Not Available' to blanks, kept the mortality, safety and readmission measure counts, and grouped eleven ownership types into readable groups."],
          ["Report","Type and ownership slicers, rating distribution, rankings by ownership and state, and a table showing each hospital's gap from the national average."]],
-  tags:["Healthcare KPIs","REMOVEFILTERS","Benchmarking","Blank handling"],
+  tags:["Benchmarking","REMOVEFILTERS","Blank handling","Lookup table"],
   dax:`Rating vs National =
 [Avg Star Rating]
     - CALCULATE ( [Avg Star Rating], REMOVEFILTERS ( cms_hospitals ) )
-
-% 4-5 Star =
-DIVIDE (
-    CALCULATE ( [Rated Hospitals], cms_hospitals[StarRating] >= 4 ),
-    [Rated Hospitals] )
 
 % Worse on Readmission =
 DIVIDE (
@@ -224,8 +362,9 @@ DIVIDE (
     CALCULATE ( [Hospitals], NOT ISBLANK ( cms_hospitals[ReadmWorse] ) ) )`,
   folder:"projects/04-hospital-quality", src:[["CMS Hospital General Information","https://data.cms.gov/provider-data/dataset/xubh-q36u"]]},
 
- {id:"co2", title:"Global CO2 Emissions", kind:"Climate and ESG", topics:["Public sector"],
+ {id:"co2", title:"Global CO2 Emissions", kind:"ESG reporting",
   blurb:"Fossil and industry CO2 for 223 countries since 1990: who emits most, who has cut, and which fuels are behind it.",
+  angle:"Long-run trend and mix reporting, the shape of an ESG or energy-use dashboard.",
   meta:[["223","countries"],["12","DAX measures"],["1","page"]],
   intro:"The interesting part of this one was making 'latest year' work properly. The measures follow whatever year is in the filter context, so the same visuals work for any period, and per-capita numbers are recalculated from totals instead of averaging country ratios.",
   pages:[["co2","Emissions overview: fuel mix trend, largest emitters, country comparison"]],
@@ -233,11 +372,7 @@ DIVIDE (
   facts:[["Data","Our World in Data CO2 dataset, which is built on Global Carbon Project figures. I kept countries only, dropping regions and income groups so nothing gets counted twice. The latest year is preliminary."],
          ["Report","Country slicer, coal, oil and gas trend lines, a ranked emitters chart, and a comparison table with change since 1990, tonnes per person and share of the global total."]],
   tags:["TOPN","Dynamic latest year","Ratio of sums","Share of total"],
-  dax:`CO2 Latest Year (Mt) =
-VAR Y = MAX ( owid_co2[year] )
-RETURN CALCULATE ( [Total CO2 (Mt)], owid_co2[year] = Y )
-
-CO2 per Capita (t) =
+  dax:`CO2 per Capita (t) =
 VAR Y = MAX ( owid_co2[year] )
 RETURN CALCULATE (
     DIVIDE ( SUM ( owid_co2[co2] ) * 1e6, SUM ( owid_co2[population] ) ),
@@ -252,83 +387,64 @@ RETURN DIVIDE ( CALCULATE ( [CO2 Latest Year (Mt)], T ), [CO2 Latest Year (Mt)] 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const img = n => `assets/${n}.png`;
 const $ = id => document.getElementById(id);
+const sum = k => P.reduce((a, p) => a + Number(p.meta[k][0]), 0);
+$("facts").innerHTML = [[P.length, "Power BI reports"], [sum(2), "report pages"], [sum(1), "DAX measures"], ["100%", "real public data"]]
+  .map(([n, l]) => `<div><strong>${n}</strong><span>${l}</span></div>`).join("");
 
-const pagesTotal = P.reduce((a, p) => a + Number(p.meta[2][0]), 0);
-const measures = P.reduce((a, p) => a + Number(p.meta[1][0]), 0);
-$("stats").innerHTML = [["5","report projects"],[pagesTotal,"report pages"],[measures,"DAX measures"],["0","synthetic datasets"]]
-  .map(([n, l]) => `<div class="stat"><strong>${n}</strong><span>${l}</span></div>`).join("");
-
-const topics = ["All", ...new Set(P.flatMap(p => p.topics))];
-let topic = "All";
-$("chips").innerHTML = topics.map(t => `<button type="button" data-t="${esc(t)}" aria-pressed="${t === "All"}">${esc(t)}</button>`).join("");
-
-function drawGrid() {
-  const q = $("q").value.trim().toLowerCase();
-  const list = P.filter(p => (topic === "All" || p.topics.includes(topic)) &&
-    (!q || [p.title, p.kind, p.blurb, p.tags.join(" "), p.facts.map(f => f[1]).join(" ")].join(" ").toLowerCase().includes(q)));
-  $("grid").innerHTML = list.length ? list.map(p => `
-    <a class="card" href="#${p.id}">
-      <div class="thumb"><img src="${img(p.pages[0][0])}" alt="" loading="lazy" width="1164" height="656"></div>
-      <div class="body">
-        <div class="kind">${esc(p.kind)}</div>
-        <h3>${esc(p.title)}${p.mine ? '<span class="mine">Own project</span>' : ""}</h3>
-        <p>${esc(p.blurb)}</p>
-        <div class="meta">${p.meta.map(([n, l]) => `<span><b>${esc(n)}</b> ${esc(l)}</span>`).join("")}</div>
-      </div>
-    </a>`).join("") : '<p class="empty">Nothing matches that search.</p>';
-}
+$("grid").innerHTML = P.map(p => `
+  <a class="card" href="#${p.id}">
+    <div class="thumb"><img src="${img(p.pages[0][0])}" alt="" loading="lazy" width="1164" height="656"></div>
+    <div class="body">
+      <div class="kind">${esc(p.kind)}</div>
+      <h3>${esc(p.title)}${p.mine ? '<span class="mine">Built before this portfolio</span>' : ""}</h3>
+      <p>${esc(p.blurb)}</p>
+      <div class="angle"><b>For operations:</b> ${esc(p.angle)}</div>
+      <div class="meta">${p.meta.map(([n, l]) => `<span><b>${esc(n)}</b> ${esc(l)}</span>`).join("")}</div>
+    </div>
+  </a>`).join("");
 
 function drawDetail(p) {
-  const repoLink = REPO ? `<a href="${esc(REPO)}/tree/main/${esc(p.folder)}">Power BI files on GitHub</a>` : "";
   $("dbody").innerHTML = `
-    <button type="button" class="back" id="back">&larr; All projects</button>
-    <div class="kind" style="color:var(--teal);font-weight:700">${esc(p.kind)}</div>
+    <button type="button" id="back">&larr; All reports</button>
+    <div class="kind" style="margin-top:22px">${esc(p.kind)}</div>
     <h2>${esc(p.title)}</h2>
     <p class="intro">${esc(p.intro)}</p>
-    <div class="gallery" id="gal" tabindex="0" aria-label="Report pages">${p.pages.map(([f, c]) =>
-      `<figure><img src="${img(f)}" alt="${esc(p.title)}: ${esc(c)}" width="1164" height="656" loading="lazy"></figure>`).join("")}</div>
+    <div class="gallery" id="gal" tabindex="0" aria-label="Report pages">${p.pages.map(([f, c], i) =>
+      `<figure><img src="${img(f)}" alt="${esc(p.title)}: ${esc(c)}" width="1164" height="656" loading="${i ? "lazy" : "eager"}"></figure>`).join("")}</div>
     <div class="gnav">
       <span class="cap" id="cap">${esc(p.pages[0][1])}</span>
-      ${p.pages.length > 1 ? `<div class="dots" id="dots">${p.pages.map((_, i) => `<button type="button" data-i="${i}" aria-pressed="${i === 0}">${i + 1}</button>`).join("")}</div>
+      ${p.pages.length > 1 ? `<div class="dots" id="dots">${p.pages.map((_, i) => `<button type="button" data-i="${i}" aria-label="Page ${i + 1}" aria-pressed="${i === 0}">${i + 1}</button>`).join("")}</div>
       <button type="button" id="prev" aria-label="Previous page">&larr;</button><button type="button" id="next" aria-label="Next page">&rarr;</button>` : ""}
     </div>
     <div class="findings">${p.finds.map(([n, t]) => `<div class="find"><strong>${esc(n)}</strong><span>${esc(t)}</span></div>`).join("")}</div>
     <div class="cols">
-      <div class="facts">
+      <div class="dfacts">
         ${p.facts.map(([h, t]) => `<div><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join("")}
         <div class="tags">${p.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>
-        <div class="links">${repoLink}${p.src.map(([n, u]) => `<a href="${esc(u)}">${esc(n)}</a>`).join("")}</div>
+        <div class="links"><a class="btn" href="${REPO}/tree/main/${esc(p.folder)}">Power BI files on GitHub</a>${p.src.map(([n, u]) => `<a class="btn" href="${esc(u)}">${esc(n)}</a>`).join("")}</div>
       </div>
-      <div class="code"><header><span>A few of the DAX measures</span><button type="button" id="copy">Copy</button></header><pre id="dax">${esc(p.dax)}</pre></div>
+      <div class="code"><header><span>Some of the DAX</span><button type="button" id="copy">Copy</button></header><pre>${esc(p.dax)}</pre></div>
     </div>`;
   $("detail").classList.add("on");
   const gal = $("gal"), figs = [...gal.children];
-  const go = i => { i = Math.max(0, Math.min(figs.length - 1, i)); gal.scrollTo({left: figs[i].offsetLeft - gal.offsetLeft, behavior: "smooth"}); };
   const cur = () => Math.round(gal.scrollLeft / gal.clientWidth);
-  gal.addEventListener("scroll", () => {
-    const i = cur();
-    $("cap").textContent = p.pages[i] ? p.pages[i][1] : "";
-    document.querySelectorAll("#dots button").forEach((b, j) => b.setAttribute("aria-pressed", j === i));
-  }, {passive: true});
+  const go = i => { i = Math.max(0, Math.min(figs.length - 1, i)); gal.scrollTo({left: figs[i].offsetLeft - gal.offsetLeft, behavior: "smooth"}); };
+  gal.addEventListener("scroll", () => { const i = cur(); $("cap").textContent = p.pages[i] ? p.pages[i][1] : "";
+    document.querySelectorAll("#dots button").forEach((b, j) => b.setAttribute("aria-pressed", j === i)); }, {passive: true});
   gal.addEventListener("keydown", e => { if (e.key === "ArrowRight") { e.preventDefault(); go(cur() + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); go(cur() - 1); } });
   if ($("prev")) { $("prev").onclick = () => go(cur() - 1); $("next").onclick = () => go(cur() + 1);
     $("dots").onclick = e => { const b = e.target.closest("button"); if (b) go(Number(b.dataset.i)); }; }
-  $("back").onclick = () => { history.pushState("", "", location.pathname); show(); };
-  $("copy").onclick = async () => { try { await navigator.clipboard.writeText(p.dax); $("copy").textContent = "Copied"; } catch { $("copy").textContent = "Select to copy"; } setTimeout(() => $("copy").textContent = "Copy", 1800); };
+  $("back").onclick = () => { history.pushState("", "", location.pathname); show(); $("work").scrollIntoView(); };
+  $("copy").onclick = async () => { try { await navigator.clipboard.writeText(p.dax); $("copy").textContent = "Copied"; } catch { $("copy").textContent = "Select the text to copy"; } setTimeout(() => $("copy").textContent = "Copy", 1800); };
 }
-
 function show() {
   const p = P.find(x => "#" + x.id === location.hash);
-  if (p) { drawDetail(p); $("detail").scrollIntoView({block: "start"}); }
-  else { $("detail").classList.remove("on"); }
+  if (p) { drawDetail(p); $("detail").scrollIntoView({block: "start"}); } else $("detail").classList.remove("on");
 }
-
-$("chips").onclick = e => { const b = e.target.closest("button"); if (!b) return; topic = b.dataset.t;
-  document.querySelectorAll("#chips button").forEach(x => x.setAttribute("aria-pressed", x === b)); drawGrid(); };
-$("q").addEventListener("input", drawGrid);
 addEventListener("hashchange", show);
-drawGrid(); show();
+show();
 }
 </script>
+<script src="ops.js" defer></script>
 </body>
 </html>
