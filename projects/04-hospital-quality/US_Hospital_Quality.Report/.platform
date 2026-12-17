@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "US_Hospital_Quality"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d1f0954b-e272-4642-8148-7722d86d78ce"
+  }
+}

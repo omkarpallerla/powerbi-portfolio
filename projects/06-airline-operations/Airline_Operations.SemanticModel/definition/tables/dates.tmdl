@@ -1,15 +1,20 @@
 table dates
+	lineageTag: 63b34b18-c916-417c-a85f-9a28561e17ca
 	dataCategory: Time
 
 	column Date
 		dataType: dateTime
-		formatString: mmm d
 		isKey
+		formatString: mmm d
+		lineageTag: bcd152ff-d54c-4d5d-9132-c624a307a018
 		summarizeBy: none
 		sourceColumn: Date
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column Month
 		dataType: string
+		lineageTag: f8e34005-2493-4c75-bb31-2a99ef0e8408
 		summarizeBy: none
 		sourceColumn: Month
 		sortByColumn: MonthNum
@@ -17,11 +22,13 @@ table dates
 	column MonthNum
 		dataType: int64
 		isHidden
+		lineageTag: e21af73f-129f-498f-b11e-ce5b7c2cb827
 		summarizeBy: none
 		sourceColumn: MonthNum
 
 	column Weekday
 		dataType: string
+		lineageTag: f09138b3-007d-4bb8-b67b-e384f951003d
 		summarizeBy: none
 		sourceColumn: Weekday
 		sortByColumn: WeekdayNum
@@ -29,6 +36,7 @@ table dates
 	column WeekdayNum
 		dataType: int64
 		isHidden
+		lineageTag: 7114759e-cf5f-4c46-8497-9d7554f90843
 		summarizeBy: none
 		sourceColumn: WeekdayNum
 

@@ -1,142 +1,151 @@
 table cms_hospitals
+	lineageTag: 35234a2f-52b3-4787-97bb-e086bf8f49fa
 
-	measure 'Hospitals' = ```
-			COUNTROWS(cms_hospitals)
-			```
+	measure Hospitals = COUNTROWS(cms_hospitals)
 		formatString: #,0
+		lineageTag: 35801763-5d16-4100-9394-f783e9263ce8
 
-	measure 'Rated Hospitals' = ```
-			COUNT(cms_hospitals[StarRating])
-			```
+	measure 'Rated Hospitals' = COUNT(cms_hospitals[StarRating])
 		formatString: #,0
+		lineageTag: 8535f5c8-6041-4f14-a3a0-fead3bb71376
 
-	measure '% Rated' = ```
-			DIVIDE([Rated Hospitals], [Hospitals])
-			```
+	measure '% Rated' = DIVIDE([Rated Hospitals], [Hospitals])
 		formatString: 0.0%
+		lineageTag: fc10b035-3c13-40a3-b95e-16cded28e5ad
 
-	measure 'Avg Star Rating' = ```
-			AVERAGE(cms_hospitals[StarRating])
-			```
+	measure 'Avg Star Rating' = AVERAGE(cms_hospitals[StarRating])
 		formatString: 0.00
+		lineageTag: 0b8d0736-c319-4970-b2a1-860f81373cb0
 
-	measure '% 4-5 Star' = ```
-			DIVIDE(CALCULATE([Rated Hospitals], cms_hospitals[StarRating] >= 4), [Rated Hospitals])
-			```
+	measure '% 4-5 Star' = DIVIDE(CALCULATE([Rated Hospitals], cms_hospitals[StarRating] >= 4), [Rated Hospitals])
 		formatString: 0.0%
+		lineageTag: e3d44da7-5cc4-4fda-bfbc-247f50fbf072
 
-	measure '% 1-2 Star' = ```
-			DIVIDE(CALCULATE([Rated Hospitals], cms_hospitals[StarRating] <= 2), [Rated Hospitals])
-			```
+	measure '% 1-2 Star' = DIVIDE(CALCULATE([Rated Hospitals], cms_hospitals[StarRating] <= 2), [Rated Hospitals])
 		formatString: 0.0%
+		lineageTag: f0c4c0da-554e-4e4e-aedd-93f2874f6641
 
-	measure 'Rating vs National' = ```
-			[Avg Star Rating] - CALCULATE([Avg Star Rating], REMOVEFILTERS(cms_hospitals))
-			```
+	measure 'Rating vs National' = [Avg Star Rating] - CALCULATE([Avg Star Rating], REMOVEFILTERS(cms_hospitals))
 		formatString: +0.00;-0.00;0.00
+		lineageTag: 7f448635-f535-43f4-b99f-0e37de514d6c
 
-	measure 'Hospitals Worse on Mortality' = ```
-			CALCULATE([Hospitals], cms_hospitals[MortWorse] > 0)
-			```
+	measure 'Hospitals Worse on Mortality' = CALCULATE([Hospitals], cms_hospitals[MortWorse] > 0)
 		formatString: #,0
+		lineageTag: bd078413-cbd9-4eb3-a616-83d63f880ba1
 
-	measure 'Hospitals Worse on Readmission' = ```
-			CALCULATE([Hospitals], cms_hospitals[ReadmWorse] > 0)
-			```
+	measure 'Hospitals Worse on Readmission' = CALCULATE([Hospitals], cms_hospitals[ReadmWorse] > 0)
 		formatString: #,0
+		lineageTag: 3f86bd44-c40d-4787-839c-fd9bd2618e9d
 
-	measure '% Worse on Readmission' = ```
-			DIVIDE([Hospitals Worse on Readmission], CALCULATE([Hospitals], NOT ISBLANK(cms_hospitals[ReadmWorse])))
-			```
+	measure '% Worse on Readmission' = DIVIDE([Hospitals Worse on Readmission], CALCULATE([Hospitals], NOT ISBLANK(cms_hospitals[ReadmWorse])))
 		formatString: 0.0%
+		lineageTag: f3c4b799-4170-4e36-a873-a1fc453a42ac
 
 	column FacilityID
 		dataType: string
+		lineageTag: fc7a6043-60c9-47e1-979f-cfae642727f8
 		summarizeBy: none
 		sourceColumn: FacilityID
 
 	column FacilityName
 		dataType: string
+		lineageTag: 44faff79-f650-4cf5-9942-6cabba11fcbf
 		summarizeBy: none
 		sourceColumn: FacilityName
 
 	column City
 		dataType: string
+		lineageTag: 99baac5d-5af8-4c26-bea6-d9560c69b34f
 		summarizeBy: none
 		sourceColumn: City
 
 	column State
 		dataType: string
+		lineageTag: 45d89ed1-3c82-4c28-820e-a8d31c861363
 		summarizeBy: none
 		sourceColumn: State
 
 	column County
 		dataType: string
+		lineageTag: 7e1fb704-ef76-4a60-9045-4f51e33b1af6
 		summarizeBy: none
 		sourceColumn: County
 
 	column HospitalType
 		dataType: string
+		lineageTag: 496652d9-c4ea-401f-b072-50413c4a0683
 		summarizeBy: none
 		sourceColumn: HospitalType
 
 	column Ownership
 		dataType: string
+		lineageTag: abf738be-7ef6-412d-abda-c98e03474fbc
 		summarizeBy: none
 		sourceColumn: Ownership
 
 	column EmergencyServices
 		dataType: string
+		lineageTag: 925418b7-acd4-4360-be4f-d3c5fd3ec8ed
 		summarizeBy: none
 		sourceColumn: EmergencyServices
 
 	column BirthingFriendly
 		dataType: string
+		lineageTag: 768195ed-ef2a-48a6-9f02-859d750fbab8
 		summarizeBy: none
 		sourceColumn: BirthingFriendly
 
 	column StarRating
 		dataType: int64
+		lineageTag: cd0d6ec2-c339-46be-ab82-59adb73e6eae
 		summarizeBy: none
 		sourceColumn: StarRating
 
 	column MortBetter
 		dataType: int64
+		lineageTag: 6dedfb8e-c456-4e88-a341-cee0d548b1e6
 		summarizeBy: none
 		sourceColumn: MortBetter
 
 	column MortWorse
 		dataType: int64
+		lineageTag: fc2a68fb-6a9d-476b-adf3-07b677d64dff
 		summarizeBy: none
 		sourceColumn: MortWorse
 
 	column SafetyBetter
 		dataType: int64
+		lineageTag: 41d4968d-0dcc-4126-8202-6a6903b9aac5
 		summarizeBy: none
 		sourceColumn: SafetyBetter
 
 	column SafetyWorse
 		dataType: int64
+		lineageTag: 0c40fd91-15d6-487a-9858-387a389b4e9e
 		summarizeBy: none
 		sourceColumn: SafetyWorse
 
 	column ReadmBetter
 		dataType: int64
+		lineageTag: f412db80-7bdf-4058-88a5-426479be6369
 		summarizeBy: none
 		sourceColumn: ReadmBetter
 
 	column ReadmWorse
 		dataType: int64
+		lineageTag: 70376586-f2fe-4ed0-bb51-2edf922a4e97
 		summarizeBy: none
 		sourceColumn: ReadmWorse
 
 	column OwnershipGroup
 		dataType: string
+		lineageTag: 3af9fb15-a4f3-439c-b69d-6a82526cfcf8
 		summarizeBy: none
 		sourceColumn: OwnershipGroup
 
 	column StarLabel
 		dataType: string
+		lineageTag: a59c2676-e32f-437d-a64e-3f40b6370ca7
 		summarizeBy: none
 		sourceColumn: StarLabel
 

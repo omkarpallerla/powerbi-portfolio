@@ -3,10 +3,20 @@ model Model
 	defaultPowerBIDataSourceVersion: powerBI_V3
 	discourageImplicitMeasures
 	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["retail_sales","retail_products","retail_customers","retail_dates"]
+
+annotation PBI_ProTooling = ["DevMode"]
 
 ref table retail_sales
 ref table retail_products
 ref table retail_customers
 ref table retail_dates
 
-annotation __PBI_TimeIntelligenceEnabled = 0
+ref cultureInfo en-US
+

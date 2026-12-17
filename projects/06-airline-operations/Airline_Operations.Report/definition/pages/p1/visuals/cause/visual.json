@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "flights.Carrier Delay (min)",
-              "nativeQueryRef": "Carrier Delay (min)"
+              "nativeQueryRef": "Carrier Delay (min)",
+              "displayName": "Carrier"
             },
             {
               "field": {
@@ -41,7 +42,8 @@
                 }
               },
               "queryRef": "flights.Late Aircraft Delay (min)",
-              "nativeQueryRef": "Late Aircraft Delay (min)"
+              "nativeQueryRef": "Late Aircraft Delay (min)",
+              "displayName": "Late Aircraft"
             },
             {
               "field": {
@@ -55,7 +57,8 @@
                 }
               },
               "queryRef": "flights.Air Traffic System Delay (min)",
-              "nativeQueryRef": "Air Traffic System Delay (min)"
+              "nativeQueryRef": "Air Traffic System Delay (min)",
+              "displayName": "Air Traffic System"
             },
             {
               "field": {
@@ -69,7 +72,8 @@
                 }
               },
               "queryRef": "flights.Weather Delay (min)",
-              "nativeQueryRef": "Weather Delay (min)"
+              "nativeQueryRef": "Weather Delay (min)",
+              "displayName": "Weather"
             },
             {
               "field": {
@@ -83,7 +87,8 @@
                 }
               },
               "queryRef": "flights.Security Delay (min)",
-              "nativeQueryRef": "Security Delay (min)"
+              "nativeQueryRef": "Security Delay (min)",
+              "displayName": "Security"
             }
           ]
         }
@@ -123,7 +128,7 @@
             "position": {
               "expr": {
                 "Literal": {
-                  "Value": "'Right'"
+                  "Value": "'Bottom'"
                 }
               }
             }

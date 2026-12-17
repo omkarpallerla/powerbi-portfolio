@@ -1,17 +1,21 @@
 table airports
+	lineageTag: 8cd2e6c0-552d-45d7-a1f7-cef671522282
 
 	column Airport
 		dataType: string
+		lineageTag: a5cb9e65-cd37-49be-bd51-8770da53daea
 		summarizeBy: none
 		sourceColumn: Airport
 
 	column City
 		dataType: string
+		lineageTag: 1ce5e410-2029-4079-aad3-0ba0b712a86a
 		summarizeBy: none
 		sourceColumn: City
 
 	column State
 		dataType: string
+		lineageTag: fe228760-cc0c-4d13-8229-56817101e6c7
 		summarizeBy: none
 		sourceColumn: State
 

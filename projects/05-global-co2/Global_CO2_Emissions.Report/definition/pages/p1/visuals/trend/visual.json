@@ -9,7 +9,7 @@
     "height": 260
   },
   "visual": {
-    "visualType": "lineChart",
+    "visualType": "stackedAreaChart",
     "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {

@@ -3,7 +3,17 @@ model Model
 	defaultPowerBIDataSourceVersion: powerBI_V3
 	discourageImplicitMeasures
 	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["owid_co2"]
+
+annotation PBI_ProTooling = ["DevMode"]
 
 ref table owid_co2
 
-annotation __PBI_TimeIntelligenceEnabled = 0
+ref cultureInfo en-US
+

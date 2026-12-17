@@ -1,38 +1,47 @@
 table retail_dates
+	lineageTag: 43821758-ef02-4529-901b-7c31613783c9
 	dataCategory: Time
 
 	column Date
 		dataType: dateTime
-		formatString: yyyy-mm-dd
 		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: b7bf16c7-47cf-41d3-b25b-a82826e65f92
 		summarizeBy: none
 		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column Year
 		dataType: int64
 		formatString: 0
+		lineageTag: 5426c7cc-046c-40e9-8902-a6dc4b69c1e2
 		summarizeBy: none
 		sourceColumn: Year
 
 	column Quarter
 		dataType: string
+		lineageTag: eb3453c6-c2e8-40a4-88eb-2c202e526580
 		summarizeBy: none
 		sourceColumn: Quarter
 
 	column MonthNum
 		dataType: int64
 		isHidden
+		lineageTag: c1cfbbeb-d580-486d-b4e3-cc97dd9ad988
 		summarizeBy: none
 		sourceColumn: MonthNum
 
 	column Month
 		dataType: string
+		lineageTag: 72b5b22a-7f95-454e-9b76-7e975c3e0e87
 		summarizeBy: none
 		sourceColumn: Month
 		sortByColumn: MonthNum
 
 	column YearMonth
 		dataType: string
+		lineageTag: 0813cf08-6d01-49aa-8317-49b4c9f61ae6
 		summarizeBy: none
 		sourceColumn: YearMonth
 

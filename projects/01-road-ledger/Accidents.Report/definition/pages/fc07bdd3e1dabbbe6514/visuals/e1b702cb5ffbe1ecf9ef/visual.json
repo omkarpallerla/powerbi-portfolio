@@ -4,10 +4,10 @@
   "position": {
     "x": 920,
     "y": 740,
-    "z": 12,
+    "z": 11000,
     "height": 240,
     "width": 940,
-    "tabOrder": 12
+    "tabOrder": 11000
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -135,37 +135,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "d4ea9e0f62be5137cabb",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "accident_data"
-              }
-            },
-            "Property": "Road_Type"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "a8bf6acd37a5939ff025",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Fatal Accident %"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

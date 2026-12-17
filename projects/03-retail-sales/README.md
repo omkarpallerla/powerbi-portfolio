@@ -16,6 +16,6 @@ Two years of real invoice lines from a UK online gift retailer (Dec 2009 to Dec 
 - Data: UCI Online Retail II, 1,018,112 rows after cleaning. `scripts/clean.py` rebuilds the CSVs from the original Excel file.
 - Cleaning: removed duplicates, postage and fee lines, split cancellations out as returns, removed 1,571 orders that were cancelled in full on the day they were placed (£366K, including two orders of £168K and £77K), fixed product codes that only differed by letter case.
 - Model: star schema with a sales fact and Date, Product and Customer dimensions. 17 measures in display folders.
-- Report: Executive Overview and Customer Insights pages with year and country slicers.
+- Report: Executive Overview and Customer Insights pages with year and country slicers. A waterfall breaks the 2010 to 2011 change down by country, and a ribbon chart shows how the top five markets outside the UK swap rank month to month.
 
 Source: https://archive.ics.uci.edu/dataset/502/online+retail+ii

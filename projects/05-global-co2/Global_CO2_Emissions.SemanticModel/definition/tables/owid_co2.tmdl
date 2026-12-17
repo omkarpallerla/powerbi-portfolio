@@ -1,138 +1,142 @@
 table owid_co2
+	lineageTag: f232800a-72fe-45af-b8c2-881d6da586bf
 
-	measure 'Total CO2 (Mt)' = ```
-			SUM(owid_co2[co2])
-			```
+	measure 'Total CO2 (Mt)' = SUM(owid_co2[co2])
 		formatString: #,0
+		lineageTag: f0a80b08-3258-4a19-9a02-94fb48965fab
 
-	measure 'Latest Year' = ```
-			CALCULATE(MAX(owid_co2[year]), owid_co2[co2] > 0)
-			```
+	measure 'Latest Year' = CALCULATE(MAX(owid_co2[year]), owid_co2[co2] > 0)
 		formatString: 0
+		lineageTag: af213e72-9099-4dc7-bdc4-abe1a5570dcd
 
-	measure 'CO2 Latest Year (Mt)' = ```
-			VAR Y = MAX(owid_co2[year]) RETURN CALCULATE([Total CO2 (Mt)], owid_co2[year] = Y)
-			```
+	measure 'CO2 Latest Year (Mt)' = VAR Y = MAX(owid_co2[year]) RETURN CALCULATE([Total CO2 (Mt)], owid_co2[year] = Y)
 		formatString: #,0
+		lineageTag: a0d08e75-ac9b-4e03-b22e-20be2ef0fc00
 
-	measure 'CO2 1990 (Mt)' = ```
-			CALCULATE([Total CO2 (Mt)], owid_co2[year] = 1990)
-			```
+	measure 'CO2 1990 (Mt)' = CALCULATE([Total CO2 (Mt)], owid_co2[year] = 1990)
 		formatString: #,0
+		lineageTag: 0c0177e2-8ed4-4c9c-ae01-2d1b83e59ce4
 
-	measure 'Change since 1990 %' = ```
-			DIVIDE([CO2 Latest Year (Mt)] - [CO2 1990 (Mt)], [CO2 1990 (Mt)])
-			```
+	measure 'Change since 1990 %' = DIVIDE([CO2 Latest Year (Mt)] - [CO2 1990 (Mt)], [CO2 1990 (Mt)])
 		formatString: +0%;-0%;0%
+		lineageTag: 12c45ab4-5a7c-44e5-904b-4e1f3814644c
 
-	measure 'CO2 per Capita (t)' = ```
-			VAR Y = MAX(owid_co2[year]) RETURN CALCULATE(DIVIDE(SUM(owid_co2[co2]) * 1000000, SUM(owid_co2[population])), owid_co2[year] = Y, NOT ISBLANK(owid_co2[co2]))
-			```
+	measure 'CO2 per Capita (t)' = VAR Y = MAX(owid_co2[year]) RETURN CALCULATE(DIVIDE(SUM(owid_co2[co2]) * 1000000, SUM(owid_co2[population])), owid_co2[year] = Y, NOT ISBLANK(owid_co2[co2]))
 		formatString: 0.0
+		lineageTag: 5cd2537b-f1cc-49f2-857d-642078961c04
 
-	measure 'Share of Global CO2 %' = ```
-			DIVIDE([CO2 Latest Year (Mt)], CALCULATE([CO2 Latest Year (Mt)], REMOVEFILTERS(owid_co2[country])))
-			```
+	measure 'Share of Global CO2 %' = DIVIDE([CO2 Latest Year (Mt)], CALCULATE([CO2 Latest Year (Mt)], REMOVEFILTERS(owid_co2[country])))
 		formatString: 0.0%
+		lineageTag: 57a1a76e-0469-414a-88ea-69ac58bc0fa1
 
-	measure 'Top 5 Emitters Share %' = ```
+	measure 'Top 5 Emitters Share %' =
 			VAR T = TOPN(5, VALUES(owid_co2[country]), [CO2 Latest Year (Mt)])
 			RETURN DIVIDE(CALCULATE([CO2 Latest Year (Mt)], T), [CO2 Latest Year (Mt)])
-			```
 		formatString: 0.0%
+		lineageTag: 1be2ddf0-2202-4370-8345-1ce12c717283
 
-	measure 'Coal CO2 (Mt)' = ```
-			SUM(owid_co2[coal_co2])
-			```
+	measure 'Coal CO2 (Mt)' = SUM(owid_co2[coal_co2])
 		formatString: #,0
+		lineageTag: 2afd5584-c892-4205-be4e-ae4932acabde
 
-	measure 'Oil CO2 (Mt)' = ```
-			SUM(owid_co2[oil_co2])
-			```
+	measure 'Oil CO2 (Mt)' = SUM(owid_co2[oil_co2])
 		formatString: #,0
+		lineageTag: 357dce1e-091d-4dbd-8d74-52c2c54f62a9
 
-	measure 'Gas CO2 (Mt)' = ```
-			SUM(owid_co2[gas_co2])
-			```
+	measure 'Gas CO2 (Mt)' = SUM(owid_co2[gas_co2])
 		formatString: #,0
+		lineageTag: b6e53d15-88dc-413c-bdb6-dfa860e75c9b
 
-	measure 'Coal Share %' = ```
-			VAR Y = MAX(owid_co2[year]) RETURN CALCULATE(DIVIDE(SUM(owid_co2[coal_co2]), SUM(owid_co2[co2])), owid_co2[year] = Y)
-			```
+	measure 'Coal Share %' = VAR Y = MAX(owid_co2[year]) RETURN CALCULATE(DIVIDE(SUM(owid_co2[coal_co2]), SUM(owid_co2[co2])), owid_co2[year] = Y)
 		formatString: 0.0%
+		lineageTag: a5556826-11e5-45c2-8f5d-9a0891eaab89
 
 	column country
 		dataType: string
+		lineageTag: 4783d7e3-9c07-4b13-a892-f9d32e3c4d12
 		summarizeBy: none
 		sourceColumn: country
 
 	column iso_code
 		dataType: string
+		lineageTag: cdea5db5-1229-4f3c-8754-a060267b4a96
 		summarizeBy: none
 		sourceColumn: iso_code
 
 	column year
 		dataType: int64
 		formatString: 0
+		lineageTag: 8e649ea2-8846-4052-9909-856209843e0c
 		summarizeBy: none
 		sourceColumn: year
 
 	column population
 		dataType: double
 		formatString: #,0
+		lineageTag: dc2df1ed-e831-4271-8177-8fdd30532305
 		summarizeBy: none
 		sourceColumn: population
 
 	column gdp
 		dataType: double
 		formatString: #,0
+		lineageTag: 8cd843c0-997b-40d2-bbc0-83c221ff47de
 		summarizeBy: none
 		sourceColumn: gdp
 
 	column co2
 		dataType: double
 		formatString: #,0.0
+		lineageTag: 885ef0c4-5d33-49a1-acb0-7cd916aa844e
 		summarizeBy: none
 		sourceColumn: co2
 
 	column co2_per_capita
 		dataType: double
 		formatString: 0.00
+		lineageTag: 25c124c9-3bb6-4f9e-b675-2e952debb178
 		summarizeBy: none
 		sourceColumn: co2_per_capita
 
 	column coal_co2
 		dataType: double
+		lineageTag: b9de017e-8f76-4f4b-970b-3a5f6270079b
 		summarizeBy: none
 		sourceColumn: coal_co2
 
 	column oil_co2
 		dataType: double
+		lineageTag: b0e0a52d-8a8c-40ed-b89f-cbc178b02b93
 		summarizeBy: none
 		sourceColumn: oil_co2
 
 	column gas_co2
 		dataType: double
+		lineageTag: cebd1ba4-5c7a-4c64-a58f-b6d51cdf749e
 		summarizeBy: none
 		sourceColumn: gas_co2
 
 	column cement_co2
 		dataType: double
+		lineageTag: 19dc65fc-cfc4-4ffc-ad5f-fa5eed80f7af
 		summarizeBy: none
 		sourceColumn: cement_co2
 
 	column flaring_co2
 		dataType: double
+		lineageTag: 7306f8be-a81f-40d0-937e-732a348d4dd4
 		summarizeBy: none
 		sourceColumn: flaring_co2
 
 	column primary_energy_consumption
 		dataType: double
+		lineageTag: 89329b8c-4ea3-4242-9aba-407a0de0dfea
 		summarizeBy: none
 		sourceColumn: primary_energy_consumption
 
 	column share_global_co2
 		dataType: double
+		lineageTag: cac3dc1c-7fde-445b-a259-5b2a0d9501f5
 		summarizeBy: none
 		sourceColumn: share_global_co2
 

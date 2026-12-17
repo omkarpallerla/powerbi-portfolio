@@ -3,7 +3,17 @@ model Model
 	defaultPowerBIDataSourceVersion: powerBI_V3
 	discourageImplicitMeasures
 	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["cms_hospitals"]
+
+annotation PBI_ProTooling = ["DevMode"]
 
 ref table cms_hospitals
 
-annotation __PBI_TimeIntelligenceEnabled = 0
+ref cultureInfo en-US
+

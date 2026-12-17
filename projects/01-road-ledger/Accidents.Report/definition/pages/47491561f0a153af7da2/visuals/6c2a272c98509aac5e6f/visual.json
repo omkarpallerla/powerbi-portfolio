@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "6c2a272c98509aac5e6f",
   "position": {
     "x": 1320,
     "y": 790,
-    "z": 19,
+    "z": 18000,
     "height": 190,
     "width": 540,
-    "tabOrder": 19
+    "tabOrder": 18000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -32,6 +32,24 @@
           ]
         }
       }
+    },
+    "objects": {
+      "label": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "20D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
     },
     "drillFilterOtherVisuals": true
   }

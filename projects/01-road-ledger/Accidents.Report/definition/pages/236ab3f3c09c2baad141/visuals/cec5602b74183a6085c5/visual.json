@@ -4,10 +4,10 @@
   "position": {
     "x": 1339.9701837551718,
     "y": 689.53918826110987,
-    "z": 11,
+    "z": 10000,
     "height": 321.09884587681535,
     "width": 506.34818003651651,
-    "tabOrder": 11
+    "tabOrder": 10000
   },
   "visual": {
     "visualType": "donutChart",
@@ -95,37 +95,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "23152fce88e60e07d5a5",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Calendar"
-              }
-            },
-            "Property": "Is Weekend"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "e36b5da9281f2961b3a5",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Total Accidents"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

@@ -1,26 +1,35 @@
 table retail_customers
+	lineageTag: e8c2230d-0380-4d66-9a5f-7c2e16cf25d1
 
 	column CustomerID
 		dataType: int64
+		lineageTag: 10663cf8-b3f4-4798-9b5b-3d599159d100
 		summarizeBy: none
 		sourceColumn: CustomerID
 
 	column Country
 		dataType: string
+		lineageTag: 4ed5aa7b-e4b9-48e8-bcf1-3aabebc185d6
 		summarizeBy: none
 		sourceColumn: Country
 
 	column FirstOrder
 		dataType: dateTime
 		formatString: yyyy-mm-dd
+		lineageTag: be40f61e-455d-429f-80cb-43b1e8306a9e
 		summarizeBy: none
 		sourceColumn: FirstOrder
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column CohortMonth
 		dataType: dateTime
 		formatString: mmm yyyy
+		lineageTag: 4e523f8f-09ac-4e09-9e0a-8f9922add7a1
 		summarizeBy: none
 		sourceColumn: CohortMonth
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	partition retail_customers = m
 		mode: import

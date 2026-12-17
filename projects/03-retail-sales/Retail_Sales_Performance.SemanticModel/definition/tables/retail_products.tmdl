@@ -1,18 +1,22 @@
 table retail_products
+	lineageTag: fffbcdd2-b14a-4b07-b444-5e60cfc72d99
 
 	column StockCode
 		dataType: string
+		lineageTag: 897120bf-d7b4-4db7-bd9d-b9027ff183ac
 		summarizeBy: none
 		sourceColumn: StockCode
 
 	column Description
 		dataType: string
+		lineageTag: 96b5d797-889b-4652-bd86-096a41dfc3b7
 		summarizeBy: none
 		sourceColumn: Description
 
 	column ListPrice
 		dataType: double
 		formatString: "£"#,0.00
+		lineageTag: 13273967-9595-4fb4-ab82-c7e06e96f3ae
 		summarizeBy: none
 		sourceColumn: ListPrice
 

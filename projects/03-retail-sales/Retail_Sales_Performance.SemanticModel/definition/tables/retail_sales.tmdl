@@ -1,163 +1,162 @@
 table retail_sales
+	lineageTag: 8d082cdb-858c-4d4d-9e46-f0686e51e26e
 
-	measure 'Gross Revenue' = ```
-			CALCULATE(SUM(retail_sales[Revenue]), retail_sales[IsReturn] = 0)
-			```
+	measure 'Gross Revenue' = CALCULATE(SUM(retail_sales[Revenue]), retail_sales[IsReturn] = 0)
 		formatString: "£"#,0
 		displayFolder: Revenue
+		lineageTag: 5750e8ad-8146-4196-919b-83e95f7fbd12
 
-	measure 'Returns' = ```
-			-CALCULATE(SUM(retail_sales[Revenue]), retail_sales[IsReturn] = 1)
-			```
+	measure Returns = -CALCULATE(SUM(retail_sales[Revenue]), retail_sales[IsReturn] = 1)
 		formatString: "£"#,0
 		displayFolder: Revenue
+		lineageTag: 67d09934-0611-4ccc-b032-e8ea8a5a3710
 
-	measure 'Net Revenue' = ```
-			[Gross Revenue] - [Returns]
-			```
+	measure 'Net Revenue' = [Gross Revenue] - [Returns]
 		formatString: "£"#,0
 		displayFolder: Revenue
+		lineageTag: 228a5c26-d0f3-42ab-b66d-0ec44728a429
 
-	measure 'Return Rate %' = ```
-			DIVIDE([Returns], [Gross Revenue])
-			```
+	measure 'Return Rate %' = DIVIDE([Returns], [Gross Revenue])
 		formatString: 0.0%
 		displayFolder: Revenue
+		lineageTag: e6ba133d-f6ae-4658-b180-ba89e18b3af8
 
-	measure 'Orders' = ```
-			CALCULATE(DISTINCTCOUNT(retail_sales[InvoiceNo]), retail_sales[IsReturn] = 0)
-			```
+	measure Orders = CALCULATE(DISTINCTCOUNT(retail_sales[InvoiceNo]), retail_sales[IsReturn] = 0)
 		formatString: #,0
 		displayFolder: Volume
+		lineageTag: 6bb33e44-1945-488f-955c-561ca59fc5cd
 
-	measure 'Units Sold' = ```
-			CALCULATE(SUM(retail_sales[Quantity]), retail_sales[IsReturn] = 0)
-			```
+	measure 'Units Sold' = CALCULATE(SUM(retail_sales[Quantity]), retail_sales[IsReturn] = 0)
 		formatString: #,0
 		displayFolder: Volume
+		lineageTag: 01adba67-bb60-44d4-83a3-20eb8bc620b0
 
-	measure 'Customers' = ```
-			CALCULATE(DISTINCTCOUNT(retail_sales[CustomerID]), retail_sales[IsReturn] = 0, retail_sales[CustomerID] <> 0)
-			```
+	measure Customers = CALCULATE(DISTINCTCOUNT(retail_sales[CustomerID]), retail_sales[IsReturn] = 0, retail_sales[CustomerID] <> 0)
 		formatString: #,0
 		displayFolder: Customers
+		lineageTag: e22b8814-68e2-46a0-817d-3c3997d4434f
 
-	measure 'Avg Order Value' = ```
-			DIVIDE([Gross Revenue], [Orders])
-			```
+	measure 'Avg Order Value' = DIVIDE([Gross Revenue], [Orders])
 		formatString: "£"#,0.00
 		displayFolder: Revenue
+		lineageTag: b948f802-6eb1-4b0f-ad65-71d5c59a8e10
 
-	measure 'Revenue PY' = ```
-			CALCULATE([Gross Revenue], SAMEPERIODLASTYEAR(retail_dates[Date]))
-			```
+	measure 'Revenue PY' = CALCULATE([Gross Revenue], SAMEPERIODLASTYEAR(retail_dates[Date]))
 		formatString: "£"#,0
 		displayFolder: Time Intelligence
+		lineageTag: 8041b58a-6ed3-403e-aa24-ed21d220330d
 
-	measure 'Revenue YoY %' = ```
+	measure 'Revenue YoY %' =
 			VAR PY = [Revenue PY]
 			RETURN IF(NOT ISBLANK(PY), DIVIDE([Gross Revenue] - PY, PY))
-			```
 		formatString: +0.0%;-0.0%;0.0%
 		displayFolder: Time Intelligence
+		lineageTag: 4f94e530-ede0-46e4-86bc-05e4b0de2d3c
 
-	measure 'Revenue YTD' = ```
-			TOTALYTD([Gross Revenue], retail_dates[Date])
-			```
+	measure 'Revenue YTD' = TOTALYTD([Gross Revenue], retail_dates[Date])
 		formatString: "£"#,0
 		displayFolder: Time Intelligence
+		lineageTag: 29b4936e-0773-4676-894b-70ec51e53950
 
-	measure 'Revenue Rolling 3M' = ```
-			CALCULATE([Gross Revenue], DATESINPERIOD(retail_dates[Date], MAX(retail_dates[Date]), -3, MONTH))
-			```
+	measure 'Revenue Rolling 3M' = CALCULATE([Gross Revenue], DATESINPERIOD(retail_dates[Date], MAX(retail_dates[Date]), -3, MONTH))
 		formatString: "£"#,0
 		displayFolder: Time Intelligence
+		lineageTag: 8bd23343-bf52-48df-be18-a64fd49fc003
 
-	measure 'Last 12M Growth %' = ```
+	measure 'Last 12M Growth %' =
 			VAR MaxD = MAX(retail_sales[OrderDate])
 			VAR Cur = CALCULATE([Gross Revenue], DATESINPERIOD(retail_dates[Date], MaxD, -12, MONTH))
 			VAR Prev = CALCULATE([Gross Revenue], DATESINPERIOD(retail_dates[Date], EDATE(MaxD, -12), -12, MONTH))
 			RETURN IF(EDATE(MaxD, -24) >= DATE(2009, 12, 1), DIVIDE(Cur - Prev, Prev))
-			```
 		formatString: +0.0%;-0.0%;0.0%
 		displayFolder: Time Intelligence
+		lineageTag: d42b30a0-fb08-4a9f-84c7-41ef3b09d3d4
 
-	measure 'Revenue Share %' = ```
-			DIVIDE([Gross Revenue], CALCULATE([Gross Revenue], ALLSELECTED(retail_sales[Country])))
-			```
+	measure 'Revenue Share %' = DIVIDE([Gross Revenue], CALCULATE([Gross Revenue], ALLSELECTED(retail_sales[Country])))
 		formatString: 0.0%
 		displayFolder: Revenue
+		lineageTag: 88fafb45-0d6c-48f0-b39d-a8b014fe9c24
 
-	measure 'Repeat Customer Rate %' = ```
+	measure 'Repeat Customer Rate %' =
 			VAR Cust = FILTER(VALUES(retail_sales[CustomerID]), retail_sales[CustomerID] <> 0)
 			VAR Repeaters = COUNTROWS(FILTER(Cust, [Orders] > 1))
 			RETURN DIVIDE(Repeaters, COUNTROWS(FILTER(Cust, [Orders] > 0)))
-			```
 		formatString: 0.0%
 		displayFolder: Customers
+		lineageTag: 4982ea66-6628-4717-b633-aa60a29a166a
 
-	measure 'Revenue per Customer' = ```
-			DIVIDE(CALCULATE([Gross Revenue], retail_sales[CustomerID] <> 0), [Customers])
-			```
+	measure 'Revenue per Customer' = DIVIDE(CALCULATE([Gross Revenue], retail_sales[CustomerID] <> 0), [Customers])
 		formatString: "£"#,0
 		displayFolder: Customers
+		lineageTag: fcefd3e4-a53f-4ecc-9edc-260c90d35c59
 
-	measure 'New Customers' = ```
+	measure 'New Customers' =
 			VAR MinD = MIN(retail_dates[Date]) VAR MaxD = MAX(retail_dates[Date])
 			RETURN CALCULATE(COUNTROWS(retail_customers), FILTER(ALL(retail_customers[FirstOrder]), retail_customers[FirstOrder] >= MinD && retail_customers[FirstOrder] <= MaxD), ALL(retail_dates))
-			```
 		formatString: #,0
 		displayFolder: Customers
+		lineageTag: cc1142ab-7828-4bf6-8905-54c000a36ad2
 
 	column InvoiceNo
 		dataType: string
+		lineageTag: cc661897-a55e-4ae2-94f9-d1e008b3b13f
 		summarizeBy: none
 		sourceColumn: InvoiceNo
 
 	column OrderDate
 		dataType: dateTime
-		formatString: yyyy-mm-dd
 		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 86289973-4522-4758-9fa1-371c1eb6db4d
 		summarizeBy: none
 		sourceColumn: OrderDate
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column StockCode
 		dataType: string
 		isHidden
+		lineageTag: e2a7c097-40b9-4da5-845a-852870c14760
 		summarizeBy: none
 		sourceColumn: StockCode
 
 	column CustomerID
 		dataType: int64
 		isHidden
+		lineageTag: 73ee28ca-4c28-4d3f-b485-ded0750b20dd
 		summarizeBy: none
 		sourceColumn: CustomerID
 
 	column Country
 		dataType: string
+		lineageTag: caab3196-3372-499c-9334-fa1b79bdc5f3
 		summarizeBy: none
 		sourceColumn: Country
 
 	column Quantity
 		dataType: int64
+		lineageTag: 6c57d63f-e47e-4dea-9bfe-25ed143d79d2
 		summarizeBy: none
 		sourceColumn: Quantity
 
 	column UnitPrice
 		dataType: double
 		formatString: "£"#,0.00
+		lineageTag: 0368993c-8118-487a-982b-f369619cb35e
 		summarizeBy: none
 		sourceColumn: UnitPrice
 
 	column Revenue
 		dataType: double
 		formatString: "£"#,0.00
+		lineageTag: 591f6360-101d-490b-9ef0-9a55eea5a94a
 		summarizeBy: none
 		sourceColumn: Revenue
 
 	column IsReturn
 		dataType: int64
 		isHidden
+		lineageTag: b86c2376-bac6-445e-bfd8-2fb22154cc75
 		summarizeBy: none
 		sourceColumn: IsReturn
 

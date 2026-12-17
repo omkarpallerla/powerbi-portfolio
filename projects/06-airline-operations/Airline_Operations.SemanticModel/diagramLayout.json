@@ -1,0 +1,74 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 584.939630327212,
+            "y": 301.39359958099692
+          },
+          "nodeIndex": "airlines",
+          "nodeLineageTag": "d6e2dc62-329f-4326-b04c-923e27c09022",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 190.2828965244455,
+            "y": -50
+          },
+          "nodeIndex": "airports",
+          "nodeLineageTag": "8cd2e6c0-552d-45d7-a1f7-cef671522282",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 502.37117965749258
+          },
+          "nodeIndex": "dates",
+          "nodeLineageTag": "63b34b18-c916-417c-a85f-9a28561e17ca",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 300.73947155922463,
+            "y": 152.20672202424362
+          },
+          "nodeIndex": "flights",
+          "nodeLineageTag": "12cb3565-e5a6-4f7d-b9e3-0ea3421df8c5",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

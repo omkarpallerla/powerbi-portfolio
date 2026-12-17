@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "d0f351cbdd9105f10d63",
   "position": {
     "x": 60,
     "y": 330,
-    "z": 11,
+    "z": 2000,
     "height": 340,
     "width": 1800,
-    "tabOrder": 11
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "areaChart",
@@ -161,37 +161,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "ee689f5db2d207834dd6",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Calendar"
-              }
-            },
-            "Property": "Year Month"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "09fd7c6befc720461a64",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Total Accidents"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

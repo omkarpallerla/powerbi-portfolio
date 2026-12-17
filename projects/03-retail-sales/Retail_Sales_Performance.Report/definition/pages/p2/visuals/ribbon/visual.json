@@ -1,6 +1,6 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
-  "name": "qtr",
+  "name": "ribbon",
   "position": {
     "x": 652,
     "y": 456,
@@ -9,7 +9,7 @@
     "height": 250
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "ribbonChart",
     "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
@@ -23,12 +23,12 @@
                       "Entity": "retail_dates"
                     }
                   },
-                  "Property": "Quarter"
+                  "Property": "YearMonth"
                 }
               },
-              "queryRef": "retail_dates.Quarter",
-              "nativeQueryRef": "Quarter",
-              "displayName": "Quarter"
+              "queryRef": "retail_dates.YearMonth",
+              "nativeQueryRef": "YearMonth",
+              "displayName": "Month"
             }
           ]
         },
@@ -39,15 +39,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "retail_dates"
+                      "Entity": "retail_sales"
                     }
                   },
-                  "Property": "Year"
+                  "Property": "Country"
                 }
               },
-              "queryRef": "retail_dates.Year",
-              "nativeQueryRef": "Year",
-              "displayName": "Year"
+              "queryRef": "retail_sales.Country",
+              "nativeQueryRef": "Country",
+              "displayName": "Country"
             }
           ]
         },
@@ -80,7 +80,7 @@
                     "Entity": "retail_dates"
                   }
                 },
-                "Property": "Quarter"
+                "Property": "YearMonth"
               }
             },
             "direction": "Ascending"
@@ -90,7 +90,7 @@
       }
     },
     "objects": {
-      "labels": [
+      "legend": [
         {
           "properties": {
             "show": {
@@ -100,10 +100,10 @@
                 }
               }
             },
-            "fontSize": {
+            "position": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "'Top'"
                 }
               }
             }
@@ -150,7 +150,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Revenue by quarter and year'"
+                  "Value": "'Top 5 markets outside the UK: monthly revenue and rank'"
                 }
               }
             }
@@ -213,5 +213,91 @@
         }
       ]
     }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "top5",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "retail_sales"
+              }
+            },
+            "Property": "Country"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "a",
+              "Entity": "retail_sales",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "a"
+                          }
+                        },
+                        "Property": "Country"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'EIRE'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Netherlands'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Germany'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'France'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Australia'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
   }
 }

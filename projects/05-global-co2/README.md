@@ -15,6 +15,6 @@ Fossil and industry CO2 for 223 countries, 1990 to 2025 (the latest year is prel
 
 - Data: Our World in Data CO2 dataset, countries only (regions and income groups removed so nothing is counted twice).
 - Model: one country-year table, 12 measures. "Latest year" follows the filter context, and per-capita values are calculated from totals rather than averaged.
-- Report: country slicer, fuel trend lines, ranked emitters and a comparison table.
+- Report: country slicer, stacked area of coal, oil and gas, ranked emitters and a comparison table.
 
 Source: https://github.com/owid/co2-data

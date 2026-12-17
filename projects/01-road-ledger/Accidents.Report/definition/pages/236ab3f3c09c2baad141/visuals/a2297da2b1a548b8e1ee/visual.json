@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "a2297da2b1a548b8e1ee",
   "position": {
     "x": 60,
     "y": 340,
-    "z": 8,
+    "z": 7000,
     "height": 330,
     "width": 1130,
-    "tabOrder": 8
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "areaChart",

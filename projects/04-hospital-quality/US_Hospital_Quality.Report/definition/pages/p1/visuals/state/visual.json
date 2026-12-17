@@ -1,16 +1,15 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "state",
   "position": {
-    "x": 824,
+    "x": 864,
     "y": 184,
     "z": 0,
-    "width": 436,
-    "height": 260
+    "height": 260,
+    "width": 396
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
-    "drillFilterOtherVisuals": true,
+    "visualType": "scatterChart",
     "query": {
       "queryState": {
         "Category": {
@@ -28,7 +27,45 @@
               },
               "queryRef": "cms_hospitals.State",
               "nativeQueryRef": "State",
+              "active": true,
               "displayName": "State"
+            }
+          ]
+        },
+        "Size": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cms_hospitals"
+                    }
+                  },
+                  "Property": "Hospitals"
+                }
+              },
+              "queryRef": "cms_hospitals.Hospitals",
+              "nativeQueryRef": "Hospitals"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cms_hospitals"
+                    }
+                  },
+                  "Property": "% Worse on Readmission"
+                }
+              },
+              "queryRef": "cms_hospitals.% Worse on Readmission",
+              "nativeQueryRef": "% Worse on Readmission",
+              "active": true
             }
           ]
         },
@@ -50,28 +87,10 @@
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "cms_hospitals"
-                  }
-                },
-                "Property": "Avg Star Rating"
-              }
-            },
-            "direction": "Descending"
-          }
-        ],
-        "isDefaultSort": true
       }
     },
     "objects": {
-      "labels": [
+      "categoryLabels": [
         {
           "properties": {
             "show": {
@@ -84,7 +103,24 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "7D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#5B4FC4'"
+                    }
+                  }
                 }
               }
             }
@@ -131,7 +167,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Avg rating by state (highest \u2192 lowest)'"
+                  "Value": "'States: readmission problems vs star rating'"
                 }
               }
             }
@@ -193,6 +229,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

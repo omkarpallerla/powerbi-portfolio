@@ -4,10 +4,10 @@
   "position": {
     "x": 59.817629179331306,
     "y": 690.09118541033433,
-    "z": 10,
+    "z": 9000,
     "height": 331.1854103343465,
     "width": 1260.547112462006,
-    "tabOrder": 10
+    "tabOrder": 9000
   },
   "visual": {
     "visualType": "pivotTable",
@@ -651,51 +651,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "747b38c56c8c81a2541a",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Calendar"
-              }
-            },
-            "Property": "Day Name"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "90214c94dcfb055fed14",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Calendar"
-              }
-            },
-            "Property": "Month Name"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "aea6fc5d179b5bef2768",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Total Accidents"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Retail_Sales_Performance"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2f71f537-5c24-4970-b203-3dbec1a07dee"
+  }
+}

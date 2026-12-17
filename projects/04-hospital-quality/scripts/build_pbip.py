@@ -11,6 +11,15 @@ THEME = {"name": "Portfolio", "dataColors": ["#1F4E79", "#2E86AB", "#F18F01", "#
                          "callout": {"fontFace": "Segoe UI Semibold", "fontSize": 26, "color": "#1F4E79"},
                          "label": {"fontFace": "Segoe UI", "fontSize": 10, "color": "#444444"}}}
 
+PRIMARY, PAGE_BG = "#1F4E79", "#F4F6F9"
+
+def style(colors, primary, bg):
+    """Give each report its own palette, title colour and page background."""
+    global THEME, PRIMARY, PAGE_BG
+    THEME = json.loads(json.dumps(THEME)); THEME["dataColors"] = colors; THEME["tableAccent"] = primary
+    THEME["textClasses"]["callout"]["color"] = primary
+    PRIMARY, PAGE_BG = primary, bg
+
 def lit(v):
     if isinstance(v, bool): return {"expr": {"Literal": {"Value": "true" if v else "false"}}}
     if isinstance(v, (int, float)): return {"expr": {"Literal": {"Value": f"{v}D"}}}
@@ -85,7 +94,7 @@ def fld(ref):
 NICE = {"FacilityName": "Hospital", "HospitalType": "Type", "OwnershipGroup": "Ownership", "StarLabel": "Rating",
         "YearMonth": "Month", "country": "Country", "year": "Year", "Description": "Product"}
 
-def visual(name, vtype, pos, roles=None, title=None, sort=None, objects=None, vco=None, units=None):
+def visual(name, vtype, pos, roles=None, title=None, sort=None, objects=None, vco=None, units=None, filters=None):
     v = {"visualType": vtype, "drillFilterOtherVisuals": True}
     if roles:
         qs = {}
@@ -102,7 +111,10 @@ def visual(name, vtype, pos, roles=None, title=None, sort=None, objects=None, vc
             f, _, _ = fld(sort[0])
             v["query"]["sortDefinition"] = {"sort": [{"field": f, "direction": sort[1]}], "isDefaultSort": True}
     if objects: v["objects"] = objects
-    if vtype in ("clusteredBarChart", "clusteredColumnChart"):
+    if vtype in ("tableEx", "pivotTable"):  # bigger text so tables fill their cards
+        for k in ("values", "columnHeaders", "rowHeaders", "total"):
+            v.setdefault("objects", {}).setdefault(k, [{"properties": {"fontSize": lit(10)}}])
+    if vtype in ("clusteredBarChart", "clusteredColumnChart", "waterfallChart", "hundredPercentStackedBarChart"):
         v.setdefault("objects", {})["labels"] = [{"properties": {"show": lit(True), "fontSize": lit(8), **({"labelDisplayUnits": lit(units)} if units else {})}}]
     c = {"title": [{"properties": {"show": lit(bool(title)), "fontSize": lit(11), "bold": lit(True), "fontColor": {"solid": {"color": lit("#1B1B1B")}}, **({"text": lit(title)} if title else {})}}],
          "background": [{"properties": {"show": lit(True), "color": {"solid": {"color": lit("#FFFFFF")}}}}],
@@ -110,8 +122,39 @@ def visual(name, vtype, pos, roles=None, title=None, sort=None, objects=None, vc
     if vco: c.update(vco)
     v["visualContainerObjects"] = c
     x, y, wd, ht = pos
-    return {"$schema": f"{SCH}/visualContainer/1.0.0/schema.json", "name": name,
-            "position": {"x": x, "y": y, "z": 0, "width": wd, "height": ht}, "visual": v}
+    out = {"$schema": f"{SCH}/visualContainer/1.0.0/schema.json", "name": name,
+           "position": {"x": x, "y": y, "z": 0, "width": wd, "height": ht}, "visual": v}
+    if filters: out["filterConfig"] = {"filters": filters}
+    return out
+
+def cat_filter(name, col, values, exclude=False):
+    """Visual-level filter: keep (or drop) a list of values in one column."""
+    ent, prop = col.split('.', 1)
+    vals = [[{"Literal": {"Value": f"{x}L" if isinstance(x, int) else "'" + x + "'"}}] for x in values]
+    cond = {"In": {"Expressions": [{"Column": {"Expression": {"SourceRef": {"Source": "a"}}, "Property": prop}}], "Values": vals}}
+    if exclude: cond = {"Not": {"Expression": cond}}
+    return {"name": name, "field": {"Column": {"Expression": {"SourceRef": {"Entity": ent}}, "Property": prop}}, "type": "Categorical",
+            "filter": {"Version": 2, "From": [{"Name": "a", "Entity": ent, "Type": 0}], "Where": [{"Condition": cond}]}, "howCreated": "User"}
+
+def series_colors(col, colors):
+    """Fixed colour per series value, so a value keeps its colour whatever is filtered."""
+    ent, prop = col.split('.', 1)
+    return [{"properties": {"fill": {"solid": {"color": lit(c)}}},
+             "selector": {"data": [{"scopeId": {"Comparison": {"ComparisonKind": 0,
+                          "Left": {"Column": {"Expression": {"SourceRef": {"Entity": ent}}, "Property": prop}},
+                          "Right": {"Literal": {"Value": "'" + val + "'"}}}}}]}} for val, c in colors]
+
+def gradient(measure, low, high):
+    """Colour every data point on a light-to-dark scale of one measure (one hue, so darker = more)."""
+    f, _, _ = fld(measure)
+    rule = {"FillRule": {"Input": f, "FillRule": {"linearGradient2": {
+        "min": {"color": {"Literal": {"Value": f"'{low}'"}}}, "max": {"color": {"Literal": {"Value": f"'{high}'"}}},
+        "nullColoringStrategy": {"strategy": {"Literal": {"Value": "'asZero'"}}}}}}}
+    return [{"properties": {"fill": {"solid": {"color": {"expr": rule}}}},
+             "selector": {"data": [{"dataViewWildcard": {"matchingOption": 1}}]}}]
+
+def one_color(c):
+    return {"dataPoint": [{"properties": {"fill": {"solid": {"color": lit(c)}}}}]}
 
 def textbox(name, pos, lines):
     paras = []
@@ -148,13 +191,13 @@ def report(proj, pages):
         pp = os.path.join(rp, 'definition', 'pages', pid)
         w(os.path.join(pp, 'page.json'), {"$schema": f"{SCH}/page/1.0.0/schema.json", "name": pid, "displayName": disp,
                                           "displayOption": "FitToPage", "height": 720, "width": 1280,
-                                          "objects": {"background": [{"properties": {"color": {"solid": {"color": lit("#F4F6F9")}}, "transparency": lit(0)}}]}})
+                                          "objects": {"background": [{"properties": {"color": {"solid": {"color": lit(PAGE_BG)}}, "transparency": lit(0)}}]}})
         for v in visuals:
             w(os.path.join(pp, 'visuals', v['name'], 'visual.json'), v)
     w(os.path.join(rp, 'definition', 'pages', 'pages.json'), {"$schema": f"{SCH}/pagesMetadata/1.0.0/schema.json", "pageOrder": order, "activePageName": order[0]})
 
 def header(title, sub):
-    return textbox("hdr", (20, 6, 870, 70), [(title, 18, True, "#1F4E79"), (sub, 9, False, "#555555")])
+    return textbox("hdr", (20, 6, 870, 70), [(title, 18, True, PRIMARY), (sub, 9, False, "#555555")])
 
 def kpis(prefix, items, y=78):
     n = len(items); gap = 12; wd = (1240 - gap * (n - 1)) / n
@@ -201,6 +244,7 @@ model('Retail_Sales_Performance', [
      (), {"date_table": True, "hidden": ("MonthNum",)}),
 ], [(f"{S}.OrderDate", "retail_dates.Date"), (f"{S}.StockCode", "retail_products.StockCode"), (f"{S}.CustomerID", "retail_customers.CustomerID")])
 
+style(["#A63D4B", "#D99A2B", "#2E9468", "#7A5FC7", "#6C757D", "#E8B4A0"], "#A63D4B", "#FAF6F2")
 M = lambda m: f"{S}.[{m}]"
 r_p1 = [header("Retail Sales Performance", "UK online gift retailer · 1.02M real transactions · Dec 2009 to Dec 2011 · Source: UCI Machine Learning Repository (Online Retail II)"),
         slicer("slYear", (900, 14, 170, 56), "retail_dates.Year", "Year"),
@@ -213,19 +257,27 @@ r_p1 = [header("Retail Sales Performance", "UK online gift retailer · 1.02M rea
                "Revenue by country", sort=(M("Gross Revenue"), "Descending"), units=1000),
         visual("products", "tableEx", (20, 456, 620, 250), {"Values": ["retail_products.Description", M("Gross Revenue"), M("Units Sold"), M("Orders")]},
                "Top products by revenue", sort=(M("Gross Revenue"), "Descending")),
-        visual("qtr", "clusteredColumnChart", (652, 456, 608, 250), {"Category": ["retail_dates.Quarter"], "Series": ["retail_dates.Year"], "Y": [M("Gross Revenue")]},
-               "Revenue by quarter and year", sort=("retail_dates.Quarter", "Ascending"))]
+        visual("bridge", "waterfallChart", (652, 456, 608, 250), {"Category": ["retail_dates.Year"], "Breakdown": [f"{S}.Country"], "Y": [M("Gross Revenue")]},
+               "2010 to 2011: which countries moved revenue (2011 data ends 9 Dec)", sort=("retail_dates.Year", "Ascending"), units=1000,
+               filters=[cat_filter("years1011", "retail_dates.Year", [2010, 2011])],
+               objects={"sentimentColors": [{"properties": {"increaseFill": {"solid": {"color": lit("#2E9468")}}, "decreaseFill": {"solid": {"color": lit("#A63D4B")}},
+                                                             "totalFill": {"solid": {"color": lit("#8A8F98")}}}}]})]
 r_p2 = [header("Customer Insights", "Who buys, how often, and how much they are worth · registered customers only"),
         slicer("slYear2", (900, 14, 170, 56), "retail_dates.Year", "Year"),
         slicer("slCountry2", (1080, 14, 180, 56), f"{S}.Country", "Country"),
         *kpis("c", [(M("Customers"), "Active Customers"), (M("New Customers"), "New Customers"), (M("Repeat Customer Rate %"), "Repeat Rate"),
                     (M("Revenue per Customer"), "Revenue / Customer"), (M("Net Revenue"), "Net Revenue")]),
+        visual("ribbon", "ribbonChart", (652, 456, 608, 250), {"Category": ["retail_dates.YearMonth"], "Series": [f"{S}.Country"], "Y": [M("Gross Revenue")]},
+               "Top 5 markets outside the UK: monthly revenue and rank", sort=("retail_dates.YearMonth", "Ascending"),
+               filters=[cat_filter("top5", f"{S}.Country", ["EIRE", "Netherlands", "Germany", "France", "Australia"])],
+               objects={"legend": [{"properties": {"show": lit(True), "position": lit("Top")}}]}),
         visual("newc", "clusteredColumnChart", (20, 184, 620, 260), {"Category": ["retail_dates.YearMonth"], "Y": [M("Customers")]},
                "Active customers per month", sort=("retail_dates.YearMonth", "Ascending")),
         visual("roll", "lineChart", (652, 184, 608, 260), {"Category": ["retail_dates.YearMonth"], "Y": [M("Revenue Rolling 3M"), M("Revenue YTD")]},
                "Rolling 3-month and year-to-date revenue", sort=("retail_dates.YearMonth", "Ascending")),
-        visual("matrix", "pivotTable", (20, 456, 1240, 250), {"Rows": [f"{S}.Country"], "Columns": ["retail_dates.Year"], "Values": [M("Gross Revenue")]},
-               "Revenue by country and year", sort=(M("Gross Revenue"), "Descending"))]
+        visual("matrix", "pivotTable", (20, 456, 620, 250), {"Rows": [f"{S}.Country"], "Columns": ["retail_dates.Year"], "Values": [M("Gross Revenue")]},
+               "Revenue by country and year", sort=(M("Gross Revenue"), "Descending"),
+               objects={k: [{"properties": {"fontSize": lit(10)}}] for k in ("values", "columnHeaders", "rowHeaders", "total")})]
 report('Retail_Sales_Performance', [("p1", "Executive Overview", r_p1), ("p2", "Customer Insights", r_p2)])
 
 # ======================= 2. HOSPITALS =======================
@@ -247,18 +299,24 @@ model('US_Hospital_Quality', [
                               ("HospitalType", "string"), ("Ownership", "string"), ("EmergencyServices", "string"), ("BirthingFriendly", "string"),
                               ("StarRating", "int64"), ("MortBetter", "int64"), ("MortWorse", "int64"), ("SafetyBetter", "int64"), ("SafetyWorse", "int64"),
                               ("ReadmBetter", "int64"), ("ReadmWorse", "int64"), ("OwnershipGroup", "string"), ("StarLabel", "string")], h_measures)], [])
+style(["#5B4FC4", "#D9577A", "#D98A3D", "#00A08A", "#6C757D", "#B9B3EE"], "#5B4FC4", "#F6F5FB")
 HM = lambda m: f"{H}.[{m}]"
+STARS = [("1 Star", "#C23B5A"), ("2 Star", "#E79AAB"), ("3 Star", "#CFCBE0"), ("4 Star", "#9A90DE"), ("5 Star", "#4A3FB0")]
 h_p1 = [header("US Hospital Quality Scorecard", "5,435 Medicare-certified hospitals · CMS Overall Star Ratings (1-5) · Source: CMS Provider Data Catalog, Hospital General Information"),
         slicer("slType", (900, 14, 170, 56), f"{H}.HospitalType", "Hospital type"),
         slicer("slOwn", (1080, 14, 180, 56), f"{H}.OwnershipGroup", "Ownership"),
         *kpis("k", [(HM("Hospitals"), "Hospitals"), (HM("% Rated"), "% With a Star Rating"), (HM("Avg Star Rating"), "Avg Star Rating"),
                     (HM("% 4-5 Star"), "% Rated 4-5 Stars"), (HM("% Worse on Readmission"), "% Worse on 1+ Readmission Measures")]),
         visual("dist", "clusteredColumnChart", (20, 184, 400, 260), {"Category": [f"{H}.StarLabel"], "Y": [HM("Hospitals")]},
-               "Hospitals by star rating", sort=(f"{H}.StarLabel", "Ascending")),
-        visual("own", "clusteredBarChart", (432, 184, 380, 260), {"Category": [f"{H}.OwnershipGroup"], "Y": [HM("Avg Star Rating")]},
-               "Avg rating by ownership", sort=(HM("Avg Star Rating"), "Descending")),
-        visual("state", "clusteredColumnChart", (824, 184, 436, 260), {"Category": [f"{H}.State"], "Y": [HM("Avg Star Rating")]},
-               "Avg rating by state (highest → lowest)", sort=(HM("Avg Star Rating"), "Descending")),
+               "Hospitals by star rating", sort=(f"{H}.StarLabel", "Ascending"),
+               objects={"dataPoint": series_colors(f"{H}.StarLabel", STARS + [("Not rated", "#B8BCC6")])}),
+        visual("own", "hundredPercentStackedBarChart", (432, 184, 420, 260), {"Category": [f"{H}.OwnershipGroup"], "Series": [f"{H}.StarLabel"], "Y": [HM("Hospitals")]},
+               "Star mix by ownership (rated hospitals)", sort=(HM("Hospitals"), "Descending"),
+               filters=[cat_filter("ratedOnly", f"{H}.StarLabel", ["Not rated"], exclude=True)],
+               objects={"dataPoint": series_colors(f"{H}.StarLabel", STARS), "legend": [{"properties": {"show": lit(True), "position": lit("Top")}}]}),
+        visual("state", "scatterChart", (864, 184, 396, 260), {"Category": [f"{H}.State"], "X": [HM("% Worse on Readmission")], "Y": [HM("Avg Star Rating")], "Size": [HM("Hospitals")]},
+               "States: readmission problems vs star rating",
+               objects={"categoryLabels": [{"properties": {"show": lit(True), "fontSize": lit(7)}}], **one_color("#5B4FC4")}),
         visual("list", "tableEx", (20, 456, 1240, 250), {"Values": [f"{H}.FacilityName", f"{H}.City", f"{H}.State", f"{H}.HospitalType", f"{H}.OwnershipGroup", HM("Avg Star Rating"), HM("Rating vs National")]},
                "Hospital lookup: rating vs national average", sort=(HM("Avg Star Rating"), "Descending"))]
 report('US_Hospital_Quality', [("p1", "Quality Scorecard", h_p1)])
@@ -283,16 +341,18 @@ model('Global_CO2_Emissions', [
     (E, 'owid_co2_countries.csv', [("country", "string"), ("iso_code", "string"), ("year", "int64", "0"), ("population", "double", "#,0"), ("gdp", "double", "#,0"),
                                    ("co2", "double", "#,0.0"), ("co2_per_capita", "double", "0.00"), ("coal_co2", "double"), ("oil_co2", "double"), ("gas_co2", "double"),
                                    ("cement_co2", "double"), ("flaring_co2", "double"), ("primary_energy_consumption", "double"), ("share_global_co2", "double")], e_measures)], [])
+style(["#5B62A8", "#A8642F", "#D4A13C", "#4E9A4A", "#6C757D", "#C9B79C"], "#4A4F7A", "#F5F4EF")
 EM = lambda m: f"{E}.[{m}]"
 e_p1 = [header("Global CO₂ Emissions 1990-2025", "Fossil-fuel & industry CO₂ for 223 countries · Source: Our World in Data / Global Carbon Project (latest year preliminary)"),
         slicer("slCountry", (1080, 14, 180, 56), f"{E}.country", "Country"),
         *kpis("k", [(EM("CO2 Latest Year (Mt)"), "CO₂ Latest Year (Mt)", 1), (EM("Change since 1990 %"), "Change since 1990"),
                     (EM("CO2 per Capita (t)"), "Tonnes CO₂ per Person"), (EM("Top 5 Emitters Share %"), "Top 5 Countries' Share"), (EM("Coal Share %"), "Share from Coal")]),
-        visual("trend", "lineChart", (20, 184, 620, 260), {"Category": [f"{E}.year"], "Y": [EM("Coal CO2 (Mt)"), EM("Oil CO2 (Mt)"), EM("Gas CO2 (Mt)")]},
+        visual("trend", "stackedAreaChart", (20, 184, 620, 260), {"Category": [f"{E}.year"], "Y": [EM("Coal CO2 (Mt)"), EM("Oil CO2 (Mt)"), EM("Gas CO2 (Mt)")]},
                "CO₂ by fuel source (Mt)", sort=(f"{E}.year", "Ascending")),
         visual("top", "clusteredBarChart", (652, 184, 608, 522), {"Category": [f"{E}.country"], "Y": [EM("CO2 Latest Year (Mt)")]},
-               "Largest emitters, latest year (Mt)", sort=(EM("CO2 Latest Year (Mt)"), "Descending"), units=1),
+               "Largest emitters, latest year (Mt)", sort=(EM("CO2 Latest Year (Mt)"), "Descending"), units=1, objects=one_color("#A8642F")),
         visual("pc", "tableEx", (20, 456, 620, 250), {"Values": [f"{E}.country", EM("CO2 Latest Year (Mt)"), EM("Change since 1990 %"), EM("CO2 per Capita (t)"), EM("Share of Global CO2 %")]},
-               "Country comparison", sort=(EM("CO2 Latest Year (Mt)"), "Descending"))]
+               "Country comparison", sort=(EM("CO2 Latest Year (Mt)"), "Descending"),
+               objects={k: [{"properties": {"fontSize": lit(9)}}] for k in ("values", "columnHeaders", "total")})]
 report('Global_CO2_Emissions', [("p1", "Emissions Overview", e_p1)])
 print("built")

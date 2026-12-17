@@ -1,18 +1,16 @@
 {
   "name": "Portfolio",
   "dataColors": [
-    "#1F4E79",
-    "#2E86AB",
-    "#F18F01",
-    "#C73E1D",
-    "#3B8B5A",
-    "#8E6C8A",
+    "#5B62A8",
+    "#A8642F",
+    "#D4A13C",
+    "#4E9A4A",
     "#6C757D",
-    "#A4C3D2"
+    "#C9B79C"
   ],
   "background": "#FFFFFF",
   "foreground": "#1B1B1B",
-  "tableAccent": "#1F4E79",
+  "tableAccent": "#4A4F7A",
   "textClasses": {
     "title": {
       "fontFace": "Segoe UI Semibold",
@@ -22,7 +20,7 @@
     "callout": {
       "fontFace": "Segoe UI Semibold",
       "fontSize": 26,
-      "color": "#1F4E79"
+      "color": "#4A4F7A"
     },
     "label": {
       "fontFace": "Segoe UI",

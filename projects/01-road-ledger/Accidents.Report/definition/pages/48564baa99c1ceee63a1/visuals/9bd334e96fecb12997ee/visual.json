@@ -4,10 +4,10 @@
   "position": {
     "x": 1320,
     "y": 170,
-    "z": 10,
+    "z": 1000,
     "height": 140,
     "width": 540,
-    "tabOrder": 10
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "slicer",
@@ -121,23 +121,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "bb102fac5d9495f12c26",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Calendar"
-              }
-            },
-            "Property": "Year"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

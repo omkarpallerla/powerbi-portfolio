@@ -9,3 +9,4 @@ relationship r2
 relationship r3
 	fromColumn: retail_sales.CustomerID
 	toColumn: retail_customers.CustomerID
+

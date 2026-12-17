@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "506426f5bb011634e139",
   "position": {
     "x": 60,
     "y": 680,
-    "z": 15,
+    "z": 14000,
     "height": 300,
     "width": 600,
-    "tabOrder": 15
+    "tabOrder": 14000
   },
   "visual": {
     "visualType": "clusteredColumnChart",

@@ -1,271 +1,279 @@
 table flights
+	lineageTag: 12cb3565-e5a6-4f7d-b9e3-0ea3421df8c5
 
-	measure 'Flights' = ```
-			COUNTROWS(flights)
-			```
+	measure Flights = COUNTROWS(flights)
 		formatString: #,0
 		displayFolder: Volume
+		lineageTag: ad049821-7dbd-48fb-a734-ce25f63f3c76
 
-	measure 'Completed Flights' = ```
-			SUM(flights[Completed])
-			```
+	measure 'Completed Flights' = SUM(flights[Completed])
 		formatString: #,0
 		displayFolder: Volume
+		lineageTag: c8808b6c-e337-4ad7-8c43-0db5df3c2d1c
 
-	measure 'Flights per Day' = ```
-			DIVIDE([Flights], DISTINCTCOUNT(flights[FlightDate]))
-			```
+	measure 'Flights per Day' = DIVIDE([Flights], DISTINCTCOUNT(flights[FlightDate]))
 		formatString: #,0
 		displayFolder: Volume
+		lineageTag: e1d473fc-29bc-4a3e-8014-ba1d66d71513
 
-	measure 'On-Time Flights' = ```
-			SUM(flights[OnTime])
-			```
+	measure 'On-Time Flights' = SUM(flights[OnTime])
 		formatString: #,0
 		displayFolder: Reliability
+		lineageTag: dac78c30-356c-4266-91a6-772b89b46ad8
 
-	measure 'On-Time %' = ```
-			DIVIDE([On-Time Flights], [Completed Flights])
-			```
+	measure 'On-Time %' = DIVIDE([On-Time Flights], [Completed Flights])
 		formatString: 0.0%
 		displayFolder: Reliability
+		lineageTag: dc3bd5a8-9bbe-469e-ac2d-c00922dba135
 
-	measure 'On-Time % Network' = ```
-			CALCULATE([On-Time %], REMOVEFILTERS(airlines), REMOVEFILTERS(airports))
-			```
+	measure 'On-Time % Network' = CALCULATE([On-Time %], REMOVEFILTERS(airlines), REMOVEFILTERS(airports))
 		formatString: 0.0%
 		displayFolder: Reliability
+		lineageTag: d024270e-0dd2-41fd-9b06-ec1b1039203b
 
-	measure 'On-Time vs Network (pts)' = ```
-			IF(NOT ISBLANK([Flights]), ([On-Time %] - [On-Time % Network]) * 100)
-			```
+	measure 'On-Time vs Network (pts)' = IF(NOT ISBLANK([Flights]), ([On-Time %] - [On-Time % Network]) * 100)
 		formatString: +0.0;-0.0;0.0
 		displayFolder: Reliability
+		lineageTag: 27879e73-00d5-4f6c-8ff3-7f55eef407d9
 
-	measure 'On-Time % Prior Month' = ```
-			CALCULATE([On-Time %], DATEADD(dates[Date], -1, MONTH))
-			```
+	measure 'vs Network Label' = IF(ISFILTERED(airlines[Airline]), FORMAT([On-Time vs Network (pts)], "+0.0;-0.0;0.0") & " pts", "Pick an airline")
+		displayFolder: Reliability
+		lineageTag: 38147874-6fb3-45cc-a1f3-71e085cf1b34
+
+	measure 'On-Time % Prior Month' = CALCULATE([On-Time %], DATEADD(dates[Date], -1, MONTH))
 		formatString: 0.0%
 		displayFolder: Reliability
+		lineageTag: 12c7868c-a0d2-4088-bdef-7dcfbbdf9f92
 
-	measure 'On-Time MoM (pts)' = ```
+	measure 'On-Time MoM (pts)' =
 			VAR PM = [On-Time % Prior Month]
 			RETURN IF(NOT ISBLANK(PM), ([On-Time %] - PM) * 100)
-			```
 		formatString: +0.0;-0.0;0.0
 		displayFolder: Reliability
+		lineageTag: e849de27-5b99-4300-b247-002087aa30eb
 
-	measure 'On-Time % Rolling 7D' = ```
-			CALCULATE([On-Time %], DATESINPERIOD(dates[Date], MAX(dates[Date]), -7, DAY))
-			```
+	measure 'On-Time % Rolling 7D' = CALCULATE([On-Time %], DATESINPERIOD(dates[Date], MAX(dates[Date]), -7, DAY))
 		formatString: 0.0%
 		displayFolder: Reliability
+		lineageTag: 68f392c6-e007-4eab-bc9d-ce1c8b74d4d1
 
-	measure 'Cancellations' = ```
-			CALCULATE(SUM(flights[Cancelled]), KEEPFILTERS(flights[CancelReason] <> ""))
-			```
+	measure Cancellations = CALCULATE(SUM(flights[Cancelled]), KEEPFILTERS(flights[CancelReason] <> ""))
 		formatString: #,0
 		displayFolder: Disruption
+		lineageTag: adb5894e-b3c4-4385-b06a-ee934c4ab69f
 
-	measure 'Cancellation %' = ```
-			DIVIDE(SUM(flights[Cancelled]), [Flights])
-			```
+	measure 'Cancellation %' = DIVIDE(SUM(flights[Cancelled]), [Flights])
 		formatString: 0.00%
 		displayFolder: Disruption
+		lineageTag: 49c16f76-ea98-4309-93a7-9bc52f86cc0c
 
-	measure 'Diversion %' = ```
-			DIVIDE(SUM(flights[Diverted]), [Flights])
-			```
+	measure 'Diversion %' = DIVIDE(SUM(flights[Diverted]), [Flights])
 		formatString: 0.00%
 		displayFolder: Disruption
+		lineageTag: 49f9603c-9629-4f17-9092-637f8ac493ce
 
-	measure 'Avg Arrival Delay (min)' = ```
-			CALCULATE(AVERAGE(flights[ArrDelay]), flights[ArrDel15] = 1)
-			```
+	measure 'Avg Arrival Delay (min)' = CALCULATE(AVERAGE(flights[ArrDelay]), flights[ArrDel15] = 1)
 		formatString: 0.0
 		displayFolder: Delay
+		lineageTag: ff8e81f4-8930-4047-a76e-203eb9d63d0e
 
-	measure 'Avg Taxi-Out (min)' = ```
-			AVERAGE(flights[TaxiOut])
-			```
+	measure 'Avg Taxi-Out (min)' = AVERAGE(flights[TaxiOut])
 		formatString: 0.0
 		displayFolder: Delay
+		lineageTag: c42fac4a-3ad6-45bf-8745-54c6d911af91
 
-	measure 'Carrier Delay (min)' = ```
-			SUM(flights[CarrierDelay])
-			```
+	measure 'Carrier Delay (min)' = SUM(flights[CarrierDelay])
 		formatString: #,0
 		displayFolder: Delay causes
+		lineageTag: 8a7d984e-3af2-4b7b-b63a-7127a200b6b9
 
-	measure 'Late Aircraft Delay (min)' = ```
-			SUM(flights[LateAircraftDelay])
-			```
+	measure 'Late Aircraft Delay (min)' = SUM(flights[LateAircraftDelay])
 		formatString: #,0
 		displayFolder: Delay causes
+		lineageTag: 95fe1021-71e3-44b6-92e7-fbe081fe7916
 
-	measure 'Air Traffic System Delay (min)' = ```
-			SUM(flights[NASDelay])
-			```
+	measure 'Air Traffic System Delay (min)' = SUM(flights[NASDelay])
 		formatString: #,0
 		displayFolder: Delay causes
+		lineageTag: 2c6a67dc-649b-4db7-a443-bf8fa69cbbe1
 
-	measure 'Weather Delay (min)' = ```
-			SUM(flights[WeatherDelay])
-			```
+	measure 'Weather Delay (min)' = SUM(flights[WeatherDelay])
 		formatString: #,0
 		displayFolder: Delay causes
+		lineageTag: 18c90442-a59c-4818-8752-efb364f433ce
 
-	measure 'Security Delay (min)' = ```
-			SUM(flights[SecurityDelay])
-			```
+	measure 'Security Delay (min)' = SUM(flights[SecurityDelay])
 		formatString: #,0
 		displayFolder: Delay causes
+		lineageTag: c99f72c7-bc40-4740-b166-4774fa35bc2c
 
-	measure 'Total Cause Minutes' = ```
-			[Carrier Delay (min)] + [Late Aircraft Delay (min)] + [Air Traffic System Delay (min)] + [Weather Delay (min)] + [Security Delay (min)]
-			```
+	measure 'Total Cause Minutes' = [Carrier Delay (min)] + [Late Aircraft Delay (min)] + [Air Traffic System Delay (min)] + [Weather Delay (min)] + [Security Delay (min)]
 		formatString: #,0
 		displayFolder: Delay causes
+		lineageTag: 4ea39f47-77cf-49e8-98af-8ff20eb341fd
 
-	measure 'Late Aircraft Share %' = ```
-			DIVIDE([Late Aircraft Delay (min)], [Total Cause Minutes])
-			```
+	measure 'Late Aircraft Share %' = DIVIDE([Late Aircraft Delay (min)], [Total Cause Minutes])
 		formatString: 0.0%
 		displayFolder: Delay causes
+		lineageTag: 6084174b-789c-45cb-9c93-3d5174509c88
 
-	measure 'Carrier Share %' = ```
-			DIVIDE([Carrier Delay (min)], [Total Cause Minutes])
-			```
+	measure 'Carrier Share %' = DIVIDE([Carrier Delay (min)], [Total Cause Minutes])
 		formatString: 0.0%
 		displayFolder: Delay causes
+		lineageTag: 2bf58c27-f3cd-401a-bae6-e9349cb517f2
 
-	measure 'Weather Share %' = ```
-			DIVIDE([Weather Delay (min)], [Total Cause Minutes])
-			```
+	measure 'Weather Share %' = DIVIDE([Weather Delay (min)], [Total Cause Minutes])
 		formatString: 0.0%
 		displayFolder: Delay causes
+		lineageTag: 61f8eca8-535c-4f53-8893-24c273cd4ea8
 
-	measure 'Air Traffic Share %' = ```
-			DIVIDE([Air Traffic System Delay (min)], [Total Cause Minutes])
-			```
+	measure 'Air Traffic Share %' = DIVIDE([Air Traffic System Delay (min)], [Total Cause Minutes])
 		formatString: 0.0%
 		displayFolder: Delay causes
+		lineageTag: bff4cdbb-0a50-4c8d-b93b-b559f78c26c6
 
-	measure 'Delay Minutes per Flight' = ```
-			DIVIDE([Total Cause Minutes], [Completed Flights])
-			```
+	measure 'Delay Minutes per Flight' = DIVIDE([Total Cause Minutes], [Completed Flights])
 		formatString: 0.0
 		displayFolder: Delay causes
+		lineageTag: eb2c1242-e3ed-4b20-8c34-6d0e86dc6ac0
 
 	column FlightDate
 		dataType: dateTime
-		formatString: yyyy-mm-dd
 		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: d9dac606-b6f7-46b8-a711-8a0a645fa651
 		summarizeBy: none
 		sourceColumn: FlightDate
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column Reporting_Airline
 		dataType: string
 		isHidden
+		lineageTag: dd9e6252-f099-4d86-a8b2-a7bee8a0a6a5
 		summarizeBy: none
 		sourceColumn: Reporting_Airline
 
 	column Origin
 		dataType: string
 		isHidden
+		lineageTag: e53d158d-ac9a-46c6-976b-9b5e298f2f51
 		summarizeBy: none
 		sourceColumn: Origin
 
 	column Dest
 		dataType: string
+		lineageTag: f5835f65-1239-4c39-9c5b-f518ee751478
 		summarizeBy: none
 		sourceColumn: Dest
 
 	column Hour
 		dataType: int64
 		formatString: 0
+		lineageTag: fa9c2ff7-1f98-4f4c-a64d-1ef8f8f4604c
 		summarizeBy: none
 		sourceColumn: Hour
 
 	column DepDelay
 		dataType: double
+		lineageTag: 9d42b4ea-b6d1-4306-b8d8-e0ff470d9be2
 		summarizeBy: none
 		sourceColumn: DepDelay
 
 	column ArrDelay
 		dataType: double
+		lineageTag: 875f460a-9988-4c03-9cff-c2d898dd2a59
 		summarizeBy: none
 		sourceColumn: ArrDelay
 
 	column ArrDel15
 		dataType: int64
 		isHidden
+		lineageTag: d540858a-88dd-4849-90b7-1dd075b6c986
 		summarizeBy: none
 		sourceColumn: ArrDel15
 
 	column OnTime
 		dataType: int64
 		isHidden
+		lineageTag: 4f242b40-e10e-423b-8a32-4e60a7bf8c6a
 		summarizeBy: none
 		sourceColumn: OnTime
 
 	column Completed
 		dataType: int64
 		isHidden
+		lineageTag: 4144b64f-5e63-4663-b694-ff456d34f791
 		summarizeBy: none
 		sourceColumn: Completed
 
 	column Cancelled
 		dataType: int64
 		isHidden
+		lineageTag: 1d888213-ca76-426b-82bb-f96737b903fa
 		summarizeBy: none
 		sourceColumn: Cancelled
 
 	column CancelReason
 		dataType: string
+		lineageTag: 418bd99b-7792-46c5-8f31-cd4a973b9417
 		summarizeBy: none
 		sourceColumn: CancelReason
 
 	column Diverted
 		dataType: int64
 		isHidden
+		lineageTag: 0fe3f8c0-25d3-4ad8-a3fa-f3605f7c2d6b
 		summarizeBy: none
 		sourceColumn: Diverted
 
 	column CarrierDelay
 		dataType: double
+		lineageTag: 45c82e91-c698-414e-9c69-7b90645f6d5d
 		summarizeBy: none
 		sourceColumn: CarrierDelay
 
 	column WeatherDelay
 		dataType: double
+		lineageTag: d0b64cfa-2da7-411b-88b2-1a3c2229cc76
 		summarizeBy: none
 		sourceColumn: WeatherDelay
 
 	column NASDelay
 		dataType: double
+		lineageTag: 6d16e51e-59a9-4b97-8cd6-22011e124076
 		summarizeBy: none
 		sourceColumn: NASDelay
 
 	column SecurityDelay
 		dataType: double
+		lineageTag: a545d952-b3ee-44a9-8dfd-33447a07e8d9
 		summarizeBy: none
 		sourceColumn: SecurityDelay
 
 	column LateAircraftDelay
 		dataType: double
+		lineageTag: 9b60edf5-08bd-47cc-be64-1b86e7480942
 		summarizeBy: none
 		sourceColumn: LateAircraftDelay
 
 	column TaxiOut
 		dataType: double
+		lineageTag: 178d35a0-90ed-4cfc-860e-6854a74ce5bf
 		summarizeBy: none
 		sourceColumn: TaxiOut
 
 	column Distance
 		dataType: double
+		lineageTag: ff00e4a3-d57d-4a91-bbff-b466393d272a
 		summarizeBy: none
 		sourceColumn: Distance
+
+	column 'Departure Hour' = IF(flights[Hour] = 0, "Before 6am", FORMAT(flights[Hour], "0") & ":00")
+		dataType: string
+		lineageTag: 7a2e0681-e584-49b1-8f12-de37c70b15f3
+		summarizeBy: none
+		sortByColumn: Hour
 
 	partition flights = m
 		mode: import

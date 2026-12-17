@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "d9e9a0a7b237e7734397",
   "position": {
     "x": 920,
     "y": 300,
-    "z": 10,
+    "z": 9000,
     "height": 420,
     "width": 560,
-    "tabOrder": 10
+    "tabOrder": 9000
   },
   "visual": {
     "visualType": "scatterChart",
@@ -154,65 +154,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "ef31d51edc89401b89fb",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "accident_data"
-              }
-            },
-            "Property": "District Area"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "e1a65da2ea5fcd8131d8",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Total Accidents"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "8ddb9d501fa99faeba02",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Fatal Accident %"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "30d136b491c18b02ce54",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Total Casualties"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

@@ -25,7 +25,7 @@ return [
   <div class="tbl"><table class="plain"><thead><tr><th scope="col">Report</th><th scope="col">Written</th><th scope="col">Used in visuals</th><th scope="col">How they're organised</th></tr></thead><tbody>
     <tr><th scope="row">The Road Ledger</th><td>121</td><td>28</td><td>Separate measures table, grouped by severity, time intelligence, conditions, urban vs rural</td></tr>
     <tr><th scope="row">West Valley Growth</th><td>26</td><td>25</td><td>Per-capita, year-to-date and housing-mix measures</td></tr>
-    <tr><th scope="row">Airline Operations</th><td>26</td><td>22</td><td>Five display folders, listed below</td></tr>
+    <tr><th scope="row">Airline Operations</th><td>27</td><td>23</td><td>Five display folders, listed below</td></tr>
     <tr><th scope="row">Retail Sales</th><td>17</td><td>15</td><td>Revenue, volume, customers, time intelligence</td></tr>
     <tr><th scope="row">Global CO2</th><td>12</td><td>11</td><td>Latest-year, per-capita and fuel-mix measures</td></tr>
     <tr><th scope="row">Hospital Quality</th><td>10</td><td>8</td><td>Ratings, shares and benchmark measures</td></tr>
@@ -157,6 +157,8 @@ RETURN
     <li>Slicers in the same top-right spot on every page, and only the ones that matter: month and airline.</li>
     <li>Chart titles that say what the chart shows, for example "delays stack up through the day", instead of only "On-time % by hour".</li>
     <li>Single-measure charts use one colour, so colour only appears when it means something, like the delay causes. In the Road Ledger, teal charts count accidents and orange charts show how deadly they are.</li>
+    <li>Each report has its own palette, checked for colour-blind readers: blue for Airline, wine and gold for Retail, indigo for Hospital, earth tones for CO2.</li>
+    <li>The chart type follows the question. A waterfall shows which countries moved retail revenue, a ribbon chart shows markets swapping rank, a 100% bar shows the star mix by hospital ownership, and a scatter puts every state on readmissions against rating.</li>
   </ul>
   <figure class="shot"><img src="assets/acc_5_takeaways.png" alt="Road Ledger takeaways page" loading="lazy" width="1376" height="774"><figcaption>The Road Ledger, takeaways page</figcaption></figure>
   <ul class="ticks">

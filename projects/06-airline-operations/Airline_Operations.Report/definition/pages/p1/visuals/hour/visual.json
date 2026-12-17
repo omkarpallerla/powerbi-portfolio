@@ -23,12 +23,12 @@
                       "Entity": "flights"
                     }
                   },
-                  "Property": "Hour"
+                  "Property": "Departure Hour"
                 }
               },
-              "queryRef": "flights.Hour",
-              "nativeQueryRef": "Hour",
-              "displayName": "Departure hour"
+              "queryRef": "flights.Departure Hour",
+              "nativeQueryRef": "Departure Hour",
+              "displayName": "Departure Hour"
             }
           ]
         },
@@ -61,7 +61,7 @@
                     "Entity": "flights"
                   }
                 },
-                "Property": "Hour"
+                "Property": "Departure Hour"
               }
             },
             "direction": "Ascending"

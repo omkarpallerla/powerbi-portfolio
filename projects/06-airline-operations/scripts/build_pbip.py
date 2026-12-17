@@ -24,7 +24,7 @@ def w(path, content):
 # ---------------- TMDL -----------------
 MTYPE = {'string': 'type text', 'int64': 'Int64.Type', 'double': 'type number', 'dateTime': 'type date'}
 
-def table_tmdl(name, csv, cols, measures=(), date_table=False, hidden=()):
+def table_tmdl(name, csv, cols, measures=(), date_table=False, hidden=(), calc=()):
     L = [f"table {name}"]
     if date_table: L.append("\tdataCategory: Time")
     L.append("")
@@ -48,6 +48,10 @@ def table_tmdl(name, csv, cols, measures=(), date_table=False, hidden=()):
         L.append(f"\t\tsourceColumn: {c}")
         if c == 'Month' and date_table: L.append("\t\tsortByColumn: MonthNum")
         if c == 'Weekday' and date_table: L.append("\t\tsortByColumn: WeekdayNum")
+        L.append("")
+    for cname, expr, sort_by in calc:
+        L += [f"\tcolumn '{cname}' = {expr}", "\t\tdataType: string", "\t\tsummarizeBy: none"]
+        if sort_by: L.append(f"\t\tsortByColumn: {sort_by}")
         L.append("")
     path = os.path.normpath(os.path.join(DATA, csv))
     types = ", ".join('{"%s", %s}' % (c, MTYPE[t]) for c, t, *_ in cols)
@@ -103,6 +107,9 @@ def visual(name, vtype, pos, roles=None, title=None, sort=None, objects=None, vc
             f, _, _ = fld(sort[0])
             v["query"]["sortDefinition"] = {"sort": [{"field": f, "direction": sort[1]}], "isDefaultSort": True}
     if objects: v["objects"] = objects
+    if vtype in ("tableEx", "pivotTable"):  # bigger text so tables fill their cards
+        for k in ("values", "columnHeaders", "rowHeaders", "total"):
+            v.setdefault("objects", {}).setdefault(k, [{"properties": {"fontSize": lit(10)}}])
     if vtype in ("clusteredBarChart", "clusteredColumnChart"):
         v.setdefault("objects", {})["labels"] = [{"properties": {"show": lit(True), "fontSize": lit(8), **({"labelDisplayUnits": lit(units)} if units else {})}}]
     c = {"title": [{"properties": {"show": lit(bool(title)), "fontSize": lit(11), "bold": lit(True), "fontColor": {"solid": {"color": lit("#1B1B1B")}}, **({"text": lit(title)} if title else {})}}],
@@ -173,6 +180,7 @@ ops_measures = [
     ("On-Time %", "DIVIDE([On-Time Flights], [Completed Flights])", "0.0%", "Reliability"),
     ("On-Time % Network", "CALCULATE([On-Time %], REMOVEFILTERS(airlines), REMOVEFILTERS(airports))", "0.0%", "Reliability"),
     ("On-Time vs Network (pts)", "IF(NOT ISBLANK([Flights]), ([On-Time %] - [On-Time % Network]) * 100)", "+0.0;-0.0;0.0", "Reliability"),
+    ("vs Network Label", 'IF(ISFILTERED(airlines[Airline]), FORMAT([On-Time vs Network (pts)], "+0.0;-0.0;0.0") & " pts", "Pick an airline")', None, "Reliability"),
     ("On-Time % Prior Month", "CALCULATE([On-Time %], DATEADD(dates[Date], -1, MONTH))", "0.0%", "Reliability"),
     ("On-Time MoM (pts)", "VAR PM = [On-Time % Prior Month]\nRETURN IF(NOT ISBLANK(PM), ([On-Time %] - PM) * 100)", "+0.0;-0.0;0.0", "Reliability"),
     ("On-Time % Rolling 7D", "CALCULATE([On-Time %], DATESINPERIOD(dates[Date], MAX(dates[Date]), -7, DAY))", "0.0%", "Reliability"),
@@ -195,7 +203,8 @@ model('Airline_Operations', [
                         ("Completed", "int64"), ("Cancelled", "int64"), ("CancelReason", "string"), ("Diverted", "int64"),
                         ("CarrierDelay", "double"), ("WeatherDelay", "double"), ("NASDelay", "double"), ("SecurityDelay", "double"),
                         ("LateAircraftDelay", "double"), ("TaxiOut", "double"), ("Distance", "double")],
-     ops_measures, {"hidden": ("FlightDate", "Reporting_Airline", "Origin", "OnTime", "Completed", "Cancelled", "Diverted", "ArrDel15")}),
+     ops_measures, {"hidden": ("FlightDate", "Reporting_Airline", "Origin", "OnTime", "Completed", "Cancelled", "Diverted", "ArrDel15"),
+                    "calc": [("Departure Hour", 'IF(flights[Hour] = 0, "Before 6am", FORMAT(flights[Hour], "0") & ":00")', "Hour")]}),
     ('airlines', 'airlines.csv', [("Reporting_Airline", "string"), ("Airline", "string")], (), {"hidden": ("Reporting_Airline",)}),
     ('airports', 'airports.csv', [("Airport", "string"), ("City", "string"), ("State", "string")]),
     ('dates', 'dates.csv', [("Date", "dateTime", "mmm d"), ("Month", "string"), ("MonthNum", "int64"), ("Weekday", "string"), ("WeekdayNum", "int64")],
@@ -206,18 +215,21 @@ OM = lambda m: f"{F}.[{m}]"
 o_p1 = [header("Airline Operations: On-Time Performance", "1.81M US domestic flights · Jul to Sep 2026 · 12 reporting carriers, 355 airports · Source: US DOT Bureau of Transportation Statistics"),
         slicer("slMonth", (900, 14, 170, 56), "dates.Month", "Month"),
         slicer("slAir", (1080, 14, 180, 56), "airlines.Airline", "Airline"),
-        *kpis("k", [(OM("Flights"), "Flights"), (OM("On-Time %"), "On-time arrivals"), (OM("On-Time vs Network (pts)"), "vs network (pts)"),
+        *kpis("k", [(OM("Flights"), "Flights"), (OM("On-Time %"), "On-time arrivals"), (OM("vs Network Label"), "vs network (on-time pts)"),
                     (OM("Cancellation %"), "Cancelled"), (OM("Avg Arrival Delay (min)"), "Avg delay when late (min)"), (OM("Avg Taxi-Out (min)"), "Avg taxi-out (min)")]),
         visual("trend", "lineChart", (20, 184, 780, 260), {"Category": ["dates.Date"], "Y": [OM("On-Time %"), OM("On-Time % Rolling 7D")]},
                "Daily on-time rate with 7-day rolling average", sort=("dates.Date", "Ascending")),
         visual("air", "clusteredBarChart", (812, 184, 448, 260), {"Category": ["airlines.Airline"], "Y": [OM("On-Time %")]},
                "On-time rate by airline", sort=(OM("On-Time %"), "Descending")),
-        visual("hour", "clusteredColumnChart", (20, 456, 780, 250), {"Category": [f"{F}.Hour"], "Y": [OM("On-Time %")]},
-               "On-time rate by scheduled departure hour: delays stack up through the day", sort=(f"{F}.Hour", "Ascending")),
+        visual("hour", "clusteredColumnChart", (20, 456, 780, 250), {"Category": [f"{F}.Departure Hour"], "Y": [OM("On-Time %")]},
+               "On-time rate by scheduled departure hour: delays stack up through the day", sort=(f"{F}.Departure Hour", "Ascending")),
         visual("cause", "donutChart", (812, 456, 448, 250), {"Y": [OM(f"{n} Delay (min)") for n, _ in CAUSES]},
                "Share of delay minutes by cause",
                objects={"labels": [{"properties": {"show": lit(True), "labelStyle": lit("Percent of total")}}],
-                        "legend": [{"properties": {"show": lit(True), "position": lit("Right")}}]})]
+                        "legend": [{"properties": {"show": lit(True), "position": lit("Bottom")}}]})]
+for pj, (n, _) in zip(o_p1[-1]["visual"]["query"]["queryState"]["Y"]["projections"], CAUSES):
+    pj["displayName"] = n  # short legend names, e.g. "Weather" instead of "Weather Delay (min)"
+o_p1[5]["visual"]["objects"]["labels"] = [{"properties": {"fontSize": lit(18)}}]  # text card: "Pick an airline" fits
 o_p1[3]["visual"]["objects"]["labels"] = [{"properties": {"labelDisplayUnits": lit(1000000), "labelPrecision": lit(2)}}]
 o_p2 = [header("Where Delays Come From", "Airports, weekdays and cancellations · use the slicers to compare one airline against the network"),
         slicer("slMonth2", (900, 14, 170, 56), "dates.Month", "Month"),

@@ -23,11 +23,11 @@
                       "Entity": "flights"
                     }
                   },
-                  "Property": "On-Time vs Network (pts)"
+                  "Property": "vs Network Label"
                 }
               },
-              "queryRef": "flights.On-Time vs Network (pts)",
-              "nativeQueryRef": "On-Time vs Network (pts)"
+              "queryRef": "flights.vs Network Label",
+              "nativeQueryRef": "vs Network Label"
             }
           ]
         }
@@ -41,6 +41,19 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "18D"
                 }
               }
             }
@@ -87,7 +100,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'vs network (pts)'"
+                  "Value": "'vs network (on-time pts)'"
                 }
               }
             }

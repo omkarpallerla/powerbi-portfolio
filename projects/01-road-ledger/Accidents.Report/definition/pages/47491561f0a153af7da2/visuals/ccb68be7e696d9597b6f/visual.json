@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "ccb68be7e696d9597b6f",
   "position": {
     "x": 1320,
     "y": 590,
-    "z": 17,
+    "z": 16000,
     "height": 180,
     "width": 540,
-    "tabOrder": 17
+    "tabOrder": 16000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -27,11 +27,65 @@
                 }
               },
               "queryRef": "_Measures.KSI %",
-              "nativeQueryRef": "KSI %"
+              "nativeQueryRef": "KSI %",
+              "format": "0.00%;-0.00%;0.00%"
             }
           ]
         }
       }
+    },
+    "objects": {
+      "label": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "20D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "17D"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "drillFilterOtherVisuals": true
   }

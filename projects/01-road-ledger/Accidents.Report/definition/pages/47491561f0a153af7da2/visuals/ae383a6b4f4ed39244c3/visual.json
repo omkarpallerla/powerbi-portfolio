@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "ae383a6b4f4ed39244c3",
   "position": {
     "x": 1320,
     "y": 170,
-    "z": 16,
+    "z": 15000,
     "height": 400,
     "width": 540,
-    "tabOrder": 16
+    "tabOrder": 15000
   },
   "visual": {
     "visualType": "donutChart",

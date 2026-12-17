@@ -16,6 +16,6 @@ Every Medicare-certified hospital in the US, compared by CMS overall star rating
 - Data: CMS Hospital General Information, current release.
 - Cleaning: "Not Available" converted to blanks, ownership types grouped, a rating label added for sorting.
 - Model: one table and 10 measures. Unrated hospitals are counted but kept out of averages.
-- Report: type and ownership slicers, rating mix, rankings by ownership and state, and a lookup showing each hospital's gap from the national average.
+- Report: type and ownership slicers, rating mix, star mix by ownership (100% bar), a scatter of states by readmission problems against rating, and a lookup showing each hospital's gap from the national average.
 
 Source: https://data.cms.gov/provider-data/dataset/xubh-q36u

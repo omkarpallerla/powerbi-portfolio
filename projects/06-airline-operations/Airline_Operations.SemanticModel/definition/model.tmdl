@@ -3,10 +3,20 @@ model Model
 	defaultPowerBIDataSourceVersion: powerBI_V3
 	discourageImplicitMeasures
 	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["flights","airlines","airports","dates"]
+
+annotation PBI_ProTooling = ["DevMode"]
 
 ref table flights
 ref table airlines
 ref table airports
 ref table dates
 
-annotation __PBI_TimeIntelligenceEnabled = 0
+ref cultureInfo en-US
+

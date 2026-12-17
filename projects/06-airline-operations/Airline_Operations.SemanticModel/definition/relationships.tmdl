@@ -9,3 +9,4 @@ relationship r2
 relationship r3
 	fromColumn: flights.Origin
 	toColumn: airports.Airport
+

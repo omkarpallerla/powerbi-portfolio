@@ -1,13 +1,16 @@
 table airlines
+	lineageTag: d6e2dc62-329f-4326-b04c-923e27c09022
 
 	column Reporting_Airline
 		dataType: string
 		isHidden
+		lineageTag: e198e014-bfdc-4336-9b32-757545e07ede
 		summarizeBy: none
 		sourceColumn: Reporting_Airline
 
 	column Airline
 		dataType: string
+		lineageTag: 86bf0e69-907f-4880-9250-e45c04340a8a
 		summarizeBy: none
 		sourceColumn: Airline
 

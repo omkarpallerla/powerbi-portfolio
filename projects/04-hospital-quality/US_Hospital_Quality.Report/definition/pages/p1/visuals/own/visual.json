@@ -1,16 +1,15 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "own",
   "position": {
     "x": 432,
     "y": 184,
     "z": 0,
-    "width": 380,
-    "height": 260
+    "height": 260,
+    "width": 420
   },
   "visual": {
-    "visualType": "clusteredBarChart",
-    "drillFilterOtherVisuals": true,
+    "visualType": "hundredPercentStackedBarChart",
     "query": {
       "queryState": {
         "Category": {
@@ -28,7 +27,27 @@
               },
               "queryRef": "cms_hospitals.OwnershipGroup",
               "nativeQueryRef": "OwnershipGroup",
+              "active": true,
               "displayName": "Ownership"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cms_hospitals"
+                    }
+                  },
+                  "Property": "StarLabel"
+                }
+              },
+              "queryRef": "cms_hospitals.StarLabel",
+              "nativeQueryRef": "StarLabel",
+              "displayName": "Rating"
             }
           ]
         },
@@ -42,11 +61,11 @@
                       "Entity": "cms_hospitals"
                     }
                   },
-                  "Property": "Avg Star Rating"
+                  "Property": "Hospitals"
                 }
               },
-              "queryRef": "cms_hospitals.Avg Star Rating",
-              "nativeQueryRef": "Avg Star Rating"
+              "queryRef": "cms_hospitals.Hospitals",
+              "nativeQueryRef": "Hospitals"
             }
           ]
         }
@@ -61,7 +80,7 @@
                     "Entity": "cms_hospitals"
                   }
                 },
-                "Property": "Avg Star Rating"
+                "Property": "Hospitals"
               }
             },
             "direction": "Descending"
@@ -71,6 +90,233 @@
       }
     },
     "objects": {
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#C23B5A'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "cms_hospitals"
+                          }
+                        },
+                        "Property": "StarLabel"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'1 Star'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E79AAB'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "cms_hospitals"
+                          }
+                        },
+                        "Property": "StarLabel"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'2 Star'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#CFCBE0'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "cms_hospitals"
+                          }
+                        },
+                        "Property": "StarLabel"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'3 Star'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#9A90DE'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "cms_hospitals"
+                          }
+                        },
+                        "Property": "StarLabel"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'4 Star'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#4A3FB0'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "cms_hospitals"
+                          }
+                        },
+                        "Property": "StarLabel"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'5 Star'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
+                }
+              }
+            }
+          }
+        }
+      ],
       "labels": [
         {
           "properties": {
@@ -131,7 +377,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Avg rating by ownership'"
+                  "Value": "'Star mix by ownership (rated hospitals)'"
                 }
               }
             }
@@ -193,6 +439,69 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "ratedOnly",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "cms_hospitals"
+              }
+            },
+            "Property": "StarLabel"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "a",
+              "Entity": "cms_hospitals",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "a"
+                              }
+                            },
+                            "Property": "StarLabel"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'Not rated'"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
   }
 }
