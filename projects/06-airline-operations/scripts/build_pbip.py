@@ -57,7 +57,7 @@ def table_tmdl(name, csv, cols, measures=(), date_table=False, hidden=(), calc=(
     types = ", ".join('{"%s", %s}' % (c, MTYPE[t]) for c, t, *_ in cols)
     L += [f"\tpartition {name} = m", "\t\tmode: import", "\t\tsource =",
           "\t\t\t\tlet",
-          f"\t\t\t\t    Source = Csv.Document(File.Contents(\"{path}\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+          f"\t\t\t\t    Source = Csv.Document(File.Contents(DataFolder & \"\\{csv}\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
           "\t\t\t\t    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
           f"\t\t\t\t    Typed = Table.TransformColumnTypes(Promoted, {{{types}}}, \"en-US\")",
           "\t\t\t\tin", "\t\t\t\t    Typed", ""]
@@ -72,6 +72,10 @@ def model(proj, tables, rels):
     for t in tables: ml.append(f"ref table {t[0]}")
     ml += ["", "annotation __PBI_TimeIntelligenceEnabled = 0"]
     w(os.path.join(sm, 'definition', 'model.tmdl'), "\n".join(ml) + "\n")
+    # One parameter holds the data folder, so a new clone only changes it in one place
+    w(os.path.join(sm, 'definition', 'expressions.tmdl'),
+      f'expression DataFolder = "{os.path.normpath(DATA)}" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]\n'
+      '\tannotation PBI_ResultType = Text\n')
     for t in tables:
         w(os.path.join(sm, 'definition', 'tables', f"{t[0]}.tmdl"), table_tmdl(t[0], t[1], t[2], t[3] if len(t) > 3 else (), **(t[4] if len(t) > 4 else {})))
     if rels:

@@ -35,7 +35,7 @@ table retail_customers
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents("C:\powerbi-portfolio\projects\03-retail-sales\data\retail_customers.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Source = Csv.Document(File.Contents(DataFolder & "\retail_customers.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    Typed = Table.TransformColumnTypes(Promoted, {{"CustomerID", Int64.Type}, {"Country", type text}, {"FirstOrder", type date}, {"CohortMonth", type date}}, "en-US")
 				in

@@ -23,7 +23,7 @@ table airports
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents("C:\powerbi-portfolio\projects\06-airline-operations\data\airports.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Source = Csv.Document(File.Contents(DataFolder & "\airports.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    Typed = Table.TransformColumnTypes(Promoted, {{"Airport", type text}, {"City", type text}, {"State", type text}}, "en-US")
 				in

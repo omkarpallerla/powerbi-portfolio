@@ -1,0 +1,5 @@
+expression DataFolder = "C:\powerbi-portfolio\projects\05-global-co2\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: b623f2ff-0fa9-4cd6-8c6d-f0c943c0883d
+
+	annotation PBI_ResultType = Text
+

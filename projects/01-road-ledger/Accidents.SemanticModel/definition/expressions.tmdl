@@ -1,6 +1,11 @@
+expression DataFolder = "C:\powerbi-portfolio\projects\01-road-ledger\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 6d0c026d-6eeb-45a1-b88d-08fc957bd3e2
+
+	annotation PBI_ResultType = Text
+
 expression archive =
 		let
-		    Source = File.Contents("C:\powerbi-portfolio\projects\01-road-ledger\data\archive.zip")
+		    Source = File.Contents(DataFolder & "\archive.zip")
 		in
 		    Source
 	lineageTag: af8b973d-2a40-4c22-9f28-88e7402ccfc5

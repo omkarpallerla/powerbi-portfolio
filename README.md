@@ -15,7 +15,7 @@ Six Power BI reports built on public data, by Omkar Pallerla. The site (`index.h
 
 Every project is saved as a Power BI Project (`.pbip`), so the model (TMDL) and report definition are plain text you can read on GitHub.
 
-1. Clone or download this repo to `C:\powerbi-portfolio`. The Power Query file paths point there. If you put it somewhere else, change the path in Power Query (Transform data > Data source settings).
+1. Clone or download this repo anywhere. Each model reads its files through one `DataFolder` parameter, set to `C:\powerbi-portfolio\projects\<project>\data` by default (West Valley uses `lake\gold`). If your copy is somewhere else, change that one value under Transform data > Edit parameters.
 2. Unzip the large files first: `projects/01-road-ledger/data/accident_data.csv.gz`, `projects/03-retail-sales/data/retail_sales.csv.gz` and `projects/06-airline-operations/data/flights.csv.gz` (7-Zip or `gzip -d`).
 3. Open the `.pbip` file in Power BI Desktop and click Refresh.
 

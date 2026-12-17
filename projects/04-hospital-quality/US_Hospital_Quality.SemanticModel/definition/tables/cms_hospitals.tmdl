@@ -153,7 +153,7 @@ table cms_hospitals
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents("C:\powerbi-portfolio\projects\04-hospital-quality\data\cms_hospitals.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Source = Csv.Document(File.Contents(DataFolder & "\cms_hospitals.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    Typed = Table.TransformColumnTypes(Promoted, {{"FacilityID", type text}, {"FacilityName", type text}, {"City", type text}, {"State", type text}, {"County", type text}, {"HospitalType", type text}, {"Ownership", type text}, {"EmergencyServices", type text}, {"BirthingFriendly", type text}, {"StarRating", Int64.Type}, {"MortBetter", Int64.Type}, {"MortWorse", Int64.Type}, {"SafetyBetter", Int64.Type}, {"SafetyWorse", Int64.Type}, {"ReadmBetter", Int64.Type}, {"ReadmWorse", Int64.Type}, {"OwnershipGroup", type text}, {"StarLabel", type text}}, "en-US")
 				in

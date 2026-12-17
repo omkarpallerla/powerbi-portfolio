@@ -1,0 +1,5 @@
+expression DataFolder = "C:\powerbi-portfolio\projects\04-hospital-quality\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 81fcf707-fb40-43c5-96d0-5916ac9c281d
+
+	annotation PBI_ResultType = Text
+

@@ -279,7 +279,7 @@ table flights
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents("C:\powerbi-portfolio\projects\06-airline-operations\data\flights.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Source = Csv.Document(File.Contents(DataFolder & "\flights.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    Typed = Table.TransformColumnTypes(Promoted, {{"FlightDate", type date}, {"Reporting_Airline", type text}, {"Origin", type text}, {"Dest", type text}, {"Hour", Int64.Type}, {"DepDelay", type number}, {"ArrDelay", type number}, {"ArrDel15", Int64.Type}, {"OnTime", Int64.Type}, {"Completed", Int64.Type}, {"Cancelled", Int64.Type}, {"CancelReason", type text}, {"Diverted", Int64.Type}, {"CarrierDelay", type number}, {"WeatherDelay", type number}, {"NASDelay", type number}, {"SecurityDelay", type number}, {"LateAircraftDelay", type number}, {"TaxiOut", type number}, {"Distance", type number}}, "en-US")
 				in

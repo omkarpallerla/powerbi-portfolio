@@ -21,6 +21,6 @@ Every US domestic flight flown by the 12 reporting airlines from July to Septemb
 
 ## Opening it
 
-Unzip `data/flights.csv.gz` (about 120 MB unzipped), then open `Airline_Operations.pbip` and click Refresh. The paths expect the repo at `C:\powerbi-portfolio`.
+Unzip `data/flights.csv.gz` (about 120 MB unzipped), then open `Airline_Operations.pbip` and click Refresh. If the repo isn't at `C:\powerbi-portfolio`, change the `DataFolder` parameter (Transform data > Edit parameters) first.
 
 Source: https://www.transtats.bts.gov/Fields.asp?gnoyr_VQ=FGJ

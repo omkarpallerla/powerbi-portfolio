@@ -1,0 +1,5 @@
+expression DataFolder = "C:\powerbi-portfolio\projects\06-airline-operations\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: ec731359-b588-482e-bd88-8e3a629d42b0
+
+	annotation PBI_ResultType = Text
+

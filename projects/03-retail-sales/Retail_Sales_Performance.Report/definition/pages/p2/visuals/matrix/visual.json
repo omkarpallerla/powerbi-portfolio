@@ -1,37 +1,18 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "matrix",
   "position": {
     "x": 20,
     "y": 456,
     "z": 0,
-    "height": 250,
-    "width": 620
+    "width": 620,
+    "height": 250
   },
   "visual": {
     "visualType": "pivotTable",
+    "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
-        "Columns": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "retail_dates"
-                    }
-                  },
-                  "Property": "Year"
-                }
-              },
-              "queryRef": "retail_dates.Year",
-              "nativeQueryRef": "Year",
-              "active": true,
-              "displayName": "Year"
-            }
-          ]
-        },
         "Rows": {
           "projections": [
             {
@@ -47,8 +28,26 @@
               },
               "queryRef": "retail_sales.Country",
               "nativeQueryRef": "Country",
-              "active": true,
               "displayName": "Country"
+            }
+          ]
+        },
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "retail_dates"
+                    }
+                  },
+                  "Property": "Year"
+                }
+              },
+              "queryRef": "retail_dates.Year",
+              "nativeQueryRef": "Year",
+              "displayName": "Year"
             }
           ]
         },
@@ -245,7 +244,6 @@
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

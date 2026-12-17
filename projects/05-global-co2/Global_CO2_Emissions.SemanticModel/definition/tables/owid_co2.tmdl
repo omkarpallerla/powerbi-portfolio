@@ -144,7 +144,7 @@ table owid_co2
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents("C:\powerbi-portfolio\projects\05-global-co2\data\owid_co2_countries.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Source = Csv.Document(File.Contents(DataFolder & "\owid_co2_countries.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    Typed = Table.TransformColumnTypes(Promoted, {{"country", type text}, {"iso_code", type text}, {"year", Int64.Type}, {"population", type number}, {"gdp", type number}, {"co2", type number}, {"co2_per_capita", type number}, {"coal_co2", type number}, {"oil_co2", type number}, {"gas_co2", type number}, {"cement_co2", type number}, {"flaring_co2", type number}, {"primary_energy_consumption", type number}, {"share_global_co2", type number}}, "en-US")
 				in

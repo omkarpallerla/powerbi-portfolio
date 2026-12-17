@@ -61,7 +61,7 @@ def table_tmdl(name, csv, cols, measures=(), date_table=False, hidden=()):
     types = ", ".join('{"%s", %s}' % (c, MTYPE[t]) for c, t, *_ in cols)
     L += [f"\tpartition {name} = m", "\t\tmode: import", "\t\tsource =",
           "\t\t\t\tlet",
-          f"\t\t\t\t    Source = Csv.Document(File.Contents(\"{path}\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+          f"\t\t\t\t    Source = Csv.Document(File.Contents(DataFolder & \"\\{csv}\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
           "\t\t\t\t    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
           f"\t\t\t\t    Typed = Table.TransformColumnTypes(Promoted, {{{types}}}, \"en-US\")",
           "\t\t\t\tin", "\t\t\t\t    Typed", ""]
@@ -76,6 +76,10 @@ def model(proj, tables, rels):
     for t in tables: ml.append(f"ref table {t[0]}")
     ml += ["", "annotation __PBI_TimeIntelligenceEnabled = 0"]
     w(os.path.join(sm, 'definition', 'model.tmdl'), "\n".join(ml) + "\n")
+    # One parameter holds the data folder, so a new clone only changes it in one place
+    w(os.path.join(sm, 'definition', 'expressions.tmdl'),
+      f'expression DataFolder = "{os.path.normpath(DATA)}" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]\n'
+      '\tannotation PBI_ResultType = Text\n')
     for t in tables:
         w(os.path.join(sm, 'definition', 'tables', f"{t[0]}.tmdl"), table_tmdl(t[0], t[1], t[2], t[3] if len(t) > 3 else (), **(t[4] if len(t) > 4 else {})))
     if rels:
@@ -246,13 +250,15 @@ model('Retail_Sales_Performance', [
 
 style(["#A63D4B", "#D99A2B", "#2E9468", "#7A5FC7", "#6C757D", "#E8B4A0"], "#A63D4B", "#FAF6F2")
 M = lambda m: f"{S}.[{m}]"
-r_p1 = [header("Retail Sales Performance", "UK online gift retailer · 1.02M real transactions · Dec 2009 to Dec 2011 · Source: UCI Machine Learning Repository (Online Retail II)"),
+# Dec 2011 holds only 9 trading days, so monthly charts stop at Nov 2011 rather than show a false drop
+FULL_MONTHS = [cat_filter("fullMonths", "retail_dates.YearMonth", ["2011-12"], exclude=True)]
+r_p1 = [header("Retail Sales Performance", "UK online gift retailer · 1.02M real transactions · Dec 2009 to Dec 2011 · Monthly charts stop at Nov 2011, as Dec 2011 has only 9 days · Source: UCI Online Retail II"),
         slicer("slYear", (900, 14, 170, 56), "retail_dates.Year", "Year"),
         slicer("slCountry", (1080, 14, 180, 56), f"{S}.Country", "Country"),
         *kpis("k", [(M("Gross Revenue"), "Gross Revenue"), (M("Last 12M Growth %"), "Last-12-Month Growth"), (M("Orders"), "Orders"),
                     (M("Customers"), "Customers"), (M("Avg Order Value"), "Avg Order Value"), (M("Return Rate %"), "Return Rate")]),
         visual("trend", "lineChart", (20, 184, 780, 260), {"Category": ["retail_dates.YearMonth"], "Y": [M("Gross Revenue"), M("Revenue PY")]},
-               "Monthly revenue vs prior year: Q4 peaks every year", sort=("retail_dates.YearMonth", "Ascending")),
+               "Monthly revenue vs prior year: Q4 peaks every year", sort=("retail_dates.YearMonth", "Ascending"), filters=FULL_MONTHS),
         visual("country", "clusteredBarChart", (812, 184, 448, 260), {"Category": [f"{S}.Country"], "Y": [M("Gross Revenue")]},
                "Revenue by country", sort=(M("Gross Revenue"), "Descending"), units=1000),
         visual("products", "tableEx", (20, 456, 620, 250), {"Values": ["retail_products.Description", M("Gross Revenue"), M("Units Sold"), M("Orders")]},
@@ -262,19 +268,19 @@ r_p1 = [header("Retail Sales Performance", "UK online gift retailer · 1.02M rea
                filters=[cat_filter("years1011", "retail_dates.Year", [2010, 2011])],
                objects={"sentimentColors": [{"properties": {"increaseFill": {"solid": {"color": lit("#2E9468")}}, "decreaseFill": {"solid": {"color": lit("#A63D4B")}},
                                                              "totalFill": {"solid": {"color": lit("#8A8F98")}}}}]})]
-r_p2 = [header("Customer Insights", "Who buys, how often, and how much they are worth · registered customers only"),
+r_p2 = [header("Customer Insights", "Who buys, how often, and how much they are worth · registered customers only · monthly charts stop at Nov 2011 (Dec 2011 has only 9 days)"),
         slicer("slYear2", (900, 14, 170, 56), "retail_dates.Year", "Year"),
         slicer("slCountry2", (1080, 14, 180, 56), f"{S}.Country", "Country"),
         *kpis("c", [(M("Customers"), "Active Customers"), (M("New Customers"), "New Customers"), (M("Repeat Customer Rate %"), "Repeat Rate"),
                     (M("Revenue per Customer"), "Revenue / Customer"), (M("Net Revenue"), "Net Revenue")]),
         visual("ribbon", "ribbonChart", (652, 456, 608, 250), {"Category": ["retail_dates.YearMonth"], "Series": [f"{S}.Country"], "Y": [M("Gross Revenue")]},
                "Top 5 markets outside the UK: monthly revenue and rank", sort=("retail_dates.YearMonth", "Ascending"),
-               filters=[cat_filter("top5", f"{S}.Country", ["EIRE", "Netherlands", "Germany", "France", "Australia"])],
+               filters=[cat_filter("top5", f"{S}.Country", ["EIRE", "Netherlands", "Germany", "France", "Australia"])] + FULL_MONTHS,
                objects={"legend": [{"properties": {"show": lit(True), "position": lit("Top")}}]}),
         visual("newc", "clusteredColumnChart", (20, 184, 620, 260), {"Category": ["retail_dates.YearMonth"], "Y": [M("Customers")]},
-               "Active customers per month", sort=("retail_dates.YearMonth", "Ascending")),
+               "Active customers per month", sort=("retail_dates.YearMonth", "Ascending"), filters=FULL_MONTHS),
         visual("roll", "lineChart", (652, 184, 608, 260), {"Category": ["retail_dates.YearMonth"], "Y": [M("Revenue Rolling 3M"), M("Revenue YTD")]},
-               "Rolling 3-month and year-to-date revenue", sort=("retail_dates.YearMonth", "Ascending")),
+               "Rolling 3-month and year-to-date revenue", sort=("retail_dates.YearMonth", "Ascending"), filters=FULL_MONTHS),
         visual("matrix", "pivotTable", (20, 456, 620, 250), {"Rows": [f"{S}.Country"], "Columns": ["retail_dates.Year"], "Values": [M("Gross Revenue")]},
                "Revenue by country and year", sort=(M("Gross Revenue"), "Descending"),
                objects={k: [{"properties": {"fontSize": lit(10)}}] for k in ("values", "columnHeaders", "rowHeaders", "total")})]
