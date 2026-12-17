@@ -27,7 +27,7 @@ button:hover{border-color:var(--accent)}
 nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:22px;height:58px;overflow-x:auto;white-space:nowrap}
 nav .wrap>*{flex:none}nav b{margin-right:auto;font-weight:800}
-@media(max-width:600px){nav a:not(:first-of-type){display:none}}
+@media(max-width:600px){nav .wrap{gap:16px}nav a{font-size:14px}nav b{margin-right:6px}}
 nav a{color:var(--mute);text-decoration:none;font-weight:500;font-size:15px}nav a:hover{color:var(--ink)}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:8px;text-decoration:none;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -140,13 +140,21 @@ table.plain thead th{padding:8px 10px;font-weight:600}table.plain td:nth-child(2
 .steps,.ticks{max-width:78ch;padding-left:22px;color:var(--ink)}.steps li,.ticks li{margin-bottom:8px}.ticks li::marker{color:var(--accent)}
 .shot{margin:18px 0 10px;max-width:900px}.shot img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;display:block}.shot figcaption{font-size:13.5px;color:var(--mute);margin-top:6px}
 .topic .links{margin-top:26px}
+.story{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 22px}
+.story div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}.story h3{font-size:15px;margin:0 0 6px}.story p{margin:0;color:var(--mute);font-size:14.5px}
+@media(max-width:900px){.story{grid-template-columns:minmax(0,1fr)}}
+.q{font-size:14px;color:var(--ink);margin-top:8px}.q b{font-weight:600}
+#experience{border-top:1px solid var(--line)}.jobs{display:grid;gap:14px;margin:20px 0 22px;max-width:880px}
+.job{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--surface)}.job h3{margin:2px 0 6px;font-size:17px}.job p{margin:0;color:var(--mute)}.job .tags{margin-top:10px}
+.when{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+@media(max-width:600px){#c-trend,#c-hour{overflow-x:auto}#c-trend svg,#c-hour svg{min-width:560px}.ax{font-size:12.5px}.val{font-size:12.5px}.lab{font-size:13px}}
 footer{padding:48px 0 64px;background:var(--surface);border-top:1px solid var(--line)}
 footer .cta{margin-top:16px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Omkar Pallerla</b><a href="#live">Live dashboard</a><a href="#work">Reports</a><a href="#skills">How I built them</a><a href="#contact">Contact</a></div></nav>
+<nav><div class="wrap"><b>Omkar Pallerla</b><a href="#live">Live dashboard</a><a href="#work">Reports</a><a href="#skills">How I built them</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div></nav>
 
 <header class="hero"><div class="wrap">
   <div class="eyebrow">Power BI developer · BI and analytics</div>
@@ -156,6 +164,7 @@ footer .cta{margin-top:16px}
     <a class="btn primary" href="#live">Try the live dashboard</a>
     <a class="btn" href="https://github.com/omkarpallerla/powerbi-portfolio">Power BI files on GitHub</a>
     <a class="btn" href="https://www.linkedin.com/in/omkar-pallerla">LinkedIn</a>
+    <a class="btn" href="https://omkarpallerla.github.io/portfolio/Omkar_Pallerla_Resume.pdf">Resume</a>
   </div>
   <div class="facts" id="facts"></div>
 </div></header>
@@ -234,22 +243,41 @@ footer .cta{margin-top:16px}
 
 <section id="detail" aria-live="polite"><div class="wrap" id="dbody"></div></section>
 
+<section id="experience"><div class="wrap">
+  <div class="eyebrow">Experience</div>
+  <h2>Where I've used Power BI at work</h2>
+  <div class="jobs">
+    <div class="job"><div class="when">Feb 2026 - now</div><h3>Research Analyst, Arizona State University</h3>
+      <p>Financial models, rolling forecasts and budget-versus-actual analysis, reported in Power BI and Tableau.</p></div>
+    <div class="job"><div class="when">Aug - Dec 2025</div><h3>Data Analyst Intern, GripLab AI</h3>
+      <p>Healthcare cost and claims analytics in Power BI, with forecasting in Excel.</p></div>
+    <div class="job"><div class="when">Feb 2021 - Nov 2024</div><h3>Business Intelligence Analyst, Onix (India)</h3>
+      <p>Built and maintained dashboards in Power BI, Tableau and Looker for enterprise clients. I built reusable data models and semantic layers that standardized KPI definitions across 20+ reports, and led a move from Excel and on-premise reporting to Google Cloud analytics that cut manual reporting effort by 50%.</p>
+      <div class="tags"><span>Power BI</span><span>Tableau</span><span>Looker</span><span>BigQuery</span><span>SQL</span></div></div>
+  </div>
+  <div class="cta"><a class="btn primary" href="https://omkarpallerla.github.io/portfolio/Omkar_Pallerla_Resume.pdf">Download my resume (PDF)</a><a class="btn" href="https://www.linkedin.com/in/omkar-pallerla">Full history on LinkedIn</a></div>
+</div></section>
+
 <footer id="contact"><div class="wrap">
   <h2>Contact</h2>
   <p class="lead" style="margin-top:10px">Happy to walk through any of these. LinkedIn is the quickest way to reach me.</p>
   <div class="cta">
     <a class="btn primary" href="https://www.linkedin.com/in/omkar-pallerla">Message me on LinkedIn</a>
     <a class="btn" href="https://github.com/omkarpallerla">GitHub</a>
+    <a class="btn" href="https://omkarpallerla.github.io/portfolio/Omkar_Pallerla_Resume.pdf">Resume</a>
     <a class="btn" href="https://omkarpallerla.github.io/portfolio/">Main portfolio</a>
   </div>
 </div></footer>
 
-<script src="topics.js"></script>
+<script src="topics.js?v=2"></script>
 <script>
 {
 const REPO = "https://github.com/omkarpallerla/powerbi-portfolio";
 const P = [
  {id:"airline-ops", title:"Airline Operations Performance", kind:"Operations",
+  story:[["Question","Where does a US airline network lose on-time performance, and what should an operations lead fix first?"],
+         ["Decisions I made","I counted on-time the way DOT does: cancelled and diverted flights are left out, and late means 15 or more minutes. Every airline and airport is compared with the network in the same months, so changing a slicer never moves the baseline. Delay minutes are grouped by cause, because a cause is something a team can act on."],
+         ["Result","Late-arriving aircraft cause 41% of delay minutes, more than the airlines' own problems. On-time rate drops from 91% before 6am to 60% by 7pm. The first thing to fix is early departures and turnaround times, not any single airport."]],
   blurb:"On-time performance for 1.8 million US domestic flights, July to September 2026. Covers cancellations, delay causes and airport rankings.",
   angle:"KPIs compared with the network average, plus an airport scorecard.",
   meta:[["1.81M","flights"],["26","DAX measures"],["2","pages"]],
@@ -280,16 +308,20 @@ RETURN IF ( NOT ISBLANK ( PM ), ( [On-Time %] - PM ) * 100 )`,
   folder:"projects/06-airline-operations", src:[["BTS On-Time Performance data","https://www.transtats.bts.gov/Fields.asp?gnoyr_VQ=FGJ"]]},
 
  {id:"west-valley", title:"West Valley Growth Lakehouse", kind:"Data engineering + Power BI",
+  story:[["Question","Is Goodyear, Arizona growing faster than its West Valley neighbours, and is housing keeping up with the population?"],
+         ["Decisions I made","I kept every raw file unchanged, with a hash log, so any number can be traced back to its source. I compare permits per 1,000 residents so small and large cities are on the same scale. I also added a row-level security role, Goodyear Viewer, that filters the city table to Goodyear. That way the same model could be shared with a team that should only see its own city."],
+         ["Result","Goodyear grew 28% from 2020 to 2025 and permitted 17.6 housing units per 1,000 residents in 2025, almost three times Phoenix (6.2). The quality checks also found 415 units where the Census monthly and annual files disagree. The report shows both figures instead of picking one."]],
   blurb:"Growth in Goodyear, Arizona compared with nearby cities. The data comes from Census and NOAA files that I load into a small data lake.",
-  angle:"Includes the Python and SQL pipeline that feeds the report.",
+  angle:"Includes the Python and SQL pipeline behind the report, and a row-level security role.",
   meta:[["31","source files"],["26","DAX measures"],["6","pages"]],
   intro:"This started as a question about one city and grew into a data engineering project. Python downloads 31 public files exactly as published and logs a hash for each one. DuckDB SQL turns them into typed Parquet and then a star schema, and quality checks run before Power BI reads anything. It's an independent analysis, not a City of Goodyear product.",
   pages:[["wv_1_overview","Goodyear overview: population, permits, units per 1,000 residents"],["wv_2_compare","West Valley comparison: growth relative to city size"],["wv_3_housing","Housing mix and construction value per unit"],["wv_4_pace","2026 pace: this year against last year, through October"],["wv_5_heat","Heat watch: days that broke from the 1991-2020 normal"],["wv_6_health","Data lake health: ingest log and quality checks"]],
   finds:[["+28%","Goodyear's population, about 97,800 in 2020 to 125,400 in 2025. Only Buckeye grew faster."],["17.6","housing units permitted per 1,000 residents in 2025, second to Surprise (19.1). Phoenix was 6.2."],["415","more units in the 2025 monthly Census files than in the annual file, all in Buckeye and Phoenix. The report shows both figures."]],
   facts:[["Data","US Census Bureau Building Permits Survey (annual and monthly place files), Census population estimates, and NOAA daily weather for Phoenix Sky Harbor, the nearest long-record station."],
          ["Pipeline","Bronze keeps raw files plus a size and hash log. Silver is parsed, typed Parquet for West Valley cities. Gold is a star schema: date, city and housing type dimensions with four fact tables."],
+         ["Security","Row-level security: the Goodyear Viewer role filters DimCity to Goodyear, and that filter flows to the permit and population tables. Weather isn't tied to a city, so it stays visible. You can test it in Power BI Desktop with Modeling > View as."],
          ["Limits","It runs on one laptop, not a cloud platform. The same layers would map to Microsoft Fabric lakehouse files and tables."]],
-  tags:["Python","DuckDB SQL","Parquet","Star schema","Data quality checks","Data lake health page"],
+  tags:["Python","DuckDB SQL","Parquet","Star schema","Row-level security","Data quality checks"],
   dax:`Units per 1,000 Residents =
 VAR yrs =
     FILTER ( VALUES ( DimDate[Year] ),
@@ -411,7 +443,7 @@ $("grid").innerHTML = P.map(p => `
       <div class="kind">${esc(p.kind)}</div>
       <h3>${esc(p.title)}</h3>
       <p>${esc(p.blurb)}</p>
-      <div class="angle">${esc(p.angle)}</div>
+      ${p.story ? `<div class="q"><b>Question:</b> ${esc(p.story[0][1])}</div>` : `<div class="angle">${esc(p.angle)}</div>`}
       <div class="meta">${p.meta.map(([n, l]) => `<span><b>${esc(n)}</b> ${esc(l)}</span>`).join("")}</div>
     </div>
   </a>`).join("");
@@ -422,6 +454,7 @@ function drawDetail(p) {
     <div class="kind" style="margin-top:22px">${esc(p.kind)}</div>
     <h2>${esc(p.title)}</h2>
     <p class="intro">${esc(p.intro)}</p>
+    ${p.story ? `<div class="story">${p.story.map(([h, t]) => `<div><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join("")}</div>` : ""}
     <div class="gallery" id="gal" tabindex="0" aria-label="Report pages">${p.pages.map(([f, c], i) =>
       `<figure><img src="${img(f)}" alt="${esc(p.title)}: ${esc(c)}" width="1164" height="656" loading="${i ? "lazy" : "eager"}"></figure>`).join("")}</div>
     <div class="gnav">
@@ -473,6 +506,6 @@ addEventListener("hashchange", show);
 show();
 }
 </script>
-<script src="ops.js" defer></script>
+<script src="ops.js?v=2" defer></script>
 </body>
 </html>

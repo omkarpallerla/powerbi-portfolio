@@ -115,6 +115,7 @@ RETURN
     <li>All relationships are one-to-many and filter in one direction. None of the six models uses a two-way filter.</li>
     <li>The four reports that work with dates have their own date table, marked as a date table, so time intelligence behaves.</li>
     <li>In the Airline and Retail models, keys and helper columns are hidden, so only fields that make sense on a visual show up.</li>
+    <li>West Valley has a row-level security role, Goodyear Viewer, that filters DimCity to Goodyear. The filter flows through the relationships to the permit and population tables.</li>
     <li>Hospital Quality and Global CO2 are single tables on purpose. Each row is already one hospital or one country-year, so splitting them would add joins without adding anything.</li>
   </ul>
   <div class="links">${link("#airline-ops", "Airline Operations")}${link("#retail", "Retail Sales")}${link("#west-valley", "West Valley Growth")}</div>`},

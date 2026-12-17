@@ -136,13 +136,14 @@ function hbars(el, bars, active, onPick, label) {
 function cols(el, hs) {
   const w = 640, h = 220, L = 44, T = 12, B = 190, s = svg(el, w, h), y = yScale(0, 1, T, B);
   grid(s, y, [0, 0.25, 0.5, 0.75, 1], L, w - 6, v => Math.round(v * 100) + "%");
-  const slot = (w - L - 6) / 24;
-  hs.forEach(b => {
-    const xx = L + b.h * slot, g = add(s, "g", {class: "bar"});
+  hs = hs.filter(b => b.n > 0).sort((p, q) => p.h - q.h);
+  const slot = (w - L - 6) / Math.max(1, hs.length);
+  hs.forEach((b, i) => {
+    const xx = L + i * slot, g = add(s, "g", {class: "bar"});
     add(g, "rect", {x: xx, y: T, width: slot, height: B - T, fill: "transparent"});
     add(g, "rect", {x: xx + 2, y: y(b.v), width: slot - 4, height: B - y(b.v), rx: 3, class: "mk"});
     if (b.h % 3 === 0) add(s, "text", {x: xx + slot / 2, y: B + 18, class: "ax", "text-anchor": "middle"}, b.h === 0 ? "<6a" : b.h < 12 ? b.h + "a" : b.h === 12 ? "12p" : (b.h - 12) + "p");
-    g.addEventListener("pointermove", e => showTip(e, `<b>${b.h === 0 ? "Before 6:00" : b.h + ":00–" + b.h + ":59"} departures</b><br>On time: ${pct(b.v)}<br>${num(b.n)} completed flights`));
+    g.addEventListener("pointermove", e => showTip(e, `<b>${b.h === 0 ? "Before 6:00" : b.h + ":00-" + b.h + ":59"} departures</b><br>On time: ${pct(b.v)}<br>${num(b.n)} completed flights`));
     g.addEventListener("pointerleave", hideTip);
   });
 }
