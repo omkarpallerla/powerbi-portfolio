@@ -1,16 +1,15 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "canc",
   "position": {
     "x": 812,
     "y": 456,
     "z": 0,
-    "width": 448,
-    "height": 250
+    "height": 250,
+    "width": 448
   },
   "visual": {
     "visualType": "clusteredBarChart",
-    "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
         "Category": {
@@ -28,6 +27,7 @@
               },
               "queryRef": "flights.CancelReason",
               "nativeQueryRef": "CancelReason",
+              "active": true,
               "displayName": "Cancellation reason"
             }
           ]
@@ -193,6 +193,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

@@ -1,37 +1,17 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "bridge",
   "position": {
     "x": 652,
     "y": 456,
     "z": 0,
-    "width": 608,
-    "height": 250
+    "height": 250,
+    "width": 608
   },
   "visual": {
     "visualType": "waterfallChart",
-    "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "retail_dates"
-                    }
-                  },
-                  "Property": "Year"
-                }
-              },
-              "queryRef": "retail_dates.Year",
-              "nativeQueryRef": "Year",
-              "displayName": "Year"
-            }
-          ]
-        },
         "Breakdown": {
           "projections": [
             {
@@ -48,6 +28,26 @@
               "queryRef": "retail_sales.Country",
               "nativeQueryRef": "Country",
               "displayName": "Country"
+            }
+          ]
+        },
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "retail_dates"
+                    }
+                  },
+                  "Property": "Year"
+                }
+              },
+              "queryRef": "retail_dates.Year",
+              "nativeQueryRef": "Year",
+              "active": true,
+              "displayName": "Year"
             }
           ]
         },
@@ -258,7 +258,8 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   },
   "filterConfig": {
     "filters": [

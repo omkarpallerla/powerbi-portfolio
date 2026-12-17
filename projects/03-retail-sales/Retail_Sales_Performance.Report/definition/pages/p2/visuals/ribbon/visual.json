@@ -1,16 +1,15 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "ribbon",
   "position": {
     "x": 652,
     "y": 456,
     "z": 0,
-    "width": 608,
-    "height": 250
+    "height": 250,
+    "width": 608
   },
   "visual": {
     "visualType": "ribbonChart",
-    "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
         "Category": {
@@ -28,6 +27,7 @@
               },
               "queryRef": "retail_dates.YearMonth",
               "nativeQueryRef": "YearMonth",
+              "active": true,
               "displayName": "Month"
             }
           ]
@@ -212,7 +212,8 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   },
   "filterConfig": {
     "filters": [

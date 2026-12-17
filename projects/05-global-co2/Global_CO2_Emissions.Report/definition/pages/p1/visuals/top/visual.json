@@ -1,16 +1,15 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "top",
   "position": {
     "x": 652,
     "y": 184,
     "z": 0,
-    "width": 608,
-    "height": 522
+    "height": 522,
+    "width": 608
   },
   "visual": {
     "visualType": "clusteredBarChart",
-    "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
         "Category": {
@@ -28,6 +27,7 @@
               },
               "queryRef": "owid_co2.country",
               "nativeQueryRef": "country",
+              "active": true,
               "displayName": "Country"
             }
           ]
@@ -217,6 +217,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

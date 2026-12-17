@@ -1,37 +1,17 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "matrix",
   "position": {
     "x": 20,
     "y": 456,
     "z": 0,
-    "width": 620,
-    "height": 250
+    "height": 250,
+    "width": 620
   },
   "visual": {
     "visualType": "pivotTable",
-    "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
-        "Rows": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "retail_sales"
-                    }
-                  },
-                  "Property": "Country"
-                }
-              },
-              "queryRef": "retail_sales.Country",
-              "nativeQueryRef": "Country",
-              "displayName": "Country"
-            }
-          ]
-        },
         "Columns": {
           "projections": [
             {
@@ -47,7 +27,28 @@
               },
               "queryRef": "retail_dates.Year",
               "nativeQueryRef": "Year",
+              "active": true,
               "displayName": "Year"
+            }
+          ]
+        },
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "retail_sales"
+                    }
+                  },
+                  "Property": "Country"
+                }
+              },
+              "queryRef": "retail_sales.Country",
+              "nativeQueryRef": "Country",
+              "active": true,
+              "displayName": "Country"
             }
           ]
         },
@@ -244,6 +245,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "k0",
   "position": {
-    "x": 20.0,
+    "x": 20,
     "y": 78,
     "z": 0,
     "width": 238.4,
@@ -100,7 +100,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'CO\u2082 Latest Year (Mt)'"
+                  "Value": "'CO₂ Latest Year (Mt)'"
                 }
               }
             }

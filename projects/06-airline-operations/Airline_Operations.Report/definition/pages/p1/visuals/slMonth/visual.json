@@ -1,16 +1,15 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "slMonth",
   "position": {
     "x": 900,
     "y": 14,
     "z": 0,
-    "width": 170,
-    "height": 56
+    "height": 56,
+    "width": 170
   },
   "visual": {
     "visualType": "slicer",
-    "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
         "Values": {
@@ -28,6 +27,7 @@
               },
               "queryRef": "dates.Month",
               "nativeQueryRef": "Month",
+              "active": true,
               "displayName": "Month"
             }
           ]
@@ -163,6 +163,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

@@ -87,7 +87,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tonnes CO\u2082 per Person'"
+                  "Value": "'Tonnes CO₂ per Person'"
                 }
               }
             }

@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Global CO\u2082 Emissions 1990-2025",
+                    "value": "Global CO₂ Emissions 1990-2025",
                     "textStyle": {
                       "fontSize": "18pt",
                       "fontWeight": "bold",
@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Fossil-fuel & industry CO\u2082 for 223 countries \u00b7 Source: Our World in Data / Global Carbon Project (latest year preliminary)",
+                    "value": "Fossil-fuel & industry CO₂ for 223 countries · Source: Our World in Data / Global Carbon Project (latest year preliminary)",
                     "textStyle": {
                       "fontSize": "9pt",
                       "fontWeight": "normal",

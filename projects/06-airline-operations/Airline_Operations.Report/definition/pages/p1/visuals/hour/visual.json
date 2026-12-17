@@ -1,16 +1,15 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "hour",
   "position": {
     "x": 20,
     "y": 456,
     "z": 0,
-    "width": 780,
-    "height": 250
+    "height": 250,
+    "width": 780
   },
   "visual": {
     "visualType": "clusteredColumnChart",
-    "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
         "Category": {
@@ -28,6 +27,7 @@
               },
               "queryRef": "flights.Departure Hour",
               "nativeQueryRef": "Departure Hour",
+              "active": true,
               "displayName": "Departure Hour"
             }
           ]
@@ -193,6 +193,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

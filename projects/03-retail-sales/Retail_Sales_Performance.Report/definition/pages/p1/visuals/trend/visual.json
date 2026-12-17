@@ -1,16 +1,15 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "trend",
   "position": {
     "x": 20,
     "y": 184,
     "z": 0,
-    "width": 780,
-    "height": 260
+    "height": 260,
+    "width": 780
   },
   "visual": {
     "visualType": "lineChart",
-    "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
         "Category": {
@@ -28,6 +27,7 @@
               },
               "queryRef": "retail_dates.YearMonth",
               "nativeQueryRef": "YearMonth",
+              "active": true,
               "displayName": "Month"
             }
           ]
@@ -185,6 +185,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

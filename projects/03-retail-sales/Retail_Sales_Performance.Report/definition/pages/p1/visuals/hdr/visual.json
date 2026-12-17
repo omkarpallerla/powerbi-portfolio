@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "UK online gift retailer \u00b7 1.02M real transactions \u00b7 Dec 2009 to Dec 2011 \u00b7 Source: UCI Machine Learning Repository (Online Retail II)",
+                    "value": "UK online gift retailer · 1.02M real transactions · Dec 2009 to Dec 2011 · Source: UCI Machine Learning Repository (Online Retail II)",
                     "textStyle": {
                       "fontSize": "9pt",
                       "fontWeight": "normal",

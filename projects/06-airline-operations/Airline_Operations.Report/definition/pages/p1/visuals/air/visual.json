@@ -1,16 +1,15 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "air",
   "position": {
     "x": 812,
     "y": 184,
     "z": 0,
-    "width": 448,
-    "height": 260
+    "height": 260,
+    "width": 448
   },
   "visual": {
     "visualType": "clusteredBarChart",
-    "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
         "Category": {
@@ -28,6 +27,7 @@
               },
               "queryRef": "airlines.Airline",
               "nativeQueryRef": "Airline",
+              "active": true,
               "displayName": "Airline"
             }
           ]
@@ -193,6 +193,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }
