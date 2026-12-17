@@ -79,15 +79,12 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E4572E'"
+                      "Value": "'#17A398'"
                     }
                   }
                 }
               }
             }
-          },
-          "selector": {
-            "id": "default"
           }
         }
       ]
@@ -107,6 +104,26 @@
               "expr": {
                 "Literal": {
                   "Value": "'The ten busiest districts'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'The ten districts with the most accidents'"
                 }
               }
             }

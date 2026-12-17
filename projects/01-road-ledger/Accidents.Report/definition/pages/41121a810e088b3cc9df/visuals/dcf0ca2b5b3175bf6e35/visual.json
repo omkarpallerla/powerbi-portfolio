@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "_Measures.Risk x Fog",
-              "nativeQueryRef": "Risk x Fog"
+              "nativeQueryRef": "Risk x Fog",
+              "displayName": "Fog vs average"
             }
           ]
         }

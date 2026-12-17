@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "_Measures.Risk x Motorcycle",
-              "nativeQueryRef": "Risk x Motorcycle"
+              "nativeQueryRef": "Risk x Motorcycle",
+              "displayName": "Motorcycles vs average"
             }
           ]
         }

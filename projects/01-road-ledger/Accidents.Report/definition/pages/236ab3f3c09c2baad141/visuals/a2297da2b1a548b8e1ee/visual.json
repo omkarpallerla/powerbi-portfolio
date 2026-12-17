@@ -78,15 +78,42 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E4572E'"
+                      "Value": "'#17A398'"
                     }
                   }
                 }
               }
             }
-          },
-          "selector": {
-            "id": "default"
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "strokeColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#17A398'"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       ]
@@ -106,6 +133,26 @@
               "expr": {
                 "Literal": {
                   "Value": "'The pulse of the year: accidents by month'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Accidents per month'"
                 }
               }
             }

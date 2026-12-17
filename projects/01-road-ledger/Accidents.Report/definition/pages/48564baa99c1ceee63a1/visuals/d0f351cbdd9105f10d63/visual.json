@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "d0f351cbdd9105f10d63",
   "position": {
-    "x": 1321.8237082066869,
-    "y": 318.05471124620061,
+    "x": 60,
+    "y": 330,
     "z": 11,
-    "height": 330,
-    "width": 540,
+    "height": 340,
+    "width": 1800,
     "tabOrder": 11
   },
   "visual": {
@@ -78,15 +78,42 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E4572E'"
+                      "Value": "'#17A398'"
                     }
                   }
                 }
               }
             }
-          },
-          "selector": {
-            "id": "default"
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "strokeColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#17A398'"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       ]
@@ -106,6 +133,26 @@
               "expr": {
                 "Literal": {
                   "Value": "'Accidents over time'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Accidents per month'"
                 }
               }
             }

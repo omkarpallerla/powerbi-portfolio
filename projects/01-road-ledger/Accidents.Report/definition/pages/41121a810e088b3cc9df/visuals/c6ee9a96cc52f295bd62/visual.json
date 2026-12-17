@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "_Measures.Risk x Frost or Ice",
-              "nativeQueryRef": "Risk x Frost or Ice"
+              "nativeQueryRef": "Risk x Frost or Ice",
+              "displayName": "Frost or ice vs average"
             }
           ]
         }

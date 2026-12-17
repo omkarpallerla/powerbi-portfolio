@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Light, weather, surface and what makes a crash deadly",
+                    "value": "What makes a crash deadly. Cards compare the fatal rate with the average crash (1.0x).",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "13pt",

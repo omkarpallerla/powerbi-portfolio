@@ -156,9 +156,9 @@ RETURN
     <li>Headline numbers along the top, with one comparison card (vs network) so the numbers have context.</li>
     <li>Slicers in the same top-right spot on every page, and only the ones that matter: month and airline.</li>
     <li>Chart titles that say what the chart shows, for example "delays stack up through the day", instead of only "On-time % by hour".</li>
-    <li>Single-measure charts use one colour, so colour only appears when it means something, like the delay causes.</li>
+    <li>Single-measure charts use one colour, so colour only appears when it means something, like the delay causes. In the Road Ledger, teal charts count accidents and orange charts show how deadly they are.</li>
   </ul>
-  <figure class="shot"><img src="assets/acc_5_takeaways.png" alt="Road Ledger takeaways page" loading="lazy" width="1374" height="774"><figcaption>The Road Ledger, takeaways page</figcaption></figure>
+  <figure class="shot"><img src="assets/acc_5_takeaways.png" alt="Road Ledger takeaways page" loading="lazy" width="1376" height="774"><figcaption>The Road Ledger, takeaways page</figcaption></figure>
   <ul class="ticks">
     <li>A last page that turns the charts into findings, each with a suggested action.</li>
     <li>Problems in the data written on the page. Here, records drop after 2022, and the page says so, so the falling line isn't read as roads getting safer.</li>

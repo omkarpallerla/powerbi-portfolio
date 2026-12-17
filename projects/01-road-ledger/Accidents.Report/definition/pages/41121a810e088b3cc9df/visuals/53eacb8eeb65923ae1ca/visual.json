@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "53eacb8eeb65923ae1ca",
   "position": {
     "x": 1220,
@@ -10,10 +10,10 @@
     "tabOrder": 17
   },
   "visual": {
-    "visualType": "treemap",
+    "visualType": "clusteredBarChart",
     "query": {
       "queryState": {
-        "Group": {
+        "Category": {
           "projections": [
             {
               "field": {
@@ -23,16 +23,16 @@
                       "Entity": "accident_data"
                     }
                   },
-                  "Property": "Vehicle_Type"
+                  "Property": "Vehicle Group"
                 }
               },
-              "queryRef": "accident_data.Vehicle_Type",
-              "nativeQueryRef": "Vehicle_Type",
+              "queryRef": "accident_data.Vehicle Group",
+              "nativeQueryRef": "Vehicle Group",
               "active": true
             }
           ]
         },
-        "Values": {
+        "Y": {
           "projections": [
             {
               "field": {
@@ -42,15 +42,47 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Total Accidents"
+                  "Property": "Fatal Accident %"
                 }
               },
-              "queryRef": "_Measures.Total Accidents",
-              "nativeQueryRef": "Total Accidents"
+              "queryRef": "_Measures.Fatal Accident %",
+              "nativeQueryRef": "Fatal Accident %"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Measures"
+                  }
+                },
+                "Property": "Fatal Accident %"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
       }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [
@@ -66,7 +98,27 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Who is involved: vehicle types'"
+                  "Value": "'Fatal rate by vehicle type'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Fatal accidents as a share of all accidents'"
                 }
               }
             }

@@ -124,17 +124,37 @@ table accident_data
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Vehicle_Type rolled up into six groups, so charts stay readable
+	column 'Vehicle Group'
+		dataType: string
+		lineageTag: 55ea44be-0c53-436c-8601-ebbb4bc3921f
+		summarizeBy: none
+		sourceColumn: Vehicle Group
+
+		annotation SummarizationSetBy = Automatic
+
 	partition accident_data = m
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents("C:\powerbi-portfolio\projects\01-road-ledger\data\accident_data.csv"),[Delimiter=",", Columns=14, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    Source = Csv.Document(File.Contents("C:\powerbi-portfolio\projects\01-road-ledger\data\accident_data.csv"),[Delimiter=",", Columns=14, Encoding=1252, QuoteStyle=QuoteStyle.Csv]),
 				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Index", type text}, {"Accident_Severity", type text}, {"Accident Date", type text}, {"Latitude", type number}, {"Light_Conditions", type text}, {"District Area", type text}, {"Longitude", type number}, {"Number_of_Casualties", Int64.Type}, {"Number_of_Vehicles", Int64.Type}, {"Road_Surface_Conditions", type text}, {"Road_Type", type text}, {"Urban_or_Rural_Area", type text}, {"Weather_Conditions", type text}, {"Vehicle_Type", type text}}),
+				    // A few rows have "NA" for coordinates; treat them as blank so the number conversion doesn't error
+				    #"NA as blank" = Table.ReplaceValue(#"Promoted Headers", "NA", "", Replacer.ReplaceValue, {"Latitude", "Longitude"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"NA as blank",{{"Index", type text}, {"Accident_Severity", type text}, {"Accident Date", type text}, {"Latitude", type number}, {"Light_Conditions", type text}, {"District Area", type text}, {"Longitude", type number}, {"Number_of_Casualties", Int64.Type}, {"Number_of_Vehicles", Int64.Type}, {"Road_Surface_Conditions", type text}, {"Road_Type", type text}, {"Urban_or_Rural_Area", type text}, {"Weather_Conditions", type text}, {"Vehicle_Type", type text}}),
 				    // The source has only about 3,000 rows a year after 2022, so the report covers 2019 to 2022
-				    #"Kept 2019-2022" = Table.SelectRows(#"Changed Type", each Number.FromText(Text.End([Accident Date], 4)) <= 2022)
+				    #"Kept 2019-2022" = Table.SelectRows(#"Changed Type", each Number.FromText(Text.End([Accident Date], 4)) <= 2022),
+				    // Blank, "Unallocated" and "Data missing" values get one honest label instead of showing as (Blank)
+				    #"Labelled missing" = Table.TransformColumns(#"Kept 2019-2022", List.Transform({"Road_Surface_Conditions", "Road_Type", "Urban_or_Rural_Area", "Weather_Conditions", "Vehicle_Type"}, (c) => {c, each if _ = null or Text.Trim(_) = "" or _ = "Unallocated" or _ = "Data missing or out of range" then "Not recorded" else _, type text})),
+				    #"Vehicle group" = Table.AddColumn(#"Labelled missing", "Vehicle Group", each
+				        if Text.StartsWith([Vehicle_Type], "Motorcycle") then "Motorcycle"
+				        else if [Vehicle_Type] = "Car" then "Car"
+				        else if Text.StartsWith([Vehicle_Type], "Van") or Text.StartsWith([Vehicle_Type], "Goods") then "Van or goods vehicle"
+				        else if Text.StartsWith([Vehicle_Type], "Bus") or Text.StartsWith([Vehicle_Type], "Minibus") then "Bus, coach or minibus"
+				        else if Text.StartsWith([Vehicle_Type], "Taxi") then "Taxi or private hire"
+				        else "Other or not recorded", type text)
 				in
-				    #"Kept 2019-2022"
+				    #"Vehicle group"
 
 	annotation PBI_ResultType = Table
 

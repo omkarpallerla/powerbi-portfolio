@@ -3,10 +3,10 @@
   "name": "f13c94d83a1fa2e03f10",
   "position": {
     "x": 60,
-    "y": 520,
+    "y": 180,
     "z": 9,
-    "height": 130,
-    "width": 820,
+    "height": 120,
+    "width": 1200,
     "tabOrder": 9
   },
   "visual": {
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Every line in this ledger is a journey that went wrong. Follow it from the first page to the last and see when, where and why.",
+                    "value": "660,679 accidents on UK roads from 2019 to 2022. The next three pages look at when, where and why they happen. The last page lists what I would do about it.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "17pt",

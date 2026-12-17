@@ -78,15 +78,12 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F2B134'"
+                      "Value": "'#17A398'"
                     }
                   }
                 }
               }
             }
-          },
-          "selector": {
-            "id": "default"
           }
         }
       ]
@@ -106,6 +103,26 @@
               "expr": {
                 "Literal": {
                   "Value": "'The rhythm of the week'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Accidents by day of the week'"
                 }
               }
             }
