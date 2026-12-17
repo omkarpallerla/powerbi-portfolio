@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power BI Portfolio</title>
+<meta name="claude:search" content="An interactive Power BI portfolio with five report projects on public data: UK road accidents, Arizona West Valley housing growth, retail sales, US hospital quality and global CO2 emissions. Filter projects by topic, open one to page through its report screenshots, read the findings, data model notes and DAX. Dark navy case-study site with large dashboard galleries.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;800&family=Red+Hat+Text:wght@400;500;700&family=Red+Hat+Mono&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--band:#111c45;--card:#16224f;--card2:#1c2a5e;--ink:#eef1fb;--mute:#aab3d6;--line:#26336a;--teal:#4fc1c6;--yel:#f7e463;--red:#e8452c;--blue:#3b4fd8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:800}
+h3{font-size:17px;font-weight:800;margin-bottom:6px}
+a{color:var(--teal)}p{margin:0 0 12px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer}
+button:hover{border-color:var(--teal)}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+button[aria-pressed=true]{background:var(--teal);color:#061024;border-color:var(--teal);font-weight:700}
+nav{position:sticky;top:0;z-index:5;background:rgba(11,20,51,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:22px;align-items:center;height:56px;white-space:nowrap}
+nav b{font-family:"Red Hat Display";font-weight:800;margin-right:auto}
+nav a{color:var(--mute);text-decoration:none;font-weight:500}nav a:hover{color:var(--ink)}
+@media(max-width:900px){nav{position:static}}
+.hero{padding:52px 0 36px;background:linear-gradient(180deg,var(--bg),var(--band))}
+.hero .lead{font-size:19px;color:var(--mute);max-width:64ch;margin:18px 0 28px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stat{border-left:3px solid var(--teal);padding:4px 0 4px 14px}
+.stat strong{display:block;font:800 clamp(26px,3.2vw,36px)/1.1 "Red Hat Display"}
+.stat span{color:var(--mute);font-size:14px}
+.stat:nth-child(2){border-color:var(--yel)}.stat:nth-child(3){border-color:var(--red)}.stat:nth-child(4){border-color:var(--blue)}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:34px 0 22px}
+.tools input{flex:1 1 220px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:18px;padding-bottom:60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;text-align:left;padding:0;border-radius:12px;min-height:0}
+.card:hover{border-color:var(--teal);transform:translateY(-2px)}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;display:block;background:#fff}
+.card .body{padding:16px 18px 18px;display:grid;gap:8px}
+.card .kind{color:var(--teal);font-size:14px;font-weight:700}
+.card h3{font-size:21px;margin:0}
+.card p{color:var(--mute);font-size:15px;margin:0}
+.card .meta{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--ink)}
+.card .meta b{color:var(--yel);font-family:"Red Hat Display"}
+.mine{font-size:12.5px;border:1px solid var(--yel);color:var(--yel);border-radius:999px;padding:1px 9px;margin-left:8px;vertical-align:2px;font-weight:500}
+.empty{color:var(--mute);padding:30px 0}
+#detail{display:none;padding:34px 0 70px;background:var(--band);border-top:1px solid var(--line)}
+#detail.on{display:block}
+.back{margin-bottom:22px}
+.intro{color:var(--mute);font-size:18px;max-width:72ch;margin:14px 0 24px}
+.gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;scrollbar-width:thin}
+.gallery figure{flex:0 0 100%;scroll-snap-align:start;margin:0}
+.gallery img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line);background:#fff;box-shadow:0 18px 50px rgba(0,0,0,.4)}
+.gnav{display:flex;align-items:center;gap:10px;margin:14px 0 6px;flex-wrap:wrap}
+.gnav .cap{color:var(--mute);font-size:15px;margin-right:auto}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots button{min-height:36px;padding:0 12px;font-size:14px}
+.findings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:28px 0}
+@media(max-width:800px){.findings{grid-template-columns:minmax(0,1fr)}}
+.find{background:var(--card);border-radius:10px;padding:18px 20px}
+.find strong{display:block;font:800 28px/1.1 "Red Hat Display";color:var(--yel);margin-bottom:6px}
+.find span{color:var(--mute);font-size:15px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+.facts{display:grid;gap:16px}.facts p{color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13.5px;border:1px solid var(--line);border-radius:999px;padding:3px 11px}
+.code{background:#070d24;border:1px solid var(--line);border-radius:10px;overflow:hidden;align-self:start}
+.code header{display:flex;justify-content:space-between;align-items:center;padding:8px 8px 8px 16px;border-bottom:1px solid var(--line);color:var(--mute);font-size:14px}
+.code pre{margin:0;padding:16px;font:13.5px/1.55 "Red Hat Mono",ui-monospace,monospace;color:#d6dcf5;white-space:pre}
+.code header button{border-radius:8px}
+.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink);background:var(--card)}
+.links a:hover{border-color:var(--teal)}
+footer{padding:40px 0 60px;color:var(--mute);font-size:15px;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.card{transition:transform .15s,border-color .15s}
+</style>
+</head>
+<body>
+<nav><div class="wrap scroll"><b>Power BI Portfolio</b><a href="#projects">Projects</a><a href="#about">How I work</a></div></nav>
+
+<header class="hero"><div class="wrap">
+  <h1>Five Power BI reports built on real public data</h1>
+  <p class="lead">Road safety, city growth, retail, hospital quality and emissions. Every report here starts from a public dataset, goes through cleaning and modelling, and ends with a few findings I'd be comfortable defending in a meeting. Pick a project to page through the report.</p>
+  <div class="stats" id="stats"></div>
+</div></header>
+
+<main id="projects"><div class="wrap">
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search projects, skills or data" aria-label="Search projects">
+    <div class="tags" id="chips" role="group" aria-label="Filter by topic"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></main>
+
+<section id="detail" aria-live="polite"><div class="wrap" id="dbody"></div></section>
+
+<footer id="about"><div class="wrap">
+  <h3 style="color:var(--ink)">How I work</h3>
+  <p>I prepare data in Power Query, or in Python and SQL when the file is too big or messy for Power Query to handle well. I model it as a star schema where the data allows, write DAX measures instead of relying on implicit sums, and save reports in the PBIP format so the model and report live in Git as readable text.</p>
+  <p>Each project folder in the GitHub repo has the Power BI project files, the data or a script to get it, and a README.</p>
+</div></footer>
+
+<script>
+{
+const REPO = "https://github.com/omkarpallerla/powerbi-portfolio";
+
+const P = [
+ {id:"road-ledger", mine:true, title:"The Road Ledger", kind:"Public safety", topics:["Public sector","Storytelling"],
+  blurb:"Seven years of UK road accidents told as a five-chapter story: when, where and why crashes happen, and what makes one fatal.",
+  meta:[["661K","accidents"],["121","DAX measures"],["5","pages"]],
+  intro:"I wanted this one to read like a short book, not a wall of charts. The cover sets up the numbers, three chapters answer when, where and why, and the last page lists what I'd actually do about it. Every chart responds to the slicers on its page, and the chapter tabs work like a table of contents.",
+  pages:[["acc_1_cover","Cover: headline numbers and the monthly trend"],["acc_2_when","When: day of week, month, and a weekday-by-month heat grid"],["acc_3_where","Where: top districts, road types, urban vs rural"],["acc_4_why","Why: light, weather and road surface against fatality rate"],["acc_5_takeaways","Takeaways: five findings, each with a suggested action"]],
+  finds:[["1.8x","A rural crash is 1.8 times as likely to be fatal as an urban one, even though Birmingham tops the district table."],["1.6x","After dark, an accident is 1.6 times as likely to be fatal as the overall average."],["74%","of accidents happen on single carriageways. Saturday is the busiest day and November the worst month."]],
+  facts:[["Data","670,678 accident records from a public UK road accident dataset (Kaggle download), one row per accident with severity, date, location, light, weather, surface and vehicle type."],
+         ["Model","One accident table, a dedicated Calendar table and a separate measures table holding all 121 measures, grouped by theme: severity, time intelligence, conditions, urban vs rural."],
+         ["Something I'd flag","Records drop off sharply after 2022. I call that out on the takeaways page rather than letting the trend line suggest roads suddenly got safer."]],
+  tags:["Data storytelling","Custom theme","Time intelligence (YTD, PYTD, MoM, rolling 12M)","KSI metrics","TOPN"],
+  dax:`Fatal % Rural =
+DIVIDE (
+    CALCULATE ( [Fatal Accidents],
+        KEEPFILTERS ( accident_data[Urban_or_Rural_Area] = "Rural" ) ),
+    [Rural Accidents] )
+
+Accidents YTD vs PYTD % =
+DIVIDE ( [Accidents YTD] - [Accidents PYTD], [Accidents PYTD] )
+
+Accidents 30D Moving Avg =
+DIVIDE (
+    CALCULATE ( [Total Accidents],
+        DATESINPERIOD ( 'Calendar'[Date], MAX ( 'Calendar'[Date] ), -30, DAY ) ),
+    30 )
+
+Top District =
+CONCATENATEX (
+    TOPN ( 1, VALUES ( accident_data[District Area] ), [Total Accidents], DESC ),
+    accident_data[District Area], ", " )`,
+  folder:"projects/01-road-ledger", src:[]},
+
+ {id:"west-valley", mine:true, title:"West Valley Growth Lakehouse", kind:"City growth and data engineering", topics:["Public sector","Data engineering"],
+  blurb:"How fast Goodyear, Arizona is growing next to its neighbours, built on a small bronze-silver-gold data lake from Census and NOAA files.",
+  meta:[["31","source files"],["26","DAX measures"],["6","pages"]],
+  intro:"This started as a question about one city and turned into a data engineering project. Python downloads 31 public files exactly as published and logs a hash for each one. DuckDB SQL turns them into typed Parquet and then a star schema, and quality checks run before Power BI reads anything. An independent analysis, not a City of Goodyear product.",
+  pages:[["wv_1_overview","Goodyear overview: population, permits, units per 1,000 residents"],["wv_2_compare","West Valley comparison: growth relative to city size"],["wv_3_housing","Housing mix and construction value per unit"],["wv_4_pace","2026 pace: this year against last year, through October"],["wv_5_heat","Heat watch: days that broke from the 1991-2020 normal"],["wv_6_health","Data lake health: ingest log and quality checks"]],
+  finds:[["+28%","Goodyear's population, about 97,800 in 2020 to 125,400 in 2025. Only Buckeye grew faster."],["17.6","housing units permitted per 1,000 residents in 2025, second to Surprise (19.1). Phoenix was 6.2."],["415","more units in the 2025 monthly Census files than in the annual file, all in Buckeye and Phoenix. I show the gap rather than hide it."]],
+  facts:[["Data","US Census Bureau Building Permits Survey (annual and monthly place files), Census population estimates, and NOAA daily weather for Phoenix Sky Harbor, the nearest long-record station."],
+         ["Pipeline","Bronze keeps raw files plus a size and hash log. Silver is parsed, typed Parquet for West Valley cities. Gold is a star schema: date, city and housing type dimensions with four fact tables."],
+         ["Honest limits","It's a local lakehouse on one laptop, not a cloud platform. The same layers would map to Microsoft Fabric lakehouse files and tables."]],
+  tags:["Python","DuckDB SQL","Parquet","Star schema","Data quality checks","Per-capita DAX"],
+  dax:`Units per 1,000 Residents =
+VAR yrs =
+    FILTER ( VALUES ( DimDate[Year] ),
+        NOT ISBLANK ( CALCULATE ( SUM ( FactPopulation[Estimate] ) ) )
+            && NOT ISBLANK ( [Annual Units] ) )
+RETURN
+    DIVIDE ( SUMX ( yrs, [Annual Units] ),
+             SUMX ( yrs, CALCULATE ( SUM ( FactPopulation[Estimate] ) ) ) ) * 1000
+
+YTD Change % =
+DIVIDE ( [YTD Units] - [Prior YTD Units], [Prior YTD Units] )
+
+Multifamily Share % =
+DIVIDE (
+    CALCULATE ( [Annual Units], DimHousingType[HousingGroup] = "Multifamily" ) + 0,
+    [Annual Units] )`,
+  folder:"projects/02-west-valley-growth", src:[["Census Building Permits Survey","https://www.census.gov/construction/bps/"],["NOAA daily weather (GHCN)","https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily"]]},
+
+ {id:"retail", title:"Retail Sales Performance", kind:"Retail", topics:["Business"],
+  blurb:"Two years of real invoices from a UK online gift shop: where the revenue comes from, how seasonal it is, and how loyal customers are.",
+  meta:[["1.02M","transactions"],["17","DAX measures"],["2","pages"]],
+  intro:"The shop sells mostly to wholesalers, so the numbers swing hard with the gift season. I built a star schema around the invoice lines and spent most of the DAX effort on comparisons that stay honest when the prior period is incomplete.",
+  pages:[["retail1","Executive overview: KPIs, monthly trend vs prior year, countries, products"]],
+  finds:[["44.5%","of 2010 revenue came in September to December. November was the top month in both years."],["+4.5%","growth over the last 12 months against the 12 before. A plain year-over-year number said +93%, which was wrong."],["72.4%","of registered customers ordered more than once. Ireland, the Netherlands and Germany are the biggest markets after the UK."]],
+  facts:[["Data","Online Retail II from the UCI Machine Learning Repository: every invoice line from December 2009 to December 2011. 1,021,254 rows after cleaning, 43 countries, 4,724 products."],
+         ["Cleaning","Merged the two yearly sheets, removed duplicates, dropped postage and fee lines that aren't products, split cancellations out as returns, and fixed product codes that differed only by letter case."],
+         ["Model","Sales fact with Date, Product and Customer dimensions. The date table is marked as a date table and the customer table carries a first-order cohort month."]],
+  tags:["Star schema","Time intelligence","Rolling windows","Customer cohorts"],
+  dax:`Last 12M Growth % =
+VAR MaxD = MAX ( retail_sales[OrderDate] )
+VAR Cur  = CALCULATE ( [Gross Revenue],
+             DATESINPERIOD ( retail_dates[Date], MaxD, -12, MONTH ) )
+VAR Prev = CALCULATE ( [Gross Revenue],
+             DATESINPERIOD ( retail_dates[Date], EDATE ( MaxD, -12 ), -12, MONTH ) )
+RETURN
+    -- blank unless a full prior year exists
+    IF ( EDATE ( MaxD, -24 ) >= DATE ( 2009, 12, 1 ), DIVIDE ( Cur - Prev, Prev ) )
+
+Repeat Customer Rate % =
+VAR Cust = FILTER ( VALUES ( retail_sales[CustomerID] ), retail_sales[CustomerID] <> 0 )
+RETURN DIVIDE ( COUNTROWS ( FILTER ( Cust, [Orders] > 1 ) ),
+                COUNTROWS ( FILTER ( Cust, [Orders] > 0 ) ) )`,
+  folder:"projects/03-retail-sales", src:[["UCI Online Retail II","https://archive.ics.uci.edu/dataset/502/online+retail+ii"]]},
+
+ {id:"hospitals", title:"US Hospital Quality Scorecard", kind:"Healthcare", topics:["Healthcare"],
+  blurb:"Every Medicare-certified hospital in the US, compared by star rating, state, type and ownership, with a lookup for single facilities.",
+  meta:[["5,435","hospitals"],["10","DAX measures"],["1","page"]],
+  intro:"Written with a payer or health-system analyst in mind: someone who needs the national picture first and then wants to look up one hospital. About 40% of hospitals have no overall rating, so I count them but keep them out of the averages.",
+  pages:[["hosp","Quality scorecard: rating mix, ownership, states, hospital lookup"]],
+  finds:[["3.32 vs 2.79","average star rating, non-profit against for-profit hospitals. Government hospitals average 2.92."],["4.24 vs 2.33","Utah has the highest-rated hospitals and Mississippi the lowest, among states with at least 20 rated."],["48.6%","of hospitals that report readmission measures are worse than the national rate on at least one."]],
+  facts:[["Data","CMS Provider Data Catalog, Hospital General Information, current release. 5,435 hospitals, 3,166 with an overall star rating."],
+         ["Cleaning","Converted 'Not Available' to blanks, kept the mortality, safety and readmission measure counts, and grouped eleven ownership types into readable groups."],
+         ["Report","Type and ownership slicers, rating distribution, rankings by ownership and state, and a table showing each hospital's gap from the national average."]],
+  tags:["Healthcare KPIs","REMOVEFILTERS","Benchmarking","Blank handling"],
+  dax:`Rating vs National =
+[Avg Star Rating]
+    - CALCULATE ( [Avg Star Rating], REMOVEFILTERS ( cms_hospitals ) )
+
+% 4-5 Star =
+DIVIDE (
+    CALCULATE ( [Rated Hospitals], cms_hospitals[StarRating] >= 4 ),
+    [Rated Hospitals] )
+
+% Worse on Readmission =
+DIVIDE (
+    CALCULATE ( [Hospitals], cms_hospitals[ReadmWorse] > 0 ),
+    CALCULATE ( [Hospitals], NOT ISBLANK ( cms_hospitals[ReadmWorse] ) ) )`,
+  folder:"projects/04-hospital-quality", src:[["CMS Hospital General Information","https://data.cms.gov/provider-data/dataset/xubh-q36u"]]},
+
+ {id:"co2", title:"Global CO2 Emissions", kind:"Climate and ESG", topics:["Public sector"],
+  blurb:"Fossil and industry CO2 for 223 countries since 1990: who emits most, who has cut, and which fuels are behind it.",
+  meta:[["223","countries"],["12","DAX measures"],["1","page"]],
+  intro:"The interesting part of this one was making 'latest year' work properly. The measures follow whatever year is in the filter context, so the same visuals work for any period, and per-capita numbers are recalculated from totals instead of averaging country ratios.",
+  pages:[["co2","Emissions overview: fuel mix trend, largest emitters, country comparison"]],
+  finds:[["x5","China's emissions since 1990, from 2,488 to 12,417 Mt. It's now about a third of the world total."],["-47%","UK emissions since 1990. Germany is down 46%, and the US is roughly flat at -2%."],["41.6%","of CO2 still comes from coal, and the coal line is still going up."]],
+  facts:[["Data","Our World in Data CO2 dataset, which is built on Global Carbon Project figures. I kept countries only, dropping regions and income groups so nothing gets counted twice. The latest year is preliminary."],
+         ["Report","Country slicer, coal, oil and gas trend lines, a ranked emitters chart, and a comparison table with change since 1990, tonnes per person and share of the global total."]],
+  tags:["TOPN","Dynamic latest year","Ratio of sums","Share of total"],
+  dax:`CO2 Latest Year (Mt) =
+VAR Y = MAX ( owid_co2[year] )
+RETURN CALCULATE ( [Total CO2 (Mt)], owid_co2[year] = Y )
+
+CO2 per Capita (t) =
+VAR Y = MAX ( owid_co2[year] )
+RETURN CALCULATE (
+    DIVIDE ( SUM ( owid_co2[co2] ) * 1e6, SUM ( owid_co2[population] ) ),
+    owid_co2[year] = Y, NOT ISBLANK ( owid_co2[co2] ) )
+
+Top 5 Emitters Share % =
+VAR T = TOPN ( 5, VALUES ( owid_co2[country] ), [CO2 Latest Year (Mt)] )
+RETURN DIVIDE ( CALCULATE ( [CO2 Latest Year (Mt)], T ), [CO2 Latest Year (Mt)] )`,
+  folder:"projects/05-global-co2", src:[["Our World in Data CO2 data","https://github.com/owid/co2-data"]]}
+];
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const img = n => `assets/${n}.png`;
+const $ = id => document.getElementById(id);
+
+const pagesTotal = P.reduce((a, p) => a + Number(p.meta[2][0]), 0);
+const measures = P.reduce((a, p) => a + Number(p.meta[1][0]), 0);
+$("stats").innerHTML = [["5","report projects"],[pagesTotal,"report pages"],[measures,"DAX measures"],["0","synthetic datasets"]]
+  .map(([n, l]) => `<div class="stat"><strong>${n}</strong><span>${l}</span></div>`).join("");
+
+const topics = ["All", ...new Set(P.flatMap(p => p.topics))];
+let topic = "All";
+$("chips").innerHTML = topics.map(t => `<button type="button" data-t="${esc(t)}" aria-pressed="${t === "All"}">${esc(t)}</button>`).join("");
+
+function drawGrid() {
+  const q = $("q").value.trim().toLowerCase();
+  const list = P.filter(p => (topic === "All" || p.topics.includes(topic)) &&
+    (!q || [p.title, p.kind, p.blurb, p.tags.join(" "), p.facts.map(f => f[1]).join(" ")].join(" ").toLowerCase().includes(q)));
+  $("grid").innerHTML = list.length ? list.map(p => `
+    <button type="button" class="card" data-id="${p.id}">
+      <img src="${img(p.pages[0][0])}" alt="" loading="lazy" width="1164" height="656">
+      <div class="body">
+        <div class="kind">${esc(p.kind)}</div>
+        <h3>${esc(p.title)}${p.mine ? '<span class="mine">Own project</span>' : ""}</h3>
+        <p>${esc(p.blurb)}</p>
+        <div class="meta">${p.meta.map(([n, l]) => `<span><b>${esc(n)}</b> ${esc(l)}</span>`).join("")}</div>
+      </div>
+    </button>`).join("") : '<p class="empty">Nothing matches that search.</p>';
+}
+
+function drawDetail(p) {
+  const repoLink = REPO ? `<a href="${esc(REPO)}/tree/main/${esc(p.folder)}">Power BI files on GitHub</a>` : "";
+  $("dbody").innerHTML = `
+    <button type="button" class="back" id="back">&larr; All projects</button>
+    <div class="kind" style="color:var(--teal);font-weight:700">${esc(p.kind)}</div>
+    <h2>${esc(p.title)}</h2>
+    <p class="intro">${esc(p.intro)}</p>
+    <div class="gallery" id="gal" tabindex="0" aria-label="Report pages">${p.pages.map(([f, c]) =>
+      `<figure><img src="${img(f)}" alt="${esc(p.title)}: ${esc(c)}" width="1164" height="656" loading="lazy"></figure>`).join("")}</div>
+    <div class="gnav">
+      <span class="cap" id="cap">${esc(p.pages[0][1])}</span>
+      ${p.pages.length > 1 ? `<div class="dots" id="dots">${p.pages.map((_, i) => `<button type="button" data-i="${i}" aria-pressed="${i === 0}">${i + 1}</button>`).join("")}</div>
+      <button type="button" id="prev" aria-label="Previous page">&larr;</button><button type="button" id="next" aria-label="Next page">&rarr;</button>` : ""}
+    </div>
+    <div class="findings">${p.finds.map(([n, t]) => `<div class="find"><strong>${esc(n)}</strong><span>${esc(t)}</span></div>`).join("")}</div>
+    <div class="cols">
+      <div class="facts">
+        ${p.facts.map(([h, t]) => `<div><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join("")}
+        <div class="tags">${p.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>
+        <div class="links">${repoLink}${p.src.map(([n, u]) => `<a href="${esc(u)}">${esc(n)}</a>`).join("")}</div>
+      </div>
+      <div class="code"><header><span>A few of the DAX measures</span><button type="button" id="copy">Copy</button></header><pre id="dax">${esc(p.dax)}</pre></div>
+    </div>`;
+  $("detail").classList.add("on");
+  const gal = $("gal"), figs = [...gal.children];
+  const go = i => { i = Math.max(0, Math.min(figs.length - 1, i)); gal.scrollTo({left: figs[i].offsetLeft - gal.offsetLeft, behavior: "smooth"}); };
+  const cur = () => Math.round(gal.scrollLeft / gal.clientWidth);
+  gal.addEventListener("scroll", () => {
+    const i = cur();
+    $("cap").textContent = p.pages[i] ? p.pages[i][1] : "";
+    document.querySelectorAll("#dots button").forEach((b, j) => b.setAttribute("aria-pressed", j === i));
+  }, {passive: true});
+  gal.addEventListener("keydown", e => { if (e.key === "ArrowRight") { e.preventDefault(); go(cur() + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); go(cur() - 1); } });
+  if ($("prev")) { $("prev").onclick = () => go(cur() - 1); $("next").onclick = () => go(cur() + 1);
+    $("dots").onclick = e => { const b = e.target.closest("button"); if (b) go(Number(b.dataset.i)); }; }
+  $("back").onclick = () => { history.pushState("", "", location.pathname); show(); };
+  $("copy").onclick = async () => { try { await navigator.clipboard.writeText(p.dax); $("copy").textContent = "Copied"; } catch { $("copy").textContent = "Select to copy"; } setTimeout(() => $("copy").textContent = "Copy", 1800); };
+}
+
+function show() {
+  const p = P.find(x => "#" + x.id === location.hash);
+  if (p) { drawDetail(p); $("detail").scrollIntoView({block: "start"}); }
+  else { $("detail").classList.remove("on"); }
+}
+
+$("chips").onclick = e => { const b = e.target.closest("button"); if (!b) return; topic = b.dataset.t;
+  document.querySelectorAll("#chips button").forEach(x => x.setAttribute("aria-pressed", x === b)); drawGrid(); };
+$("q").addEventListener("input", drawGrid);
+$("grid").onclick = e => { const c = e.target.closest(".card"); if (c) { location.hash = c.dataset.id; } };
+addEventListener("hashchange", show);
+drawGrid(); show();
+}
+</script>
+</body>
+</html>

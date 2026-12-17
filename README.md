@@ -1,0 +1,25 @@
+# Power BI portfolio
+
+Five Power BI reports built on public data. The live site with screenshots, findings and DAX is in `index.html` (served with GitHub Pages).
+
+| Project | Topic | Data | Pages | Measures |
+|---|---|---|---|---|
+| [The Road Ledger](projects/01-road-ledger) | UK road accidents, told as a story | Public UK road accident dataset (Kaggle) | 5 | 121 |
+| [West Valley Growth Lakehouse](projects/02-west-valley-growth) | City growth in Arizona's West Valley, plus a small data lake | US Census Bureau, NOAA | 6 | 26 |
+| [Retail Sales Performance](projects/03-retail-sales) | Online gift retailer, 2009-2011 | UCI Online Retail II | 2 | 17 |
+| [US Hospital Quality Scorecard](projects/04-hospital-quality) | Medicare hospital star ratings | CMS Provider Data Catalog | 1 | 10 |
+| [Global CO2 Emissions](projects/05-global-co2) | Country emissions since 1990 | Our World in Data | 1 | 12 |
+
+## Opening the reports
+
+Every project is saved as a Power BI Project (`.pbip`), so the model (TMDL) and report definition are plain text you can read on GitHub.
+
+1. Clone or download this repo to `C:\powerbi-portfolio`. The Power Query file paths point there. If you put it somewhere else, change the path in Power Query (Transform data > Data source settings).
+2. Unzip the two large files first: `projects/01-road-ledger/data/accident_data.csv.gz` and `projects/03-retail-sales/data/retail_sales.csv.gz` (7-Zip or `gzip -d`).
+3. Open the `.pbip` file in Power BI Desktop and click Refresh.
+
+The data cache (`cache.abf`) isn't committed, so reports show blanks until the first refresh.
+
+## Tools
+
+Power BI Desktop, Power Query, DAX, Python (pandas) and DuckDB SQL for heavier preparation, Git for version control.
